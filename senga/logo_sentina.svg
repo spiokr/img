@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9c4ff"/><stop offset="1" stop-color="#8fe6d8"/></linearGradient>
+    <radialGradient id="bg" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#2b3170"/><stop offset="1" stop-color="#151935"/></radialGradient>
+    <path id="top" d="M 162 512 A 350 350 0 0 1 862 512"/>
+    <path id="bot" d="M 190 512 A 322 322 0 0 0 834 512"/>
+  </defs>
+  <circle cx="512" cy="512" r="470" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="452" fill="none" stroke="url(#g)" stroke-width="6"/>
+  <circle cx="512" cy="512" r="300" fill="none" stroke="url(#g)" stroke-width="3" opacity=".7"/>
+  <text font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-weight="800" font-size="56" letter-spacing="14" fill="#e3e6ff"><textPath href="#top" startOffset="50%" text-anchor="middle">UNITED SENTINA</textPath></text>
+  <text font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-weight="800" font-size="54" letter-spacing="18" fill="#8fe6d8" dominant-baseline="hanging"><textPath href="#bot" startOffset="50%" text-anchor="middle">센티나 연합국</textPath></text>
+  <circle cx="186" cy="512" r="9" fill="#8fe6d8"/><circle cx="838" cy="512" r="9" fill="#8fe6d8"/>
+  <!-- guide: two arcs cradling -->
+  <path d="M 300 430 A 230 230 0 0 0 470 730" fill="none" stroke="#c3bdff" stroke-width="20" stroke-linecap="round"/><path d="M 724 430 A 230 230 0 0 1 554 730" fill="none" stroke="#c3bdff" stroke-width="20" stroke-linecap="round"/>
+  <path d="M 350 470 A 180 180 0 0 0 476 680" fill="none" stroke="#8fe6d8" stroke-width="12" stroke-linecap="round" opacity=".85"/><path d="M 674 470 A 180 180 0 0 1 548 680" fill="none" stroke="#8fe6d8" stroke-width="12" stroke-linecap="round" opacity=".85"/>
+  <!-- sentinel: four-point star -->
+  <path d="M512 268 L548 456 L700 492 L548 528 L512 716 L476 528 L324 492 L476 456 Z" fill="url(#g)"/>
+  
+  <circle cx="512" cy="492" r="26" fill="#151935"/><circle cx="512" cy="492" r="14" fill="#8fe6d8"/>
+</svg>
