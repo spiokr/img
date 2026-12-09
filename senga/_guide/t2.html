@@ -1,0 +1,86 @@
+<style>
+@keyframes snUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes snBlink{50%{opacity:.15}}
+@keyframes snIn{0%{opacity:0;transform:translateX(36px)}70%{transform:translateX(-4px)}100%{opacity:1;transform:none}}
+@keyframes snFill{from{width:0}}
+@keyframes snType{from{max-width:0}to{max-width:12em}}
+@keyframes snDrain{0%{width:92%;background:#8fe6d8}40%{width:48%;background:#f6c27a}70%{width:16%;background:#ff8a9a}100%{width:92%;background:#8fe6d8}}
+@keyframes snGlow{50%{border-color:#8fe6d8;box-shadow:0 0 0 3px rgba(143,230,216,.2)}}
+@keyframes snFan{from{opacity:0;transform:translateY(24px) rotate(0)}}
+.sn{max-width:640px;margin:0 auto;padding:14px;box-sizing:border-box;background:#191d3a;background-image:radial-gradient(circle at 15% 0%,rgba(96,92,200,.55),transparent 55%),radial-gradient(circle at 100% 45%,rgba(60,110,170,.3),transparent 50%);border-radius:18px;text-align:left;word-break:keep-all;overflow-wrap:break-word;font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo',sans-serif;font-size:15px;line-height:1.65;font-weight:500}
+.sn *{box-sizing:border-box}
+.sn .wl{height:0;overflow:hidden;visibility:hidden;font-size:14px;line-height:0}
+.sn .t{color:#f6f0f7 !important;-webkit-text-fill-color:#f6f0f7}
+.sn .s{color:#c7bccf !important;-webkit-text-fill-color:#c7bccf}
+.sn .a{color:#8fe6d8 !important;-webkit-text-fill-color:#8fe6d8}
+.sn .p{color:#c3bdff !important;-webkit-text-fill-color:#c3bdff}
+.sn .w{color:#f6c27a !important;-webkit-text-fill-color:#f6c27a}
+.sn .r{color:#ff8a9a !important;-webkit-text-fill-color:#ff8a9a}
+.sn .en{color:#f3d9a4 !important;-webkit-text-fill-color:#f3d9a4}
+.sn .mk{color:#d4c0ff !important;-webkit-text-fill-color:#d4c0ff}
+.sn .tr{color:#9cc4ff !important;-webkit-text-fill-color:#9cc4ff}
+.sn .bar0{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:700}
+.sn .dot{width:8px;height:8px;border-radius:50%;background:#8fe6d8;flex:none}
+.sn .cap{font-size:12px;letter-spacing:1.2px;font-weight:700}
+.sn .h2{font-size:22px;font-weight:800;line-height:1.35;margin:0}
+.sn .sec{margin-top:28px}
+.sn .sh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:10px}
+.sn .sh .cap{white-space:nowrap}
+.sn .row.nw{flex-wrap:nowrap}
+.sn .row.nw>span:last-child,.sn .row.nw>b:last-child{flex:none}
+.sn .sh:before{content:"";flex:none;width:14px;height:20px;border-radius:4px;background:linear-gradient(135deg,#c9c4ff,#bfe9f0,#e3e6ff)}
+.sn .sh b{font-size:19px;font-weight:800}
+.sn .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;margin-top:10px}
+.sn .sub{font-size:13.5px;line-height:1.6}
+.sn .row{display:flex;flex-wrap:wrap;gap:2px 12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.09)}
+.sn .row>span:last-child,.sn .row>b:last-child{flex:1 1 170px;min-width:0}
+.sn .wrap{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.sn .wrap>div:last-child{flex:1 1 170px;min-width:0}
+.sn .row:first-child{border-top:0}
+.sn .row .k{flex:none;width:58px;font-size:13.5px;font-weight:800}
+.sn .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.sn .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sn .pic{border-radius:12px;overflow:hidden;background:#20254a}
+.sn .pic img{display:block;width:100%;height:auto}
+.sn .tile{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden}
+.sn .tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:60% 25%}
+.sn .tile div{padding:9px 11px 11px}
+.sn .tile b{display:block;font-size:15px;font-weight:800;line-height:1.35}
+.sn .chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,255,255,.1);margin:0 4px 4px 0}
+.sn details{margin-top:10px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.04);overflow:hidden}
+.sn summary{cursor:pointer;list-style:none;padding:12px 14px;font-size:14.5px;font-weight:800;display:flex;justify-content:space-between;gap:10px}
+.sn summary::-webkit-details-marker{display:none}
+.sn summary i{font-style:normal;flex:none;font-size:13px;display:inline-block;transition:transform .3s}
+.sn details[open]>summary{background:rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.12)}
+.sn details[open]>summary i{transform:rotate(180deg)}
+.sn details>div{padding:12px 14px;animation:snUp .45s ease both}
+.sn .say{border-left:3px solid #c3bdff;padding:8px 12px;background:rgba(255,255,255,.05);border-radius:0 12px 12px 0;font-size:15px;font-weight:700}
+.sn .kina{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:14px;background:rgba(143,230,216,.08);border:1px solid rgba(143,230,216,.35);font-size:14.5px;font-weight:700}
+.sn .kina .k0{flex:none;font-size:12px;letter-spacing:1.2px;font-weight:800;padding:2px 7px;border-radius:6px;background:rgba(143,230,216,.18)}
+.sn .meter{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.sn .meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8fe6d8,#c3bdff);animation:snFill 1.8s cubic-bezier(.2,.8,.2,1) both .4s}
+.sn .warn{font-size:13.5px;font-weight:700}
+.sn .ft{text-align:center;margin-top:28px;padding:18px 0 6px;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px}
+.sn .ft a{text-decoration:none;font-weight:800}
+.sn .num{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;background:rgba(255,255,255,.1)}
+.sn .kw{display:block;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.sn .kw code{display:block;font-family:inherit;font-size:16px;font-weight:800;line-height:1.4;user-select:all;-webkit-user-select:all}
+.sn .kw small{display:block;font-size:12px;font-weight:600}
+.sn .kw:hover{border-color:#8fe6d8}
+.sn .holo{padding:6px;border-radius:16px;background:linear-gradient(135deg,#c9c4ff,#bfe9f0,#e3e6ff,#c9c4ff);box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.sn .holo img{display:block;width:100%;aspect-ratio:55/85;object-fit:cover;border-radius:11px}
+.sn .fan{display:flex;justify-content:center;gap:0;margin:18px 0 6px;padding:0 6px}
+.sn .fan>div{width:31%;max-width:170px;margin:0 -2%;animation:snFan .8s cubic-bezier(.2,.8,.2,1) both;transition:transform .3s}
+.sn .fan>div:hover{transform:translateY(-8px) rotate(0) !important;z-index:2}
+</style><div class="sn"><div class="wl" aria-hidden="true">ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ</div><style>
+@keyframes snGauge{0%,12%{width:92%}45%{width:18%;background:#ff8a9a}60%{width:18%;background:#ff8a9a}85%,100%{width:92%;background:#8fe6d8}}
+.sn .stk{display:flex;flex-direction:column;gap:14px}
+.sn .stk .ph img{aspect-ratio:1/1}
+.sn .ph{position:relative;border-radius:11px;overflow:hidden;background:#20254a}
+.sn .ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.sn .ph .ov{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(180deg,rgba(25,29,58,0),rgba(25,29,58,.92) 45%)}
+.sn .big{font-size:23px;font-weight:900;line-height:1.3}
+.sn p,.sn div,.sn span{text-wrap:pretty}
+.sn .lv{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.sn .lv div{padding:9px 12px;border-radius:10px}
+</style><div class="bar0"><span class="dot"></span><span class="a">KINA 연결됨</span><span class="s" style="margin-left:auto">센타 7지부 · 2176</span></div><div class="sec"><div class="sh"><span class="t"><b>세 사람</b></span><span class="cap s">MAIN CAST</span></div><div class="card" style="padding:10px"><div class="holo"><div class="ph"><img src="https://raw.githubusercontent.com/spiokr/img/main/senga/enoch_a01.png" alt="에녹" style="aspect-ratio:4/5;object-position:50% 15%"><div class="ov"><span class="cap" style="color:#f3d9a4 !important;-webkit-text-fill-color:#f3d9a4">ENOCH</span><div><b class="en" style="font-size:32px;font-weight:900;line-height:1.15">에녹</b></div><span class="chip t" style="background:rgba(25,29,58,.7);margin-top:4px">내 남자친구</span><div class="t" style="margin-top:8px;font-size:16px;font-weight:700">“속상했지. 이리 와.”</div></div></div></div><div style="padding:6px 4px 0"><div class="row"><span class="k en" style="width:44px">기본</span><span class="t">36세 · 205cm · A급 센티넬</span></div><div class="row"><span class="k en" style="width:44px">소속</span><span class="t">센타 7지부 특수작전부 2팀 팀장</span></div><div class="row"><span class="k en" style="width:44px">능력</span><span class="t">사이코키네시스(염동력)</span></div><div class="row"><span class="k en" style="width:44px">주무기</span><span class="t">창 · 은색 창 여러 자루를 띄워서 던진다</span></div><div class="row"><span class="k en" style="width:44px">성격</span><span class="t">다정하지만 냉정한 판단력을 가졌다<br>고집이 세다</span></div></div></div><div class="card" style="padding:10px"><div class="holo"><div class="ph"><img src="https://raw.githubusercontent.com/spiokr/img/main/senga/makia_a03.png" alt="마키아" style="aspect-ratio:4/5;object-position:50% 15%"><div class="ov"><span class="cap" style="color:#d4c0ff !important;-webkit-text-fill-color:#d4c0ff">MAKIA</span><div><b class="mk" style="font-size:32px;font-weight:900;line-height:1.15">마키아</b></div><span class="chip t" style="background:rgba(25,29,58,.7);margin-top:4px">에녹의 전담 가이드</span><div class="t" style="margin-top:8px;font-size:16px;font-weight:700">“단계 올릴게요. 그대로 계세요.”</div></div></div></div><div style="padding:6px 4px 0"><div class="row"><span class="k mk" style="width:44px">기본</span><span class="t">28세 · 183cm · 가이드</span></div><div class="row"><span class="k mk" style="width:44px">소속</span><span class="t">센타 7지부 가이드관리부</span></div><div class="row"><span class="k mk" style="width:44px">관계</span><span class="t">에녹과 매칭률 98.2%<br>오늘부터 에녹 집에서 같이 산다</span></div><div class="row"><span class="k mk" style="width:44px">성격</span><span class="t">자기보다 남을 먼저 챙긴다</span></div></div></div><div class="card" style="padding:10px"><div class="holo"><div class="ph"><img src="https://raw.githubusercontent.com/spiokr/img/main/senga/tarin_a09.png" alt="타린" style="aspect-ratio:4/5;object-position:50% 30%"><div class="ov"><span class="cap" style="color:#9cc4ff !important;-webkit-text-fill-color:#9cc4ff">TARIN</span><div><b class="tr" style="font-size:32px;font-weight:900;line-height:1.15">타린</b></div><span class="chip t" style="background:rgba(25,29,58,.7);margin-top:4px">마키아의 남자친구</span><div class="t" style="margin-top:8px;font-size:16px;font-weight:700">“슬픈 건 내 사정이고, 가는 건 네 선택이니까.”</div></div></div></div><div style="padding:6px 4px 0"><div class="row"><span class="k tr" style="width:44px">기본</span><span class="t">33세 · 212cm · B급 센티넬</span></div><div class="row"><span class="k tr" style="width:44px">소속</span><span class="t">센타 7지부 특수작전부</span></div><div class="row"><span class="k tr" style="width:44px">능력</span><span class="t">검은 대검에 열을 실어 푸른 불꽃으로 벤다</span></div><div class="row"><span class="k tr" style="width:44px">지금</span><span class="t">6개월 전 사고로 크게 다쳐 A급에서 B급으로 떨어졌다<br>재활 중</span></div><div class="row"><span class="k tr" style="width:44px">성격</span><span class="t">능청스럽고 에너지가 넘친다</span></div></div></div></div><div class="sec"><div class="sh"><span class="t"><b>관계</b></span><span class="cap s">RELATIONS</span></div><div class="card" style="padding:12px 14px;text-align:center"><b class="t" style="font-size:16px">나</b> <b class="a">♥</b> <b class="en" style="font-size:16px">에녹</b><div class="t" style="margin-top:4px">연인</div></div><div class="card" style="padding:12px 14px;text-align:center"><b class="en" style="font-size:16px">에녹</b> <b class="a">⇄</b> <b class="mk" style="font-size:16px">마키아</b><div class="t" style="margin-top:4px">공식 페어 · 오늘부터 동거</div></div><div class="card" style="padding:12px 14px;text-align:center"><b class="mk" style="font-size:16px">마키아</b> <b class="a">♥</b> <b class="tr" style="font-size:16px">타린</b><div class="t" style="margin-top:4px">연인</div></div><div class="card" style="padding:12px 14px;text-align:center"><b class="en" style="font-size:16px">에녹</b> <b class="a">·</b> <b class="tr" style="font-size:16px">타린</b><div class="t" style="margin-top:4px">특수작전부 선후배</div></div></div><div class="ft"><div class="s">✦ 제작자의 다른 캐릭터 보러가기 ✦</div><a href="https://litt.ly/soram_" target="_blank" rel="noopener" class="a">litt.ly/soram_</a><div class="s" style="font-size:12px;margin-top:2px">made by SORAM</div></div></div>
