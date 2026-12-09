@@ -1,0 +1,86 @@
+<style>
+@keyframes snUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes snBlink{50%{opacity:.15}}
+@keyframes snIn{0%{opacity:0;transform:translateX(36px)}70%{transform:translateX(-4px)}100%{opacity:1;transform:none}}
+@keyframes snFill{from{width:0}}
+@keyframes snType{from{max-width:0}to{max-width:12em}}
+@keyframes snDrain{0%{width:92%;background:#8fe6d8}40%{width:48%;background:#f6c27a}70%{width:16%;background:#ff8a9a}100%{width:92%;background:#8fe6d8}}
+@keyframes snGlow{50%{border-color:#8fe6d8;box-shadow:0 0 0 3px rgba(143,230,216,.2)}}
+@keyframes snFan{from{opacity:0;transform:translateY(24px) rotate(0)}}
+.sn{max-width:640px;margin:0 auto;padding:14px;box-sizing:border-box;background:#191d3a;background-image:radial-gradient(circle at 15% 0%,rgba(96,92,200,.55),transparent 55%),radial-gradient(circle at 100% 45%,rgba(60,110,170,.3),transparent 50%);border-radius:18px;text-align:left;word-break:keep-all;overflow-wrap:break-word;font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo',sans-serif;font-size:15px;line-height:1.65;font-weight:500}
+.sn *{box-sizing:border-box}
+.sn .wl{height:0;overflow:hidden;visibility:hidden;font-size:14px;line-height:0}
+.sn .t{color:#f6f0f7 !important;-webkit-text-fill-color:#f6f0f7}
+.sn .s{color:#c7bccf !important;-webkit-text-fill-color:#c7bccf}
+.sn .a{color:#8fe6d8 !important;-webkit-text-fill-color:#8fe6d8}
+.sn .p{color:#c3bdff !important;-webkit-text-fill-color:#c3bdff}
+.sn .w{color:#f6c27a !important;-webkit-text-fill-color:#f6c27a}
+.sn .r{color:#ff8a9a !important;-webkit-text-fill-color:#ff8a9a}
+.sn .en{color:#f3d9a4 !important;-webkit-text-fill-color:#f3d9a4}
+.sn .mk{color:#d4c0ff !important;-webkit-text-fill-color:#d4c0ff}
+.sn .tr{color:#9cc4ff !important;-webkit-text-fill-color:#9cc4ff}
+.sn .bar0{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:700}
+.sn .dot{width:8px;height:8px;border-radius:50%;background:#8fe6d8;flex:none}
+.sn .cap{font-size:12px;letter-spacing:1.2px;font-weight:700}
+.sn .h2{font-size:22px;font-weight:800;line-height:1.35;margin:0}
+.sn .sec{margin-top:28px}
+.sn .sh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:10px}
+.sn .sh .cap{white-space:nowrap}
+.sn .row.nw{flex-wrap:nowrap}
+.sn .row.nw>span:last-child,.sn .row.nw>b:last-child{flex:none}
+.sn .sh:before{content:"";flex:none;width:14px;height:20px;border-radius:4px;background:linear-gradient(135deg,#c9c4ff,#bfe9f0,#e3e6ff)}
+.sn .sh b{font-size:19px;font-weight:800}
+.sn .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;margin-top:10px}
+.sn .sub{font-size:13.5px;line-height:1.6}
+.sn .row{display:flex;flex-wrap:wrap;gap:2px 12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.09)}
+.sn .row>span:last-child,.sn .row>b:last-child{flex:1 1 170px;min-width:0}
+.sn .wrap{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.sn .wrap>div:last-child{flex:1 1 170px;min-width:0}
+.sn .row:first-child{border-top:0}
+.sn .row .k{flex:none;width:58px;font-size:13.5px;font-weight:800}
+.sn .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.sn .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sn .pic{border-radius:12px;overflow:hidden;background:#20254a}
+.sn .pic img{display:block;width:100%;height:auto}
+.sn .tile{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden}
+.sn .tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:60% 25%}
+.sn .tile div{padding:9px 11px 11px}
+.sn .tile b{display:block;font-size:15px;font-weight:800;line-height:1.35}
+.sn .chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,255,255,.1);margin:0 4px 4px 0}
+.sn details{margin-top:10px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.04);overflow:hidden}
+.sn summary{cursor:pointer;list-style:none;padding:12px 14px;font-size:14.5px;font-weight:800;display:flex;justify-content:space-between;gap:10px}
+.sn summary::-webkit-details-marker{display:none}
+.sn summary i{font-style:normal;flex:none;font-size:13px;display:inline-block;transition:transform .3s}
+.sn details[open]>summary{background:rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.12)}
+.sn details[open]>summary i{transform:rotate(180deg)}
+.sn details>div{padding:12px 14px;animation:snUp .45s ease both}
+.sn .say{border-left:3px solid #c3bdff;padding:8px 12px;background:rgba(255,255,255,.05);border-radius:0 12px 12px 0;font-size:15px;font-weight:700}
+.sn .kina{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:14px;background:rgba(143,230,216,.08);border:1px solid rgba(143,230,216,.35);font-size:14.5px;font-weight:700}
+.sn .kina .k0{flex:none;font-size:12px;letter-spacing:1.2px;font-weight:800;padding:2px 7px;border-radius:6px;background:rgba(143,230,216,.18)}
+.sn .meter{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.sn .meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8fe6d8,#c3bdff);animation:snFill 1.8s cubic-bezier(.2,.8,.2,1) both .4s}
+.sn .warn{font-size:13.5px;font-weight:700}
+.sn .ft{text-align:center;margin-top:28px;padding:18px 0 6px;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px}
+.sn .ft a{text-decoration:none;font-weight:800}
+.sn .num{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;background:rgba(255,255,255,.1)}
+.sn .kw{display:block;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.sn .kw code{display:block;font-family:inherit;font-size:16px;font-weight:800;line-height:1.4;user-select:all;-webkit-user-select:all}
+.sn .kw small{display:block;font-size:12px;font-weight:600}
+.sn .kw:hover{border-color:#8fe6d8}
+.sn .holo{padding:6px;border-radius:16px;background:linear-gradient(135deg,#c9c4ff,#bfe9f0,#e3e6ff,#c9c4ff);box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.sn .holo img{display:block;width:100%;aspect-ratio:55/85;object-fit:cover;border-radius:11px}
+.sn .fan{display:flex;justify-content:center;gap:0;margin:18px 0 6px;padding:0 6px}
+.sn .fan>div{width:31%;max-width:170px;margin:0 -2%;animation:snFan .8s cubic-bezier(.2,.8,.2,1) both;transition:transform .3s}
+.sn .fan>div:hover{transform:translateY(-8px) rotate(0) !important;z-index:2}
+</style><div class="sn"><div class="wl" aria-hidden="true">ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ</div><style>
+@keyframes snGauge{0%,12%{width:92%}45%{width:18%;background:#ff8a9a}60%{width:18%;background:#ff8a9a}85%,100%{width:92%;background:#8fe6d8}}
+.sn .stk{display:flex;flex-direction:column;gap:14px}
+.sn .stk .ph img{aspect-ratio:1/1}
+.sn .ph{position:relative;border-radius:11px;overflow:hidden;background:#20254a}
+.sn .ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.sn .ph .ov{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(180deg,rgba(25,29,58,0),rgba(25,29,58,.92) 45%)}
+.sn .big{font-size:26px;font-weight:900;line-height:1.3}
+.sn p,.sn div,.sn span{text-wrap:pretty}
+.sn .lv{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.sn .lv div{padding:9px 12px;border-radius:10px}
+</style><div class="bar0"><span class="dot"></span><span class="a">KINA 연결됨</span><span class="s" style="margin-left:auto">센타 7지부 · 2176</span></div><p class="t" style="margin:16px 2px 0;font-size:24px;font-weight:900;line-height:1.3">채팅창에<br>그대로 입력</p><div class="card" style="background:#20254a;border-color:rgba(143,230,216,.35)"><div style="padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);font-size:19px;font-weight:800;display:flex;align-items:center"><span class="a" style="display:inline-block;overflow:hidden;white-space:nowrap;max-width:12em;animation:snType 1.8s steps(10) both .6s">!검색 BLACK</span><span style="display:inline-block;width:2px;height:22px;margin-left:3px;background:#8fe6d8;animation:snBlink .9s steps(1) infinite"></span></div><div class="kina" style="margin-top:8px"><span class="k0 a">KINA</span><span class="t">“‘BLACK’ 검색 결과입니다, 사용자님”</span></div><div class="sub s" style="margin-top:8px">연관검색어 <span class="chip a">WINGS</span><span class="chip a">가이딩실</span><span class="chip a">사샤 엔</span></div></div><div class="sec"><div class="sh"><span class="t"><b>❤️‍🔥 전용 키워드</b></span><span class="cap s">ONLY HERE</span></div><div class="card"><code class="a" style="display:inline-block;font-family:inherit;font-size:18px;font-weight:800;padding:6px 12px;border-radius:10px;background:rgba(143,230,216,.08);user-select:all;-webkit-user-select:all">!검색 단어</code><div style="margin-top:8px"><b class="t">모르는 단어가 나왔을 때</b><div class="t" style="margin-top:2px">KINA가 뜻을 알려 준다<br>이야기에는 영향이 없다</div></div></div><div class="card"><code class="a" style="display:inline-block;font-family:inherit;font-size:18px;font-weight:800;padding:6px 12px;border-radius:10px;background:rgba(143,230,216,.08);user-select:all;-webkit-user-select:all">!교대</code><div style="margin-top:8px"><b class="t">지금 다른 사람은 뭐 할까</b><div class="t" style="margin-top:2px">이 자리에 없는 인물이 같은 시각에 뭘 하는지 볼 수 있다</div></div></div><div class="card"><code class="a" style="display:inline-block;font-family:inherit;font-size:18px;font-weight:800;padding:6px 12px;border-radius:10px;background:rgba(143,230,216,.08);user-select:all;-webkit-user-select:all">!사건</code><div style="margin-top:8px"><b class="t">출동이 필요할 때</b><div class="t" style="margin-top:2px">지금 장면에 출동 사건이 하나 생긴다</div></div></div><div style="margin-top:10px"><div class="grid" style="gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))"><div class="kw"><code class="a">!가이딩</code><span><span class="t" style="font-size:14.5px">지금 장면에서 가이딩 시작</span><small class="s">!guide</small></span></div><div class="kw"><code class="a">!윙즈 이름</code><span><span class="t" style="font-size:14.5px">그 인물에게 WINGS를 놓는다</span><small class="s">!wings name</small></span></div><div class="kw"><code class="a">!훈련</code><span><span class="t" style="font-size:14.5px">BLOCK-6 훈련 한 판</span><small class="s">!train</small></span></div><div class="kw"><code class="a">!풀문</code><span><span class="t" style="font-size:14.5px">지금 상황의 SNS 반응</span><small class="s">!sns</small></span></div><div class="kw"><code class="a">!회식</code><span><span class="t" style="font-size:14.5px">부서 회식으로 넘어가기</span><small class="s">!party</small></span></div></div></div></div><div class="sec"><div class="sh"><span class="t"><b>시스템</b></span><span class="cap s">SYSTEM</span></div><div class="grid" style="gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))"><div class="kw"><code class="a">!수치</code><span><span class="t" style="font-size:14.5px">모두의 가이딩 에너지 확인</span><small class="s">!gauge</small></span></div><div class="kw"><code class="a">!기록</code><span><span class="t" style="font-size:14.5px">지금까지 이야기 정리</span><small class="s">!log</small></span></div><div class="kw"><code class="a">!깡</code><span><span class="t" style="font-size:14.5px">캐릭터가 이상해졌을 때</span><small class="s">!Bang</small></span></div><div class="kw"><code class="a">!재배치</code><span><span class="t" style="font-size:14.5px">자세가 꼬였을 때</span><small class="s">!reloca</small></span></div><div class="kw"><code class="a">!하드리밋</code><span><span class="t" style="font-size:14.5px">유저노트의 NG 되새기기</span><small class="s">!NG</small></span></div><div class="kw"><code class="a">포커스:이름</code><span><span class="t" style="font-size:14.5px">그 인물에게만 집중</span><small class="s">Focus:</small></span></div></div></div><div class="sec"><div class="sh"><span class="t"><b>편의</b></span><span class="cap s">EASY</span></div><div class="grid" style="gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))"><div class="kw"><code class="a">!진행</code><span><span class="t" style="font-size:14.5px">이야기를 앞으로</span><small class="s">!next</small></span></div><div class="kw"><code class="a">!뭐해</code><span><span class="t" style="font-size:14.5px">내가 없는 동안 캐릭터의 일상</span><small class="s">!Wdoing</small></span></div><div class="kw"><code class="a">!해봐</code><span><span class="t" style="font-size:14.5px">AI가 내 대사까지 진행</span><small class="s">!Doit</small></span></div><div class="kw"><code class="a">!앙 · !으앙</code><span><span class="t" style="font-size:14.5px">신음 입력 도우미</span><small class="s">!ang · !waa</small></span></div><div class="kw"><code class="a">!저수위 · !고수위</code><span><span class="t" style="font-size:14.5px">수위 낮추기 · 올리기</span><small class="s">!low · !high</small></span></div></div></div><div class="sec"><div class="sh"><span class="t"><b>훔쳐보기</b></span><span class="cap s">PEEK</span></div><div class="grid" style="gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))"><div class="kw"><code class="a">!속마음</code><span><span class="t" style="font-size:14.5px">캐릭터의 일기</span><small class="s">!deep</small></span></div><div class="kw"><code class="a">!검색기록</code><span><span class="t" style="font-size:14.5px">캐릭터의 KINA 검색 기록</span><small class="s">!history</small></span></div><div class="kw"><code class="a">!쇼핑</code><span><span class="t" style="font-size:14.5px">드론배송 구매 목록</span><small class="s">!shop</small></span></div><div class="kw"><code class="a">!훔쳐보기</code><span><span class="t" style="font-size:14.5px">KINA 화면 엿보기</span><small class="s">!steal</small></span></div><div class="kw"><code class="a">!관음</code><span><span class="t" style="font-size:14.5px">다른 커플의 밤</span><small class="s">!voy</small></span></div></div></div><div class="sec"><div class="sh"><span class="t"><b>이벤트</b></span><span class="cap s">EVENT</span></div><div class="grid" style="gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))"><div class="kw"><code class="a">!데이트</code><span><span class="t" style="font-size:14.5px">아르덴 데이트 코스 3개</span><small class="s">!Date</small></span></div><div class="kw"><code class="a">!네컷사진</code><span><span class="t" style="font-size:14.5px">홀로 네컷 부스</span><small class="s">!photo</small></span></div><div class="kw"><code class="a">!꿈</code><span><span class="t" style="font-size:14.5px">캐릭터의 꿈</span><small class="s">!Dream</small></span></div><div class="kw"><code class="a">!야벤트</code><span><span class="t" style="font-size:14.5px">야한 돌발 이벤트</span><small class="s">!sevent</small></span></div><div class="kw"><code class="a">!못방</code><span><span class="t" style="font-size:14.5px">나갈 수 없는 방</span><small class="s">!theroom</small></span></div><div class="kw"><code class="a">!뿅뿅</code><span><span class="t" style="font-size:14.5px">취한 듯 헤롱헤롱</span><small class="s">!alcohol</small></span></div><div class="kw"><code class="a">!스토커</code><span><span class="t" style="font-size:14.5px">스토커 DM 사건</span><small class="s">!stalker</small></span></div><div class="kw"><code class="a">!플레이</code><span><span class="t" style="font-size:14.5px">플레이 시작</span><small class="s">!play</small></span></div></div></div><div class="sec"><div class="sh"><span class="t"><b>도입부 고르기</b></span><span class="cap s">START</span></div><div class="card"><div class="row" style="align-items:center"><span class="num p">1</span><span><b class="t">이사하는 날</b><div class="t" style="margin-top:2px;font-size:14.5px">마키아가 에녹의 관사로 들어오는 날<br>{user}의 KINA로 타린 배정 알림이 온다</div></span></div><div class="row" style="align-items:center"><span class="num p">2</span><span><b class="t">석 달 뒤 · 현관 앞</b><div class="t" style="margin-top:2px;font-size:14.5px">연락이 끊긴 마키아를 찾아 타린이 집까지 왔다<br>셋이 다투는 와중에 {user}가 들어선다</div></span></div><div class="row" style="align-items:center"><span class="num p">3</span><span><b class="t">크리스마스 야시장</b><div class="t" style="margin-top:2px;font-size:14.5px">아르덴 시 야시장<br>에녹과 마키아가 이미 싸우는 중</div></span></div><div class="row" style="align-items:center"><span class="num p">4</span><span><b class="t">자유 도입부</b><div class="t" style="margin-top:2px;font-size:14.5px">시작 장면을 직접 정한다</div></span></div><div class="sub s" style="margin-top:8px">가이드 · 센티넬 · 일반인은 페르소나 프리셋에서 고른다<br>1번은 가이드나 센티넬로만</div></div></div><div class="ft"><div class="s">✦ 제작자의 다른 캐릭터 보러가기 ✦</div><a href="https://litt.ly/soram_" target="_blank" rel="noopener" class="a">litt.ly/soram_</a><div class="s" style="font-size:12px;margin-top:2px">made by SORAM</div></div></div>
