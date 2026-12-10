@@ -37,6 +37,7 @@ function Keywords() {
 
 function Start() {
   return <Page title="작품" note="티팟에서 만나는 캐릭터 채팅">
+    <div className="duo-sec flip">
     <Sec id="work" title={work.title} lede={work.lede}>
       <div className="work">
         <Pic src={scene("hero_toothbrush.png")} alt="욕실에서 나란히 양치하는 마키아와 에녹" w={1216} h={832} priority />
@@ -53,6 +54,7 @@ function Start() {
       <p className="sec-foot">당신과 마키아, 당신과 타린의 관계는 이야기에서 자유롭게 정해집니다</p>
       <div className="btn-row"><Link to="/people" className="btn">세 사람 프로필 보기<ArrowRight aria-hidden /></Link></div>
     </Sec>
+    </div>
 
     <Sec id="intro" title="도입부 고르기" lede="다섯 가지 시작 장면 가운데 하나를 고릅니다">
       <ol className="intros">{intros.map((p, i) => <li key={p.title}>

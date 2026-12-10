@@ -136,6 +136,8 @@
   .duo-pic { order: 2; }
   .duo-sec { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; }
   .duo-sec > .sec + .sec { border-top: 0; }
+  .duo-sec.flip > .sec:first-child { order: 2; }
+  .duo-sec.flip .work { max-width: none; }
 }
 .stack { display: grid; gap: 12px; align-content: start; }
 .lead-text { max-width: 60ch; }
