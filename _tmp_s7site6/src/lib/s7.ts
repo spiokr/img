@@ -25,7 +25,7 @@ export type Person = {
   group: string; side: Side;
   basic: string; role: string; intro: string;
   fields: Field[]; relations: [string, string][]; tags: string[];
-  images: string[]; focus: [number, number] | null;
+  images: string[]; sizes: [number, number][]; focus: [number, number] | null;
 };
 export type S7 = { imageBase: string; people: Person[]; cities: [string, string, string][]; glossary: Record<string, string> };
 
@@ -118,7 +118,9 @@ export function normalize(raw: unknown): S7 {
       name, en: str(o["en"]), zh: str(o["zh"]), ja: str(o["ja"]), group, side: sideOf.get(group) ?? "아르덴 시",
       basic: line[0] || summary[0] || "", role: roleFix[name] ?? line[1] ?? "", intro: line.length > 2 ? (line[2] ?? "") : "",
       ...body,
-      images: Array.isArray(o["images"]) ? (o["images"] as unknown[]).filter((x): x is string => typeof x === "string") : [], focus,
+      images: Array.isArray(o["images"]) ? (o["images"] as unknown[]).filter((x): x is string => typeof x === "string") : [],
+      sizes: Array.isArray(o["wh"]) ? (o["wh"] as unknown[]).map(x => (Array.isArray(x) && typeof x[0] === "number" && typeof x[1] === "number" && x[1] > 0 ? [x[0], x[1]] : [832, 1216]) as [number, number]) : [],
+      focus,
     };
   }).filter(p => p.name);
   const rank = new Map(groupOrder.map(([g], i) => [g, i]));
@@ -135,6 +137,22 @@ async function load(): Promise<S7> {
   return { imageBase: "", people: [], cities: [], glossary: {} };
 }
 export const s7Query = queryOptions({ queryKey: ["s7"], queryFn: load, staleTime: Infinity });
+
+/** Photo rows for a profile: a landscape picture takes the full width, portraits sit two to a row, a leftover portrait is centred. */
+export type ShotRow = { kind: "wide" | "pair" | "solo"; items: { file: string; index: number; w: number; h: number }[] };
+export function shotRows(images: string[], sizes: [number, number][]): ShotRow[] {
+  const rows: ShotRow[] = [];
+  let waiting: ShotRow["items"][number] | null = null;
+  images.forEach((file, index) => {
+    const [w, h] = sizes[index] ?? [832, 1216];
+    const item = { file, index, w, h };
+    if (w / h >= 1.15) rows.push({ kind: "wide", items: [item] });
+    else if (waiting) { rows.push({ kind: "pair", items: [waiting, item] }); waiting = null; }
+    else waiting = item;
+  });
+  if (waiting) rows.push({ kind: "solo", items: [waiting] });
+  return rows;
+}
 
 export function searchPeople(people: Person[], side: string, query: string) {
   const q = query.trim().toLowerCase();

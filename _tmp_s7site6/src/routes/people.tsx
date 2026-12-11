@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { G, Page, Pic, Rise } from "@/components/s7";
 import { pageHead } from "@/lib/chapters";
-import { groupOrder, s7Query, searchPeople, sides, type Person, type S7 } from "@/lib/s7";
+import { groupOrder, s7Query, searchPeople, shotRows, sides, type Person, type S7 } from "@/lib/s7";
 
 export const Route = createFileRoute("/people")({
   validateSearch: z.object({ side: z.string().optional(), q: z.string().optional(), person: z.string().optional() }),
@@ -76,7 +76,7 @@ function Detail({ p, list, data, go, close }: { p: Person; list: Person[]; data:
   }, []);
   const names = data.people.map(x => x.name).filter(n => n !== p.name);
   const first = p.images[0];
-  const tabs: [Tab, string, number][] = [["profile", "프로필", p.fields.length], ["relation", "관계", p.relations.length], ["gallery", "사진", p.images.length]];
+  const tabs: [Tab, string, number][] = [["profile", "프로필", p.fields.length], ["relation", "관계", p.relations.length], ["gallery", "사진", p.images.length > 1 ? p.images.length : 0]];
   return createPortal(<div className="sheet-wrap" onClick={e => { if (e.target === e.currentTarget) close(); }}>
     <div className="sheet" role="dialog" aria-modal="true" aria-label={`${p.name} 프로필`}>
       <div className="sheet-bar">
@@ -104,7 +104,12 @@ function Detail({ p, list, data, go, close }: { p: Person; list: Person[]; data:
           {tab === "relation" && <ul className="rels">{p.relations.map(([who, desc], i) => <li key={i}>
             {who && <strong>{who.split(/(·)/).map((part, j) => names.includes(part.trim()) ? <button key={j} type="button" className="rel-go" onClick={() => go(part.trim())}>{part.trim()}</button> : part)}</strong>}
             <span>{desc}</span></li>)}</ul>}
-          {tab === "gallery" && <div className="shots">{p.images.map((f, i) => <button type="button" key={f} className="shot" aria-label={`${p.name} 사진 ${i + 1} 크게 보기`} onClick={() => setShot(i)}><Pic src={data.imageBase + f} alt="" /></button>)}</div>}
+          {tab === "gallery" && <div className="shots">{shotRows(p.images, p.sizes).map(row => {
+            const ratio = row.kind === "pair" ? Math.max(...row.items.map(x => x.w / x.h)) : row.items[0]!.w / row.items[0]!.h;
+            return <div key={row.items[0]!.file} className={`shot-row shot-${row.kind}`}>{row.items.map(x => <button type="button" key={x.file} className="shot" aria-label={`${p.name} 사진 ${x.index + 1} 크게 보기`} onClick={() => setShot(x.index)}>
+              <Pic src={data.imageBase + x.file} alt="" w={x.w} h={x.h} ratio={`${Math.round(ratio * 1000)}/1000`} focus={x.index === 0 ? p.focus : null} />
+            </button>)}</div>;
+          })}</div>}
         </div>
       </div>
     </div>
