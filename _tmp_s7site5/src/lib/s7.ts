@@ -29,19 +29,18 @@ export type Person = {
 };
 export type S7 = { imageBase: string; people: Person[]; cities: [string, string, string][]; glossary: Record<string, string> };
 
-export const sides = ["센타7지부", "지부 밖", "카루다"] as const;
+export const sides = ["센티나 연합국", "센타7지부", "아르덴 시", "카루다"] as const;
 export type Side = (typeof sides)[number];
-/** Display order of the groups and the side each belongs to */
+/** Display order follows the chain of command: nation and SENTA headquarters, branch command, then each unit. Never group people by their role in one story. */
 export const groupOrder: [string, Side, string][] = [
-  ["주역 3인", "센타7지부", "주인공"],
-  ["특수작전부 2팀", "센타7지부", "특수작전부 2팀"],
-  ["특수작전부 1팀", "센타7지부", "특수작전부 1팀"],
+  ["센타·정부", "센티나 연합국", "정부 · 센타 본부"],
   ["간부", "센타7지부", "간부"],
+  ["특수작전부 1팀", "센타7지부", "특수작전부 1팀"],
+  ["특수작전부 2팀", "센타7지부", "특수작전부 2팀"],
   ["가이드관리부·의료동", "센타7지부", "가이드관리부 · 의료동"],
   ["치안부·재난구조부", "센타7지부", "치안부 · 재난구조부"],
   ["장벽·기술·관제·감찰", "센타7지부", "장벽 · 기술 · 관제 · 감찰"],
-  ["센타·정부", "지부 밖", "센타 본부 · 정부"],
-  ["지부 밖 사람들", "지부 밖", "아르덴 시 사람들"],
+  ["지부 밖 사람들", "아르덴 시", "아르덴 시 사람들"],
   ["카루다 지도부", "카루다", "카루다 지도부"],
   ["카루다 가르드", "카루다", "가르드"],
   ["카루다 전투부대", "카루다", "카루다 전투부대"],
@@ -116,7 +115,7 @@ export function normalize(raw: unknown): S7 {
     const f = o["focus"];
     const focus = Array.isArray(f) && f.length === 2 && f.every(n => typeof n === "number") ? ([f[0], f[1]] as [number, number]) : null;
     return {
-      name, en: str(o["en"]), zh: str(o["zh"]), ja: str(o["ja"]), group, side: sideOf.get(group) ?? "지부 밖",
+      name, en: str(o["en"]), zh: str(o["zh"]), ja: str(o["ja"]), group, side: sideOf.get(group) ?? "아르덴 시",
       basic: line[0] || summary[0] || "", role: roleFix[name] ?? line[1] ?? "", intro: line.length > 2 ? (line[2] ?? "") : "",
       ...body,
       images: Array.isArray(o["images"]) ? (o["images"] as unknown[]).filter((x): x is string => typeof x === "string") : [], focus,
