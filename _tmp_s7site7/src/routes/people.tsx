@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { G, Page, Pic, Rise } from "@/components/s7";
 import { pageHead } from "@/lib/chapters";
-import { groupOrder, s7Query, searchPeople, shotRows, sides, type Person, type S7 } from "@/lib/s7";
+import { fallbackUrl, groupOrder, s7Query, searchPeople, shotRows, sides, type Person, type S7 } from "@/lib/s7";
 
 export const Route = createFileRoute("/people")({
   validateSearch: z.object({ side: z.string().optional(), q: z.string().optional(), person: z.string().optional() }),
@@ -47,7 +47,7 @@ function Lightbox({ files, base, name, at, setAt }: { files: string[]; base: str
     onTouchStart={e => { const t = e.touches[0]; touch.current = t ? [t.clientX, t.clientY] : null; }}
     onTouchEnd={e => { const s = touch.current, t = e.changedTouches[0]; touch.current = null; if (s && t) { const d = swipe(t.clientX - s[0], t.clientY - s[1]); if (d) step(d); } }}>
     <div className="lb-top"><span>{at + 1} / {files.length}</span><button type="button" className="btn btn-sm" onClick={() => setAt(null)}><X aria-hidden />닫기</button></div>
-    {file && <img key={file} className="lb-img" src={base + file} alt={`${name} 사진 ${at + 1}`} />}
+    {file && <img key={file} className="lb-img" src={base + file} alt={`${name} 사진 ${at + 1}`} onError={e => { const el = e.currentTarget, next = fallbackUrl(el.src); if (next !== el.src) el.src = next; }} />}
     {files.length > 1 && <div className="lb-nav"><button type="button" className="btn" onClick={() => step(-1)}><ArrowLeft aria-hidden />이전 사진</button><button type="button" className="btn" onClick={() => step(1)}>다음 사진<ArrowRight aria-hidden /></button></div>}
   </div>;
 }
