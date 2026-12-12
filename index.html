@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07060d">
+<meta name="robots" content="noindex">
+<title>SORAM</title>
+<meta name="claude:search" content="A dark, starry personal homepage for an adult character-chat creator. A woman holding a glowing globe sits at the top; four gem hairpins orbit her and can be dragged or tapped to switch between four story worlds, recolouring the globe and the scene. Below are news, a swipeable character carousel and music videos, in Korean, Japanese, English and Traditional Chinese.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07060d; --surface:#110f1a; --surface2:#1a1726; --line:rgba(236,232,244,.10);
+  --text:#ece8f4; --text2:#c4bed3; --muted:#9a94ad;
+  --wc:#e0314f; --wc-soft:rgba(224,49,79,.18);
+  --top:60px; --tab:64px;
+  --display:"Hahmlet","IBM Plex Sans KR","Hiragino Mincho ProN","Noto Serif TC",serif;
+  --body:"IBM Plex Sans KR","Hiragino Sans","Noto Sans JP","Noto Sans TC","Apple SD Gothic Neo",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{overflow-x:clip;font-family:var(--body);font-size:16px;line-height:1.8;word-break:keep-all;overflow-wrap:break-word;min-height:100svh;padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom))}
+p,li,h1,h2,h3{text-wrap:pretty}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--wc);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.top{position:fixed;inset:0 0 auto 0;height:calc(var(--top) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)!important;z-index:40;display:flex;align-items:center;gap:16px;padding:0 16px;
+  background:linear-gradient(to bottom,rgba(7,6,13,.92),rgba(7,6,13,.72));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.14em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;transform:rotate(45deg);border-radius:2px;background:var(--wc);transition:background .8s}
+.topnav{display:none;gap:4px;margin-left:24px}
+.topnav a{height:44px;display:flex;align-items:center;padding:0 14px;border-radius:10px;text-decoration:none;font-size:15px;color:var(--text2);transition:color .2s,background .2s}
+.topnav a:hover{color:var(--text);background:var(--surface2)}
+.topnav a[aria-current="true"]{color:var(--text)}
+.langs{margin-left:auto;display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.langs button{height:36px;min-width:40px;padding:0 9px;border-radius:9px;font-size:14px;color:var(--muted);transition:color .2s,background .3s}
+.langs button[aria-pressed="true"]{background:var(--surface2);color:var(--text)}
+
+/* ---------- bottom tab bar ---------- */
+.tabs{position:fixed;inset:auto 0 0 0;z-index:40;height:calc(var(--tab) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
+  display:grid;grid-template-columns:repeat(4,1fr);background:rgba(10,9,17,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;font-size:14px;line-height:1.2;color:var(--muted);transition:color .25s;position:relative}
+.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.tabs a[aria-current="true"]{color:var(--text)}
+.tabs a[aria-current="true"] svg{transform:translateY(-2px);stroke:var(--wc)}
+.tabs a::before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;border-radius:2px;background:var(--wc);transform:scaleX(0);transition:transform .35s var(--ease),background .8s}
+.tabs a[aria-current="true"]::before{transform:scaleX(1)}
+
+/* ---------- home ---------- */
+.home{padding-top:calc(var(--top) + env(safe-area-inset-top));display:grid;grid-template-columns:minmax(0,1fr)}
+.home>*{min-width:0}
+main,footer{overflow-x:clip}
+@supports not (overflow:clip){main,footer{overflow-x:hidden}}
+.stage{position:relative;height:clamp(380px,58svh,560px);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;isolation:isolate}
+.stage.dragging{cursor:grabbing}
+.scene{position:absolute;left:0;top:0;width:1136px;height:769px;transform-origin:0 0;isolation:isolate}
+.scene>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene img{object-fit:fill}
+#globe{z-index:3}
+.l-art{z-index:1}
+.l-glow{z-index:2;background:radial-gradient(circle 360px at 45.55% 67.82%,var(--wc) 0%,transparent 100%);mix-blend-mode:screen;opacity:.3;transition:background 1.2s}
+#stars{z-index:2}
+.l-fig{z-index:5}
+.l-figtint{z-index:6;-webkit-mask:url(img/figure.webp) 0 0/100% 100%;mask:url(img/figure.webp) 0 0/100% 100%;
+  background:radial-gradient(circle 300px at 45.55% 67.82%,var(--wc) 0%,transparent 100%);mix-blend-mode:soft-light;opacity:.42;transition:background 1.2s}
+.orbit-front{position:absolute;inset:0;pointer-events:none;z-index:7}
+.scene>.orbit-back{inset:auto;left:0;top:0;width:0;height:0;overflow:visible;transform-origin:0 0;z-index:2}
+.gem{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;pointer-events:auto;cursor:pointer;will-change:transform;touch-action:none}
+.gem::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(closest-side,rgba(5,3,12,.55),rgba(5,3,12,0));pointer-events:none}
+.gbody{position:absolute;inset:0;display:block;animation:bob 4.6s ease-in-out infinite}
+.gem img{position:relative;display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none;filter:brightness(1.12) saturate(1.18) drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 12px var(--c)) drop-shadow(0 0 5px rgba(0,0,0,.45))}
+.gglow{position:absolute;inset:-48%;border-radius:50%;background:radial-gradient(circle,var(--c) 0%,transparent 60%);mix-blend-mode:screen;opacity:.55;pointer-events:none;animation:gpulse 3.2s ease-in-out infinite}
+.gshine{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) no-repeat;background-size:300% 100%;background-position:150% 0;mix-blend-mode:screen;animation:gsweep 4.2s ease-in-out infinite}
+.spk{position:absolute;width:22%;height:22%;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 4px #fff);opacity:0;pointer-events:none;animation:twinkle 2.6s ease-in-out infinite}
+.spk.s1{left:62%;top:18%}.spk.s2{left:14%;top:44%;width:15%;height:15%;animation-delay:-1.3s}
+.gem.twin{pointer-events:none;visibility:hidden}
+.gem[aria-pressed="true"] .gglow{opacity:.7}
+@keyframes gpulse{0%,100%{transform:scale(.92)}50%{transform:scale(1.06)}}
+@keyframes gsweep{0%,55%{background-position:150% 0}100%{background-position:-50% 0}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}60%{opacity:0;transform:scale(.4) rotate(70deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+.hint{position:absolute;left:50%;bottom:14px;z-index:9;transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:18px;
+  font-size:14px;color:var(--text);background:rgba(7,6,13,.66);border:1px solid var(--line);backdrop-filter:blur(6px);white-space:nowrap;pointer-events:none;transition:opacity .6s,transform .6s}
+.hint svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;animation:swipe 2.4s ease-in-out infinite}
+@keyframes swipe{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+.hint.gone{opacity:0;transform:translate(-50%,8px)}
+.flash{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle 340px at 45.55% 67.82%,var(--wc),transparent 100%);opacity:0;mix-blend-mode:screen}
+.flash.on{animation:flash 1.1s ease-out}
+@keyframes flash{0%{opacity:.38}100%{opacity:0}}
+
+/* world panel */
+.world{position:relative;padding:22px 20px 28px;background:linear-gradient(to bottom,var(--wc-soft),transparent 160px),var(--bg);transition:background 1.2s;border-top:1px solid var(--line)}
+.wtabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 18px;padding:0 20px}
+.wtabs::-webkit-scrollbar{display:none}
+.wtab{flex:0 0 auto;height:36px;display:flex;align-items:center;gap:8px;padding:0 14px 0 10px;border-radius:18px;font-size:14px;color:var(--text2);border:1px solid var(--line);background:var(--surface);transition:color .3s,border-color .3s,background .3s}
+.wtab img{width:20px;height:20px;object-fit:contain;flex:0 0 auto}
+.wtab[aria-selected="true"]{color:var(--text);border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+.wbody{transition:opacity .35s,transform .45s var(--ease)}
+.wbody.out{opacity:0;transform:translateY(8px)}
+.wname{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.3}
+.wseries{margin-top:4px;font-size:15px;font-weight:500;color:color-mix(in srgb,var(--wc) 60%,#fff);transition:color 1s}
+.wtext{margin-top:12px;color:var(--text2);max-width:36em}
+.groups{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.group{min-width:0}
+.group h3{font-size:14px;font-weight:500;color:var(--muted);margin-bottom:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;height:36px;display:inline-flex;align-items:center;padding:0 13px;border-radius:18px;font-size:14px;background:var(--surface2);color:var(--text);white-space:nowrap;border:1px solid transparent;transition:border-color .25s,background .25s}
+.chip:hover,.chip:focus-visible{border-color:color-mix(in srgb,var(--wc) 70%,transparent);background:color-mix(in srgb,var(--wc) 14%,var(--surface2))}
+.glink{margin-top:10px}
+.glink .btn{height:44px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:12px;font-size:15px;font-weight:500;text-decoration:none;
+  background:var(--wc);color:#0b0910;transition:background 1s,transform .2s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.btn.ghost{background:var(--surface2);color:var(--text)}
+.wlink{margin-top:20px}
+
+/* ---------- sections ---------- */
+main section{scroll-margin-top:calc(var(--top) + 8px)}
+.sec{padding:44px 20px 8px;max-width:1120px;margin:0 auto}
+.sec h2{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.35;display:flex;align-items:center;gap:10px}
+.sec h2::before{content:"";width:12px;height:12px;transform:rotate(45deg);border-radius:2px;background:var(--wc);transition:background 1s}
+.sec .lead{margin-top:6px;font-size:14px;color:var(--muted)}
+
+/* news */
+.news{margin-top:18px;display:grid;gap:10px}
+.news button{width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);transition:border-color .25s,background .25s,transform .2s}
+.news button:hover{border-color:rgba(236,232,244,.22);background:var(--surface2)}
+.news button:active{transform:scale(.99)}
+.ndate{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:3.4em}
+.ntitle{font-weight:500;line-height:1.55}
+.ntype{display:inline-block;font-size:14px;line-height:1;padding:6px 9px;border-radius:8px;margin-bottom:6px;color:var(--text);background:var(--surface2)}
+.ntype.notice{background:color-mix(in srgb,var(--wc) 22%,var(--surface2))}
+.news .arrow{width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2}
+.news .nfeat{position:relative;display:flex;align-items:flex-end;padding:0;min-height:210px;overflow:hidden;border-color:color-mix(in srgb,var(--c) 40%,var(--line))}
+.nfeat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.nfeat:hover img{transform:scale(1.04)}
+.nfeat::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,6,13,.92) 8%,rgba(7,6,13,.35) 48%,transparent 72%)}
+.nf-txt{position:relative;z-index:1;width:100%;padding:96px 18px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.nf-txt .ntype{margin:0;background:color-mix(in srgb,var(--c) 55%,#120d1a)}
+.nf-date{font-size:14px;color:var(--text2);font-variant-numeric:tabular-nums}
+.nf-title{flex-basis:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-family:var(--display);font-weight:700;font-size:20px;line-height:1.4;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.sh-wide{aspect-ratio:16/9}
+
+/* carousel */
+.rail-wrap{margin:18px -20px 0;position:relative}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 20px 8px;scroll-padding:0 20px;cursor:grab;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.rail.dragging *{pointer-events:none}
+.card{flex:0 0 40%;max-width:180px;scroll-snap-align:start;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--line);transition:transform .3s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-3px);border-color:rgba(236,232,244,.22)}
+.card .ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--surface2)}
+.card .ph img,.card .ph .bart{position:absolute;inset:0}
+.card .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover .ph img{transform:scale(1.04)}
+.card .ph{flex:0 0 auto}
+.card .meta{flex:1 1 auto;padding:10px 12px 12px;border-top:3px solid var(--c)}
+.card .cw{font-size:14px;color:var(--c)}
+.card .cn{font-family:var(--display);font-weight:700;font-size:17px;line-height:1.35;margin-top:2px;word-break:keep-all}
+.card .cl{font-size:14px;color:var(--text2);margin-top:2px;line-height:1.5}
+.card .cd{font-size:14px;color:var(--c);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card .today{font-size:13px;line-height:1;padding:5px 8px;border-radius:10px;background:var(--c);color:#120d1a;font-weight:700}
+.card.is-today{border-color:var(--c)}
+.card.past{opacity:.62}
+.card.past:hover{opacity:1}
+.bart{position:relative;width:100%;height:100%;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 18%,color-mix(in srgb,var(--c) 34%,transparent),transparent 70%),linear-gradient(180deg,#1c1626,#120e19)}
+.bart i{position:absolute;width:46%;aspect-ratio:1;transform:rotate(45deg);border-radius:14%;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,transparent),transparent 60%);top:22%}
+.bart b{position:relative;font-family:var(--display);font-weight:700;font-size:44px;line-height:1;color:var(--text);letter-spacing:.02em;margin-top:28%}
+.bart small{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:14px;color:var(--text2)}
+.sh-img .bart{height:auto;aspect-ratio:4/3}
+.sh-img .bart b{font-size:64px}
+.dots{display:flex;justify-content:center;gap:2px;margin-top:6px}
+.sec-hrow{display:flex;align-items:center;justify-content:space-between;gap:8px 12px}.sec-hrow h2{min-width:0}.bdall{flex:none;display:inline-flex;align-items:center;gap:1px;height:44px;margin-right:-6px;padding:0 6px;font-size:14px;white-space:nowrap;color:var(--text2);background:none;border:0;transition:color .2s}.bdall svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease)}.bdall:hover,.bdall:focus-visible{color:var(--wc)}.bdall:hover svg{transform:translateX(2px)}.bdall .bd-s{display:none}@media (max-width:520px){.bdall .bd-l{display:none}.bdall .bd-s{display:inline}}
+.cal-h{padding-right:44px}
+.cal-mbar{position:sticky;top:20px;z-index:2;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px -20px 0;padding:8px 20px 10px;background:var(--surface)}
+.cal-mbar::-webkit-scrollbar{display:none}
+.cal-mbar button{flex:0 0 auto;min-width:44px;height:36px;padding:0 10px;border-radius:18px;font-size:14px;color:var(--text2);background:var(--surface2);border:1px solid transparent;transition:border-color .25s,color .25s}
+.cal-mbar button.now{color:var(--text);border-color:var(--wc)}
+.cal-m{padding-top:18px;scroll-margin-top:64px}
+.cal-mh{display:flex;align-items:baseline;gap:8px;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.3}
+.cal-mh small{font-family:inherit;font-weight:400;font-size:14px;color:var(--muted)}
+.cal-pic{position:relative;margin-top:10px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:var(--surface2)}
+.cal-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.2s var(--ease)}
+.cal-m.in .cal-pic img{transform:scale(1)}
+.cal-pic .bart{position:absolute;inset:0}
+.cal-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,6,14,.86),rgba(8,6,14,0) 55%)}
+.cal-pic p{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;font-size:16px;font-weight:600;line-height:1.4;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.cal-pic p span{display:block;font-size:14px;font-weight:400;color:var(--c)}
+.cal-list{margin-top:8px;display:grid}
+.cal-row{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.cal-row:last-child{border-bottom:0}
+.cal-d{flex:0 0 52px;font-size:14px;color:var(--c);font-variant-numeric:tabular-nums}
+.cal-n{font-size:16px;font-weight:600;word-break:keep-all}
+.cal-s{font-size:14px;color:var(--muted)}
+.cal-row.is-today .cal-n::after{content:attr(data-t);margin-left:8px;font-size:13px;font-weight:700;padding:3px 8px;border-radius:10px;background:var(--c);color:#120d1a;vertical-align:2px}
+.dots button{width:28px;height:36px;display:grid;place-items:center}
+.dots button::after{content:"";width:8px;height:8px;border-radius:4px;background:var(--line);transition:width .35s var(--ease),background .35s}
+.dots button[aria-current="true"]::after{width:20px;background:var(--wc)}
+
+/* music */
+.tracks{margin:18px -20px 0;padding:4px 20px 8px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:min(74%,300px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.tracks::-webkit-scrollbar{display:none}
+.tracks.dragging{cursor:grabbing;scroll-snap-type:none}
+.tracks.dragging .track{pointer-events:none}
+.track{display:grid;grid-template-columns:1fr;gap:10px;align-content:start;text-align:left;width:100%;padding:10px;border-radius:16px;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);transition:border-color .25s,background .25s}
+.track:hover{border-color:rgba(236,232,244,.22);background:var(--surface2)}
+.cover{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 30% 30%,var(--c),#0d0b14 75%)}
+.cover span{position:absolute;inset:auto 0 0 0;padding:6px 9px;font-family:var(--display);font-weight:700;font-size:15px}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .play{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(7,6,13,.72);display:grid;place-items:center}
+.cover .play svg{width:16px;height:16px;fill:var(--text);margin-left:2px}
+.tt{font-family:var(--display);font-weight:700;font-size:18px;line-height:1.35;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.new{font-family:var(--body);font-size:14px;font-weight:600;line-height:1;padding:5px 7px;border-radius:7px;background:var(--wc);color:#0b0910;transition:background 1s}
+.ts{font-size:14px;color:var(--text2);margin-top:2px}
+.tv{font-size:14px;color:var(--muted);margin-top:2px}
+.trchips{margin-top:16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:2px 20px}
+.trchips::-webkit-scrollbar{display:none}
+.trchips button{flex:0 0 auto;height:36px;padding:0 14px;border-radius:18px;font-size:14px;color:var(--text2);background:var(--surface);border:1px solid var(--line);transition:border-color .25s,color .25s,background .25s}
+.trchips button[aria-pressed="true"]{color:var(--text);border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--surface))}
+.ups{margin-top:14px;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.upnote{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.up{padding:10px 12px 10px 15px;border-radius:12px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden;min-width:0}
+.up::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--c)}
+.upt{font-size:15px;font-weight:600;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.upn{margin-top:2px;font-size:14px;color:var(--text2);line-height:1.5;word-break:keep-all}
+.trchips .cnt{margin-left:4px;color:var(--muted);font-size:13px}
+.trmore{display:block;margin:16px auto 0;height:44px;padding:0 22px;border-radius:22px;font-size:15px;color:var(--text);background:var(--surface2);border:1px solid var(--line)}
+.trmore:hover{border-color:rgba(236,232,244,.22)}
+.trmore[hidden]{display:none}
+
+/* footer */
+footer{max-width:1120px;margin:56px auto 0;padding:24px 20px 32px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:14px;color:var(--muted)}
+footer nav{display:flex;gap:4px;margin-left:auto}
+footer nav a{height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border-radius:10px;text-decoration:none;color:var(--text2)}
+footer nav a:hover{background:var(--surface2);color:var(--text)}
+footer svg{width:16px;height:16px;fill:currentColor}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- sheet ---------- */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(3,2,8,.66);opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:61;left:0;right:0;bottom:0;max-height:88svh;overflow:auto;border-radius:20px 20px 0 0;background:var(--surface);border-top:1px solid var(--line);
+  transform:translateY(105%);transition:transform .45s var(--ease);padding:8px 20px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.sheet.open{transform:none}
+.grab{display:block;width:100%;height:28px;position:sticky;top:-8px;z-index:2;background:var(--surface)}
+.grab::after{content:"";display:block;width:44px;height:5px;border-radius:3px;background:rgba(236,232,244,.25);margin:10px auto 0}
+.sheet .x{position:absolute;right:10px;top:8px;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;z-index:3}
+.sheet .x svg{width:20px;height:20px;stroke:var(--text2);stroke-width:2}
+.sh-img{border-radius:14px;overflow:hidden;margin-top:6px;max-height:52svh}
+.sh-img img{width:100%;height:100%;max-height:52svh;object-fit:cover}
+.sh-w{margin-top:16px;font-size:14px;color:var(--c,var(--wc))}
+.sh-t{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.35}
+.sh-sub{font-size:14px;color:var(--muted);margin-top:2px}
+.sh-p{margin-top:12px;color:var(--text2)}
+.sh-a{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.vers{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.vers button{height:36px;padding:0 13px;border-radius:18px;font-size:14px;background:var(--surface2);color:var(--text2);border:1px solid transparent}
+.vers button[aria-pressed="true"]{color:var(--text);border-color:var(--wc)}
+.yt{margin-top:6px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.yt iframe{width:100%;height:100%;border:0}
+
+
+/* search (!검색) */
+.srch{margin-left:auto;position:relative;flex:0 0 auto;height:44px;padding:0 14px 0 12px;display:inline-flex;align-items:center;gap:6px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--text);transition:border-color .3s,background .3s}
+.srch:hover{border-color:var(--wc);background:var(--surface2)}
+.srch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.srch-l{font-weight:500;font-size:15px;line-height:1;white-space:nowrap}
+.srch span{position:absolute;top:4px;left:26px;font-family:var(--display);font-weight:700;font-size:13px;line-height:1;color:var(--wc);animation:srchBlink 2.8s ease-in-out infinite}
+@keyframes srchBlink{0%,70%,100%{opacity:1}80%{opacity:.25}}
+.srch + .langs{margin-left:0}
+/* narrow phones: language pill folds to the current language, tap to open */
+@media (max-width:520px){
+  .top{gap:10px}
+  .langs{position:relative}
+  .langs:not(.open) button:not([aria-pressed="true"]){display:none}
+  .langs.open{position:absolute;right:16px;top:calc(env(safe-area-inset-top) + (var(--top) - 44px)/2);z-index:2;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:langIn .25s var(--ease)}
+  .langs:not(.open) button[aria-pressed="true"]{background:none;color:var(--text);min-width:44px;position:relative;padding-right:16px}
+  .langs:not(.open) button[aria-pressed="true"]::after{content:"";position:absolute;right:7px;top:50%;width:5px;height:5px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-70%) rotate(45deg)}
+}
+@keyframes langIn{from{opacity:0;transform:translateX(8px)}}
+.cmd{margin-top:14px;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 8px 6px 14px;border-radius:16px;background:var(--surface2);border:1px solid var(--line);transition:border-color .3s,box-shadow .3s}
+.cmd:focus-within{border-color:var(--wc);box-shadow:0 0 0 4px var(--wc-soft)}
+.cmd-k{flex:0 0 auto;font-family:var(--display);font-weight:700;font-size:18px;color:var(--wc);letter-spacing:.02em}
+.cmd input{flex:1 1 auto;min-width:0;height:44px;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:17px}
+.cmd input::placeholder{color:var(--muted)}
+.cmd input::-webkit-search-cancel-button{display:none}
+.cmd-x{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--muted)}
+.cmd-x[hidden]{display:none}
+.cmd-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.cmd-note{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--wc-soft);font-size:15px;line-height:1.7;color:var(--text2);word-break:keep-all}
+.cmd-note b{color:var(--text);font-weight:600}
+.cmd-sug{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.cmd-sug[hidden]{display:none}
+.cmd-sug button{height:36px;padding:0 14px;border-radius:18px;font-size:14px;color:var(--text2);background:var(--surface);border:1px solid var(--line);transition:border-color .25s,color .25s}
+.cmd-sug button:hover{color:var(--text);border-color:var(--wc)}
+.srs{margin-top:16px;display:grid;gap:8px}
+.srs-h{font-size:14px;color:var(--muted)}
+.sres{position:relative;display:block;width:100%;text-align:left;padding:12px 14px 12px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);overflow:hidden;opacity:0;transform:translateY(8px);animation:srIn .45s var(--ease) forwards;transition:border-color .25s,background .25s}
+.sres::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--c)}
+.sres:hover{border-color:var(--c);background:var(--surface2)}
+.sres-k{font-size:13px;color:var(--c)}
+.sres-t{margin-top:2px;font-size:17px;font-weight:600;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.sres-s{margin-top:2px;font-size:14px;color:var(--text2);line-height:1.5;word-break:keep-all}
+.sres mark{background:none;color:var(--c);font-weight:700}
+.srs-none{padding:18px 4px;font-size:15px;color:var(--text2);line-height:1.7}
+@keyframes srIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sres{animation:none;opacity:1;transform:none}.srch span{animation:none}}
+
+/* ---------- wide screens ---------- */
+@media (min-width:600px){
+  .card{flex-basis:26%}
+  .ups{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tracks{grid-auto-columns:calc((100% - 52px)/2.6)}
+}
+@media (min-width:900px){
+  body{padding-bottom:0}
+  .tabs{display:none}
+  .topnav{display:flex}
+  .top{padding:0 28px}
+  .home{grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);height:max(520px,calc(100svh - 150px));max-height:860px}
+  #news{padding-top:30px}
+  .stage{height:auto}
+  .world{border-top:0;border-left:1px solid var(--line);padding:36px 36px;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;
+    background:linear-gradient(to right,var(--wc-soft),transparent 260px),var(--bg)}
+  .wtabs{margin:0 0 22px;padding:0;flex-wrap:wrap}
+  .chips{margin:0;padding:0;flex-wrap:wrap}
+  .sec{padding:64px 28px 8px}
+  .rail-wrap{margin:18px 0 0}
+  .rail{padding:4px 0 8px;scroll-padding:0}
+  .trchips{margin-left:0;margin-right:0;padding:2px 0;flex-wrap:wrap}
+  .card{flex-basis:calc((100% - 84px)/7);max-width:none}
+  .tracks{margin:18px 0 0;padding:4px 0 8px;scroll-padding:0;grid-auto-columns:calc((100% - 40px)/3.3);gap:14px}
+  .ups{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .news{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-auto-rows:auto}
+  .news .nfeat{grid-row:span 6;min-height:100%}
+  .nf-title{font-size:24px}
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(560px,92vw);max-height:86vh;border-radius:20px;border:1px solid var(--line);
+    transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;transition:transform .4s var(--ease),opacity .3s}
+  .sheet.open{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  .grab{display:none}
+  .sheet{padding-top:20px}
+  .cal-mbar{top:-20px;display:grid;grid-template-columns:repeat(6,1fr);margin:14px 0 0;padding:8px 0 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+/* BGM: 첫 터치에 재생, 오른쪽 아래 작은 켜기·끄기 버튼 */
+.bgm{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;width:48px;height:48px;border-radius:50%;display:none;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,.35);transition:border-color .3s,transform .25s}
+.bgm.ready{display:grid}
+.bgm:hover{border-color:var(--wc)}
+.bgm:active{transform:scale(.92)}
+.bgm .eq{display:flex;align-items:flex-end;gap:3px;height:18px}
+.bgm .eq i{width:3px;height:5px;border-radius:2px;background:var(--wc);transition:height .3s}
+.bgm.on .eq i{animation:bgmEq 1s ease-in-out infinite}
+.bgm.on .eq i:nth-child(2){animation-delay:-.35s}.bgm.on .eq i:nth-child(3){animation-delay:-.7s}.bgm.on .eq i:nth-child(4){animation-delay:-.2s}
+.bgm:not(.on)::after{content:"";position:absolute;width:26px;height:2px;border-radius:2px;background:var(--muted);transform:rotate(-40deg)}
+@keyframes bgmEq{0%,100%{height:5px}50%{height:18px}}
+@media (prefers-reduced-motion:reduce){.bgm.on .eq i{animation:none;height:12px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#home" aria-label="SORAM"><i aria-hidden="true"></i>SORAM</a>
+  <nav class="topnav" aria-label="menu">
+    <a href="#home" data-k="home"></a><a href="#news" data-k="news"></a><a href="#chars" data-k="chars"></a><a href="#soon" data-k="soon"></a><a href="#music" data-k="music"></a>
+  </nav>
+  <button class="srch" id="srchBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><b class="srch-l" data-k="srchBtn"></b><span aria-hidden="true">!</span></button>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-lang="ko">한</button><button data-lang="ja">日</button><button data-lang="en">EN</button><button data-lang="zh">繁</button>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="home" aria-label="home">
+    <div class="stage" id="stage">
+      <div class="scene" id="scene">
+        <img class="l-art" src="img/art.webp" alt="" draggable="false">
+        <div class="l-glow"></div>
+        <canvas id="stars"></canvas>
+        <div class="orbit-back" id="orbitBack"></div>
+        <canvas id="globe"></canvas>
+        <img class="l-fig" src="img/figure.webp" alt="" draggable="false">
+        <div class="l-figtint"></div>
+        <div class="flash" id="flash"></div>
+      </div>
+      <div class="orbit-front" id="orbitFront"></div>
+      <p class="hint" id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M15 8l4 4-4 4M9 8l-4 4 4 4"/></svg><span data-k="hint"></span></p>
+    </div>
+
+    <div class="world" id="world" aria-live="polite">
+      <div class="wtabs" role="tablist" id="wtabs"></div>
+      <div class="wbody" id="wbody"></div>
+    </div>
+  </section>
+
+  <section id="news" class="sec" aria-labelledby="h-news">
+    <h2 id="h-news" class="rv" data-k="news"></h2>
+    <div class="news" id="newsList"></div>
+  </section>
+
+  <section id="chars" class="sec" aria-labelledby="h-chars">
+    <div class="sec-hrow rv">
+      <h2 id="h-chars" data-k="charsTitle"></h2>
+      <button class="bdall" id="bdAll" type="button"><span class="bd-l" data-k="bdAll"></span><span class="bd-s" data-k="bdAllS"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+    <p class="lead rv" id="bdLead"></p>
+    <div class="rail-wrap rv">
+      <div class="rail" id="rail"></div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <section id="soon" class="sec" aria-labelledby="h-soon">
+    <h2 id="h-soon" class="rv" data-k="soonTitle"></h2>
+    <div class="trchips rv" id="upChips" role="group" aria-label="filter"></div>
+    <div class="ups" id="ups"></div>
+    <button class="trmore" id="upMore" hidden></button>
+  </section>
+
+  <section id="music" class="sec" aria-labelledby="h-music">
+    <h2 id="h-music" class="rv" data-k="music"></h2>
+    <div class="trchips rv" id="trChips" role="group" aria-label="filter"></div>
+    <div class="tracks" id="tracks"></div>
+    <button class="trmore" id="trMore" hidden></button>
+  </section>
+
+  <footer>
+    <span>© SORAM</span>
+    <nav aria-label="links">
+      <a href="https://x.com/soram_5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg>@soram_5</a>
+      <a href="https://litt.ly/soram_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.2 4.2l-2 2-1.4-1.4 2-2a1 1 0 1 0-1.4-1.4L12 13.4a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.2-4.2l2-2 1.4 1.4-2 2a1 1 0 1 0 1.4 1.4L12 10.6a1 1 0 0 1 1.4 0Z"/></svg><span data-k="littly"></span></a>
+    </nav>
+  </footer>
+</main>
+
+<nav class="tabs" aria-label="menu">
+  <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M3 14c3 1.6 15 1.6 18-2.2"/></svg><span data-k="home"></span></a>
+  <a href="#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10H4Z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg><span data-k="news"></span></a>
+  <a href="#chars"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg><span data-k="chars"></span></a>
+  <a href="#soon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span data-k="soon"></span></a>
+  <a href="#music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span data-k="music"></span></a>
+</nav>
+
+<button class="bgm" id="bgmBtn" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+<audio id="bgm" src="bgm/main.mp3" loop preload="auto"></audio>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" tabindex="-1">
+  <span class="grab" id="grab" aria-hidden="true"></span>
+  <button class="x" id="shX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="sr" data-k="close"></span></button>
+  <div id="shBody"></div>
+</div>
+
+
+<script>
+/* =====================================================================
+   DATA (copy is a draft for SORAM to check)
+   ===================================================================== */
+const UI = {
+  home:{ko:"홈",ja:"ホーム",en:"Home",zh:"首頁"},
+  news:{ko:"소식",ja:"お知らせ",en:"News",zh:"消息"},
+  chars:{ko:"캐릭터",ja:"キャラクター",en:"Characters",zh:"角色"},
+  music:{ko:"음악",ja:"音楽",en:"Music",zh:"音樂"},
+  srchT:{ko:"무엇이든 찾아보세요",ja:"なんでも探してみてください",en:"Look anything up",zh:"想找什麼都可以"},
+  bgmOn:{ko:"배경음악 켜기",ja:"BGMをオン",en:"Turn music on",zh:"開啟音樂"},bgmOff:{ko:"배경음악 끄기",ja:"BGMをオフ",en:"Turn music off",zh:"關閉音樂"},srchBtn:{ko:"문의",ja:"質問",en:"Ask",zh:"提問"},
+  srchPh:{ko:"키워드",ja:"キーワード",en:"keyword",zh:"關鍵字"},
+  srchNote:{ko:"<b>궁금한 점은 AI가 답변해 줘요.</b> 내용은 유저님만 볼 수 있어요. 버그 제보나 소람님께 하고 싶은 말은 티팟 댓글로 부탁드려요!",
+    ja:"<b>気になることはAIが答えてくれます。</b>内容はあなたにしか見えません。バグ報告やSORAMさんへのメッセージは、Teapotのコメントでお願いします！",
+    en:"<b>An AI answers your questions.</b> Only you can see what you ask. For bug reports or messages to SORAM, please leave a comment on Teapot!",
+    zh:"<b>想知道的事，AI 會回答你。</b>內容只有你看得到。錯誤回報或想對 SORAM 說的話，請在 Teapot 留言喔！"},
+  srchSug:{ko:"이렇게 찾아보세요",ja:"たとえば",en:"Try",zh:"試試看"},
+  srchCnt:{ko:"찾은 것 {n}개",ja:"{n}件見つかりました",en:"{n} found",zh:"找到 {n} 項"},
+  srchNone:{ko:"찾는 내용이 없어요. 이름이나 작품 이름으로 다시 찾아보세요.",ja:"見つかりませんでした。名前や作品名で探してみてください。",en:"Nothing found. Try a name or a title.",zh:"沒有找到。請試著用名字或作品名搜尋。"},
+  kChar:{ko:"캐릭터",ja:"キャラクター",en:"Character",zh:"角色"},
+  kWorld:{ko:"세계",ja:"世界",en:"World",zh:"世界"},
+  kNews:{ko:"소식",ja:"お知らせ",en:"News",zh:"消息"},
+  kMusic:{ko:"음악",ja:"音楽",en:"Music",zh:"音樂"},
+  kSoon:{ko:"앞으로 나올 작품",ja:"今後の作品",en:"Coming up",zh:"即將推出"},
+  kBday:{ko:"생일",ja:"誕生日",en:"Birthday",zh:"生日"},
+  hint:{ko:"보석을 누르거나 옆으로 밀어 보세요",ja:"宝石をタップするか、横にスワイプ",en:"Tap a gem or swipe sideways",zh:"點擊寶石，或左右滑動"},
+  charsTitle:{ko:"이달의 생일 캐릭터",ja:"今月の誕生日キャラクター",en:"Birthdays this month",zh:"本月壽星角色"},
+  bdLead:{ko:"{m}월에 태어난 캐릭터 {n}명",ja:"{m}月生まれのキャラクター {n}人",en:"{n} characters born in {M}",zh:"{m}月出生的角色 {n}位"},
+  bdAll:{ko:"전체 생일 목록 보기",ja:"誕生日一覧を見る",en:"See all birthdays",zh:"查看全部生日"},
+  bdAllS:{ko:"전체 보기",ja:"一覧",en:"All",zh:"全部"},
+  bdAllT:{ko:"캐릭터 생일 달력",ja:"キャラクター誕生日カレンダー",en:"Character birthday calendar",zh:"角色生日月曆"},
+  bdAllL:{ko:"1월부터 12월까지, 캐릭터 {n}명의 생일이에요.",ja:"1月から12月まで、{n}人のキャラクターの誕生日です。",en:"Birthdays of {n} characters, January to December.",zh:"從1月到12月，{n}位角色的生日。"},
+  bdCnt:{ko:"{n}명",ja:"{n}人",en:"{n}",zh:"{n}位"},
+  upPostNote:{ko:"포스타입 온리 작품은 출시 6개월 뒤에 이식돼요.",ja:"Postype限定作品は、公開から6か月後に移植されます。",en:"Postype-only works are ported six months after release.",zh:"Postype 限定作品會在上架6個月後移植。"},
+  bdToday:{ko:"오늘 생일",ja:"今日が誕生日",en:"Today",zh:"今天生日"},
+  bdLine:{ko:"{d} 생일",ja:"{d}が誕生日",en:"Birthday: {d}",zh:"{d}生日"},
+  close:{ko:"닫기",ja:"閉じる",en:"Close",zh:"關閉"},
+  littly:{ko:"리틀리",ja:"リットリー",en:"litt.ly",zh:"litt.ly"},
+  notice:{ko:"공지",ja:"お知らせ",en:"Notice",zh:"公告"},
+  update:{ko:"업데이트",ja:"更新",en:"Update",zh:"更新"},
+  goods:{ko:"굿즈",ja:"グッズ",en:"Goods",zh:"周邊"},
+  site:{ko:"사이트 보기",ja:"サイトを見る",en:"Visit site",zh:"前往網站"},
+  teapot:{ko:"티팟에서 보기",ja:"Teapotで見る",en:"Open on Teapot",zh:"在 Teapot 查看"},
+  marpple:{ko:"마플샵에서 보기",ja:"マープルショップで見る",en:"Open Marpple Shop",zh:"前往 Marpple 商店"},
+  youtube:{ko:"유튜브에서 보기",ja:"YouTubeで見る",en:"Watch on YouTube",zh:"在 YouTube 觀看"},
+  versions:{ko:"버전",ja:"バージョン",en:"Versions",zh:"版本"},
+  all:{ko:"전체",ja:"すべて",en:"All",zh:"全部"},
+  etc:{ko:"그 밖",ja:"その他",en:"Others",zh:"其他"},
+  soon:{ko:"예정",ja:"予定",en:"Upcoming",zh:"預定"},
+  soonTitle:{ko:"앞으로 나올 작품",ja:"これから出る作品",en:"Coming up",zh:"即將推出"},
+  upNew:{ko:"신작 예정",ja:"新作予定",en:"New works",zh:"新作預定"},
+  upPort:{ko:"이식 예정",ja:"移植予定",en:"Moving to Teapot",zh:"移植預定"},
+  upPost:{ko:"포스타입 온리",ja:"ポスタイプ限定",en:"Postype only",zh:"Postype 限定"},
+  upPortNote:{ko:"순서는 아직 정하지 않았어요.",ja:"順番はまだ決まっていません。",en:"The order isn't decided yet.",zh:"順序尚未決定。"},
+  upMore:{ko:"{n}개 더 보기",ja:"あと{n}件を見る",en:"Show {n} more",zh:"再看 {n} 個"},
+  more:{ko:"{n}곡 더 보기",ja:"あと{n}曲を見る",en:"Show {n} more",zh:"再看 {n} 首"},
+};
+
+const WORLDS = [
+  { c:"#e0314f", tab:{ko:"소라시의 밤",ja:"ソラ市の夜",en:"Sora by Night",zh:"索拉市之夜"},
+    name:{ko:"소라시의 밤",ja:"ソラ市の夜",en:"Sora City by Night",zh:"索拉市之夜"},
+    series:{ko:"KINK · 청해각의 밤",ja:"KINK · 青海閣の夜",en:"KINK · Nights at Cheonghaegak",zh:"KINK · 青海閣之夜"},
+    text:{ko:"바다를 낀 도시 소라시. 해가 지면 이 도시는 다른 얼굴이 된다. 회원제 클럽 KINK와 청해각의 이야기가 같은 밤 아래에서 이어진다.",
+          ja:"海に面した街、ソラ市。日が沈むと、この街は別の顔を見せる。会員制クラブKINKと青海閣の物語が、同じ夜の下で続いていく。",
+          en:"Sora City sits by the sea. After sunset it turns into another city. The members-only club KINK and the story of Cheonghaegak run on under the same night.",
+          zh:"臨海的城市索拉市。太陽下山後，這座城市換上另一副面孔。會員制俱樂部KINK與青海閣的故事，在同一片夜色下延續。"},
+    groups:[
+      {t:"KINK", link:{u:"https://club-kink.lovable.app",l:{ko:"KINK 사이트 보기",ja:"KINKサイトを見る",en:"Visit KINK site",zh:"前往 KINK 網站"}}, n:[["테오","テオ","Teo"],["하루","ハル","Haru"],["루카","ルカ","Luca"],["카인","カイン","Cain"],["레오","レオ","Leo"],["차태건","チャ・テゴン","Cha Taegeon"],["이호선","イ・ホソン","Lee Hoseon"],["나정오","ナ・ジョンオ","Na Jeong-o"]]},
+      {t:{ko:"청해각의 밤",ja:"青海閣の夜",en:"Cheonghaegak",zh:"青海閣之夜"}, n:[["함태수","ハム・テス","Ham Taesu"],["함태윤","ハム・テユン","Ham Taeyun"],["함진권","ハム・ジングォン","Ham Jingwon"],["함승운","ハム・スンウン","Ham Seungwoon"],["주도윤","チュ・ドユン","Ju Doyun"]]}],
+    link:null },
+  { c:"#f2a93b", tab:{ko:"소라시의 낮",ja:"ソラ市の昼",en:"Sora by Day",zh:"索拉市之晝"},
+    name:{ko:"소라시의 낮",ja:"ソラ市の昼",en:"Sora City by Day",zh:"索拉市之晝"},
+    series:{ko:"현대 · 연예계 · 그레이노이즈",ja:"現代 · 芸能界 · グレイノイズ",en:"Modern · Showbiz · Greynoise",zh:"現代 · 演藝圈 · Greynoise"},
+    text:{ko:"같은 도시 소라시의 낮. 카메라 앞에 서는 사람들이 있고, 작은 라이브바에서 시작한 밴드 그레이노이즈가 있다. 평범한 하루 사이로 누군가의 이야기가 스친다.",
+          ja:"同じ街、ソラ市の昼。カメラの前に立つ人たちがいて、小さなライブバーから始まったバンド、グレイノイズがいる。ありふれた一日の隙間を、誰かの物語がかすめていく。",
+          en:"The same Sora City, by day. Some people stand in front of cameras; a band called Greynoise got its start in a small live bar. Someone's story slips past in an ordinary day.",
+          zh:"同一座索拉市的白天。有站在鏡頭前的人，也有從小小Live酒吧起步的樂團Greynoise。平凡的日子裡，總有誰的故事擦肩而過。"},
+    groups:[
+      {t:{ko:"연예계",ja:"芸能界",en:"Showbiz",zh:"演藝圈"}, n:[["설도하","ソル・ドハ","Seol Doha"],["범주호","ボム・ジュホ","Beom Juho"],["강유진","カン・ユジン","Kang Yujin"]]},
+      {t:{ko:"그레이노이즈",ja:"グレイノイズ",en:"Greynoise",zh:"Greynoise"}, n:[["김준","キム・ジュン","Kim Jun"],["이리안","イ・リアン","Lee Rian"],["안성훈","アン・ソンフン","Ahn Seonghun"],["주하은","チュ・ハウン","Ju Haeun"]]}],
+    link:null },
+  { c:"#3fc98a", tab:{ko:"만귀록",ja:"万鬼録",en:"Mangwirok",zh:"萬鬼錄"},
+    name:{ko:"만귀록",ja:"万鬼録",en:"Mangwirok",zh:"萬鬼錄"},
+    series:{ko:"만귀국 · 에리스리톨 연방",ja:"万鬼国 · エリスリトール連邦",en:"Mangwi · Erythritol Federation",zh:"萬鬼國 · 赤藻糖醇聯邦"},
+    text:{ko:"1,000년 전 통일된 국가 만귀국. 왕권이 사라진 지 오래인 이곳은 '돈'과 '주술'로 굴러가는 나라이다. 바다 건너에는 서양 마법국가 에리스리톨 연방이 있다.",
+          ja:"千年前に統一された国、万鬼国。王権が消えて久しいこの地は、「金」と「呪術」で回る国だ。海の向こうには、西洋の魔法国家エリスリトール連邦がある。",
+          en:"Mangwi was unified a thousand years ago. The crown is long gone, and the country now runs on money and sorcery. Across the sea lies the Erythritol Federation, a western nation of magic.",
+          zh:"千年前統一的國家，萬鬼國。王權早已消失，這裡是靠「金錢」與「咒術」運轉的國度。大海彼岸，是西方魔法國家赤藻糖醇聯邦。"},
+    groups:[
+      {t:{ko:"경매장 편 · 황보家",ja:"オークション編 · 皇甫家",en:"Auction · House Hwangbo",zh:"拍賣篇 · 皇甫家"}, n:[["황보유제","ファンボ・ユジェ","Hwangbo Yuje","皇甫裕濟"],["황보이소","ファンボ・イソ","Hwangbo Iso","皇甫而素"],["황보목","ファンボ・モク","Hwangbo Mok","皇甫穆"],["황보람","ファンボ・ラム","Hwangbo Ram","皇甫嵐"]]}],
+    link:{u:"https://mangwirok.lovable.app",l:{ko:"만귀록 사이트 보기",ja:"万鬼録サイトを見る",en:"Visit Mangwirok site",zh:"前往萬鬼錄網站"}} },
+  { c:"#3aa8ff", tab:{ko:"센타7",ja:"センタ7",en:"SENTA7",zh:"SENTA7"},
+    name:{ko:"센타7",ja:"センタ7",en:"SENTA7",zh:"SENTA7"},
+    series:{ko:"센티넬 · 가이드",ja:"センチネル · ガイド",en:"Sentinel · Guide",zh:"哨兵 · 嚮導"},
+    text:{ko:"60년 전부터 나타난 신인류, 센티넬. 능력을 쓸수록 줄어드는 가이딩 에너지는 가이드가 채운다. 무대는 센티나 연합국의 센타 7지부다.",
+          ja:"六十年前から現れた新人類、センチネル。能力を使うほど減っていくガイディングエネルギーは、ガイドが満たす。舞台はセンティナ連合国、センタ第7支部。",
+          en:"Sentinels are a new kind of human who first appeared sixty years ago. Every use of power drains their guiding energy, and only a guide can refill it. The story is set in SENTA Branch 7 of the Sentina Union.",
+          zh:"六十年前出現的新人類——哨兵。能力用得越多，嚮導能量就越少，只有嚮導能補滿。舞台是森蒂納聯合國的SENTA第7支部。"},
+    groups:[
+      {t:"SENTA7", n:[["에녹","エノク","Enoch","以諾"],["마키아","マキア","Makia","瑪奇亞"],["타린","タリン","Tarin","塔林"]]}],
+    link:{u:"https://senta7.lovable.app",l:{ko:"SENTA7 사이트 보기",ja:"SENTA7サイトを見る",en:"Visit SENTA7 site",zh:"前往 SENTA7 網站"}} },
+];
+
+/* 앞으로 나올 작품: 2026-12-12 소람이 준 목록. g = new(신작 예정) / port(이식 예정, 순서 미정) / post(포스타입 온리)
+   t = 제목 [ko, ja, en, zh], n = 덧붙임 [ko, ja, en, zh] (없으면 생략). 번역은 초안. */
+const UPCOMING = [
+ {g:"new", t:["고진래","コ・ジンレ","Go Jinrae","Go Jinrae"]},
+ {g:"new", t:["경주빈","キョン・ジュビン","Gyeong Jubin","Gyeong Jubin"]},
+ {g:"new", t:["카루다","カルダ","Karuda","卡魯達"]},
+ {g:"new", t:["도화구","ト・ファグ","Do Hwagu","Do Hwagu"]},
+ {g:"port", t:["남친 강유진","彼氏 カン・ユジン","Boyfriend Kang Yujin","男友 Kang Yujin"]},
+ {g:"port", t:["자낮 아이돌 남친 서제이","自己肯定感の低いアイドル彼氏 ソ・ジェイ","Low-Self-Esteem Idol Boyfriend Seo Jay","低自尊偶像男友 Seo Jay"]},
+ {g:"port", t:["바닐라 윤도재","バニラ ユン・ドジェ","Vanilla Yun Dojae","香草 Yun Dojae"]},
+ {g:"port", t:["야구선수 권재하","野球選手 クォン・ジェハ","Baseball Player Kwon Jaeha","棒球選手 Kwon Jaeha"]},
+ {g:"port", t:["남편선물 백이현 서우진","夫のプレゼント ペク・イヒョン&ソ・ウジン","Husband Gift: Baek Ihyeon & Seo Woojin","丈夫禮物 Baek Ihyeon & Seo Woojin"]},
+ {g:"port", t:["촉수 메이드팬션 오아시스","触手メイドペンション オアシス","Tentacle Maid Pension Oasis","觸手女僕民宿 Oasis"]},
+ {g:"port", t:["이로운","イ・ロウン","Lee Roun","Lee Roun"]},
+ {g:"port", t:["우리와 당신 하루&레오","僕らとあなた ハル&レオ","Us and You: Haru & Leo","我們與你 Haru & Leo"]},
+ {g:"port", t:["촬영 남친 최우연","撮影彼氏 チェ・ウヨン","Photoshoot Boyfriend Choi Wooyeon","攝影男友 Choi Wooyeon"], n:["리뉴얼 중","リニューアル中","Being renewed","改版中"]},
+ {g:"port", t:["윈터본 가문의 세 남자","ウィンターボーン家の三人の男","Three Men of House Winterborne","溫特伯恩家的三個男人"], n:["팅글 비공개 구작","Tingle 非公開の旧作","An older work, private on Tingle","Tingle 未公開舊作"]},
+ {g:"port", t:["무지성! 극락! 절륜!","無思考!極楽!絶倫!","Mindless! Bliss! Insatiable!","無腦！極樂！絕倫！"], n:["인큐버스 메이드 저택 시리즈로 통합 리뉴얼 예정","インキュバスメイド屋敷シリーズとして統合リニューアル予定","To be merged and renewed as the Incubus Maid Mansion series","預定整合改版為「夢魔女僕宅邸」系列"]},
+ {g:"port", t:["자낮 아저씨 최겨울","自己肯定感の低いおじさん チェ・ギョウル","Low-Self-Esteem Older Man Choi Gyeoul","低自尊大叔 Choi Gyeoul"]},
+ {g:"port", t:["드래곤 남편 유스티안","ドラゴンの夫 ユスティアン","Dragon Husband Justian","龍族丈夫 Justian"], n:["에테르가르드 시리즈 1·2 리뉴얼 뒤 업로드 예정","エーテルガルドシリーズ1・2のリニューアル後に公開予定","Coming after Aethergard 1 and 2 are renewed","以太加德系列 1、2 改版後上傳"]},
+ {g:"port", t:["시한부 센티넬 태하","余命わずかなセンチネル テハ","Terminal Sentinel Taeha","時日無多的哨兵 Taeha"]},
+ {g:"port", t:["물개 백사온","オットセイ ペク・サオン","Seal Baek Saon","海狗 Baek Saon"]},
+ {g:"port", t:["아저씨들의 비밀휴가","おじさんたちの秘密の休暇","The Older Men's Secret Vacation","大叔們的秘密假期"]},
+ {g:"port", t:["두라한","デュラハン","Dullahan","無頭騎士 Dullahan"]},
+ {g:"port", t:["하람체대 알파 도미넌트","ハラム体育大学 アルファ・ドミナント","Haram Sports University: Alpha Dominant","Haram 體大 Alpha Dominant"]},
+ {g:"port", t:["17MBTI","17MBTI","17MBTI","17MBTI"], n:["고등학교 버전 · 대학교 버전","高校版 · 大学版","High school and college versions","高中版 · 大學版"]},
+ {g:"post", t:["감각동기화게임 - TGOD","感覚同期ゲーム - TGOD","Sensory Sync Game - TGOD","感官同步遊戲 - TGOD"]},
+ {g:"post", t:["엄친아 하기도","母の友達の息子 ハ・ギド","Mom's Friend's Son Ha Gido","媽媽朋友的兒子 Ha Gido"]},
+ {g:"post", t:["내 버튜버의 두 얼굴 - 유민유","私のVTuberの二つの顔 - ユ・ミニュ","The Two Faces of My VTuber - Yu Minyu","我的 VTuber 的兩張臉 - Yu Minyu"]},
+ {g:"post", t:["보스의 애완토끼","ボスのペットのウサギ","The Boss's Pet Bunny","老大的寵物兔"]},
+ {g:"post", t:["오베론 폰 노르하임","オベロン・フォン・ノルハイム","Oberon von Norheim","奧伯龍·馮·諾海姆"]},
+ {g:"post", t:["블레이즈 Team Moon Back","ブレイズ Team Moon Back","Blaze Team Moon Back","Blaze Team Moon Back"]},
+ {g:"post", t:["해인","ヘイン","Haein","Haein"]},
+ {g:"post", t:["알파 목장","アルファ牧場","Alpha Ranch","阿爾法牧場"]},
+ {g:"post", t:["밀로의 유모 01","ミロの乳母 01","Milo's Nanny 01","米洛的保姆 01"]},
+ {g:"post", t:["카엘의 유모 02","カエルの乳母 02","Cael's Nanny 02","凱爾的保姆 02"]},
+ {g:"post", t:["오지돌 PINK SALT","オジドル PINK SALT","Ojidol PINK SALT","Ojidol PINK SALT"]},
+ {g:"post", t:["쑥쑥 커요 아자토스님","すくすく育ってね、アザトース様","Grow Up Fast, Lord Azathoth","快快長大吧，阿撒托斯大人"]},
+ {g:"post", t:["xx연애금지xx","xx恋愛禁止xx","xx No Dating xx","xx禁止戀愛xx"]},
+ {g:"post", t:["스토커 대 스토커","ストーカー対ストーカー","Stalker vs. Stalker","跟蹤狂對跟蹤狂"]},
+];
+
+const NEWS = [
+  { img:"https://i.ytimg.com/vi/A18051kARmw/hqdefault.jpg", type:"update", date:"12.12", w:3, title:{ko:"SENTA7 테마곡 6곡 공개",ja:"SENTA7テーマ曲 6曲公開",en:"Six SENTA7 theme songs are out",zh:"SENTA7 主題曲 6 首公開"},
+    body:{ko:"메인 테마 Open Ring과 에녹·마키아·타린의 테마곡, 카루다와 센티나 테마까지 유튜브에 올렸어요.",ja:"メインテーマ「Open Ring」と、エノク・マキア・タリンのテーマ曲、カルダとセンティナのテーマまでYouTubeに公開しました。",en:"The main theme Open Ring, the themes for Enoch, Makia and Tarin, plus the Karuda and Sentina themes are now on YouTube.",zh:"主題曲 Open Ring，以及以諾、瑪奇亞、塔林的主題曲，還有卡魯達與森蒂納的主題，都已上傳到 YouTube。"},
+    a:{u:"https://www.youtube.com/watch?v=A18051kARmw",k:"youtube"} },
+  { img:"img/ch/enok.webp", type:"update", date:"12.11", w:3, title:{ko:"SENTA7 「에녹 : 4각관계」 티팟 공개",ja:"SENTA7『エノク：四角関係』Teapotで公開",en:"SENTA7 “Enoch: Four-Way” out on Teapot",zh:"SENTA7《以諾：四角關係》Teapot 上線"},
+    body:{ko:"당신의 남자친구 에녹에게 새 가이드 마키아가 생겼다. 센타 7지부를 무대로 한 첫 이야기.",ja:"あなたの恋人エノクに、新しいガイドのマキアがついた。センタ第7支部を舞台にした最初の物語。",en:"Your boyfriend Enoch has a new guide, Makia. The first story set in SENTA Branch 7.",zh:"你的男友以諾有了新的嚮導瑪奇亞。以SENTA第7支部為舞台的第一個故事。"},
+    a:{u:"https://teapotchat.com/character/ykEZyTSBv8vsPZ59VX2D",k:"teapot"} },
+  /* 사진은 예시(더미) */
+  { img:"img/figure.webp", type:"goods", date:"12.01", title:{ko:"마플샵 굿즈 판매 중",ja:"マープルショップでグッズ販売中",en:"Goods on sale at Marpple Shop",zh:"Marpple 商店周邊販售中"},
+    body:{ko:"성인 인증 뒤 볼 수 있어요. 판매는 한 달 동안 열려요.",ja:"成人認証後にご覧いただけます。販売期間は1か月です。",en:"Adult verification is required to view. The shop is open for one month.",zh:"需成人認證後才能瀏覽，販售期間為一個月。"},
+    a:{u:"https://marpple.shop/kr/soram_5/",k:"marpple"} },
+  { img:"https://i.ytimg.com/vi/IKtL-_vkVXw/hqdefault.jpg", type:"update", date:"11.25", w:2, title:{ko:"만귀록 「경매장 편」 1주차",ja:"万鬼録『オークション編』第1週",en:"Mangwirok “Auction” week 1",zh:"萬鬼錄《拍賣篇》第1週"},
+    body:{ko:"스스로 노예가 되어 경매에 오른 당신. 이제 어느 재벌가에 팔려갈지가 정해진다.",ja:"自ら奴隷となり競売にかけられたあなた。どの財閥家に買われるのかが、いま決まる。",en:"You put yourself up for auction as a slave. Now it is decided which great house will buy you.",zh:"自願成為奴隸、站上拍賣台的你。即將決定會被哪個財閥家族買走。"},
+    a:{u:"https://teapotchat.com/character/jQZSDAOFtej73aOYLKLy",k:"teapot"} },
+  /* 예시(더미) 소식: 실제로 쓸 때 지우거나 바꾸기 */
+  { img:"https://i.ytimg.com/vi/EXfpuGwSIc0/hqdefault.jpg", type:"update", date:"11.18", w:1, title:{ko:"그레이노이즈 「루트」 리릭비디오",ja:"グレイノイズ『ルート』リリックビデオ",en:"Greynoise “Root” lyric video",zh:"Greynoise《Root》歌詞影片"},
+    body:{ko:"그레이노이즈의 새 곡 「루트」를 4개 국어 가사와 함께 올렸어요.",ja:"グレイノイズの新曲『ルート』を4か国語の歌詞付きで公開しました。",en:"Greynoise's new song “Root” is up with lyrics in four languages.",zh:"Greynoise 新歌《Root》附四種語言歌詞上線。"},
+    a:{u:"https://www.youtube.com/watch?v=EXfpuGwSIc0",k:"youtube"} },
+  /* 예시(더미) 소식 */
+  { img:"https://i.ytimg.com/vi/oDprjwN4aNU/hqdefault.jpg", type:"notice", date:"11.10", title:{ko:"청해각 함태수 OST 3개 국어 버전",ja:"青海閣 ハム・テス OST 3か国語版",en:"Cheonghaegak: Ham Taesu OST in three languages",zh:"青海閣 咸泰洙 OST 三語版本"},
+    body:{ko:"「Still Falling」을 한국어, 영어, 일본어로 들을 수 있어요.",ja:"『Still Falling』を韓国語・英語・日本語で聴けます。",en:"“Still Falling” is available in Korean, English and Japanese.",zh:"《Still Falling》有韓語、英語、日語三種版本。"},
+    a:{u:"https://www.youtube.com/watch?v=oDprjwN4aNU",k:"youtube"} },
+  { img:"img/art.webp", type:"notice", date:"", title:{ko:"4개 국어로 볼 수 있어요",ja:"4か国語で見られます",en:"Available in four languages",zh:"提供四種語言"},
+    body:{ko:"오른쪽 위에서 한국어, 일본어, 영어, 번체 중국어를 고를 수 있어요.",ja:"右上で韓国語・日本語・英語・繁体字中国語を選べます。",en:"Pick Korean, Japanese, English or Traditional Chinese at the top right.",zh:"可在右上角選擇韓文、日文、英文或繁體中文。"} },
+];
+
+/* 생일 자료: 드라이브 「생일마스터.md」(2026-11-23) + SENTA7 인물 설정 기준. [월, 일, 이름, 영문 이름, 작품, 사진]
+   생일을 고치거나 더할 때는 이 목록만 고치면 된다. 달이 바뀌면 화면이 저절로 그 달 목록을 보여 준다. */
+const SERIES = {
+  kink:{w:0,l:"KINK",u:"https://club-kink.lovable.app"},
+  hunt:{w:0,l:{ko:"수렵제",ja:"狩猟祭",en:"Hunting Festival",zh:"狩獵祭"},u:"https://club-kink.lovable.app"},
+  chg:{w:0,l:{ko:"청해각",ja:"青海閣",en:"Cheonghaegak",zh:"青海閣"}},
+  gn:{w:1,l:{ko:"그레이노이즈",ja:"グレイノイズ",en:"Greynoise",zh:"Greynoise"}},
+  sora:{w:1,l:{ko:"소라시",ja:"ソラ市",en:"Sora City",zh:"索拉市"}},
+  senga:{w:3,l:{ko:"센가버스",ja:"センチネルバース",en:"Sentinelverse",zh:"哨兵宇宙"}},
+  senta7:{w:3,l:"SENTA7",u:"https://senta7.lovable.app"},
+  room:{l:{ko:"201호 vs 203호",ja:"201号 vs 203号",en:"Room 201 vs 203",zh:"201號 vs 203號"}},
+  lc:{l:{ko:"러브크래프트",ja:"ラヴクラフト",en:"Lovecraft",zh:"洛夫克拉夫特"}},
+  nanny:{l:{ko:"유모 시리즈",ja:"乳母シリーズ",en:"Nanny series",zh:"保姆系列"}},
+  wb:{l:{ko:"윈터본가",ja:"ウィンターボーン家",en:"House Winterborne",zh:"溫特伯恩家"}},
+  solo:{l:{ko:"단독작",ja:"単独作",en:"Standalone",zh:"單作"}},
+  collab:{l:{ko:"합작",ja:"合作",en:"Collab",zh:"合作"}},
+  maker:{l:{ko:"제작자",ja:"制作者",en:"Creator",zh:"創作者"}},
+};
+const BDAYS=[
+[1, 1, "장평화", "Jang Pyeonghwa", ""],
+[1, 8, "카인", "Cain", "kink", "https://i.imgur.com/P7ouq3g.png"],
+[1, 9, "함진권", "Ham Jingwon", "chg"],
+[1, 10, "제로스", "Zeros", ""],
+[1, 12, "하로", "Haro", "senta7"],
+[1, 14, "도범서", "Do Beomseo", ""],
+[1, 17, "세브", "Sev", "senga"],
+[1, 20, "서우진", "Seo Woojin", ""],
+[1, 25, "주경화", "Ju Gyeonghwa", ""],
+[1, 27, "태하", "Taeha", ""],
+[1, 31, "이안", "Ian", ""],
+[2, 1, "윤자길", "Yun Jagil", "room"],
+[2, 3, "우시백", "Woo Sibaek", "room"],
+[2, 6, "함승운", "Ham Seungun", "chg"],
+[2, 7, "이사벨 피어스", "Isabel Pierce", "senta7"],
+[2, 11, "리바이어", "Levier", ""],
+[2, 13, "고진래", "Go Jinrae", "kink"],
+[2, 14, "아스모", "Asmo", ""],
+[2, 19, "규호랑", "Kyu Horang", "solo"],
+[2, 22, "최실장", "Manager Choi", "kink"],
+[2, 25, "에드워드 윈터본", "Edward Winterborne", "wb"],
+[2, 28, "도도도", "Dododo", ""],
+[3, 2, "이로운", "Lee Roun", ""],
+[3, 3, "3번", "No. 3", "kink"],
+[3, 6, "김준", "Kim Jun", "gn"],
+[3, 12, "남민호", "Nam Minho", "hunt"],
+[3, 13, "라라", "Lala", ""],
+[3, 15, "하루", "Haru", "kink", "img/ch/haru.webp"],
+[3, 19, "강선우", "Kang Seonu", ""],
+[3, 21, "제라드", "Gerard", ""],
+[3, 24, "도명우", "Do Myeongu", ""],
+[3, 28, "범주호", "Beom Juho", "sora"],
+[3, 30, "카엘", "Cael", "nanny"],
+[4, 1, "온햇살", "Onhaetsal", "solo"],
+[4, 2, "주하은", "Ju Haeun", "gn"],
+[4, 4, "루카", "Luca", "kink", "https://i.imgur.com/fudhVlc.png"],
+[4, 9, "유감", "Yu Gam", ""],
+[4, 14, "백사온", "Baek Saon", "kink"],
+[4, 16, "마키아", "Makia", "senta7", "img/ch/makia.webp"],
+[4, 18, "아이비", "Ivy", ""],
+[4, 20, "아네모", "Anemo", ""],
+[4, 22, "최우연", "Choi Wooyeon", "kink"],
+[4, 27, "윤도재", "Yun Dojae", ""],
+[5, 3, "함태수", "Ham Taesu", "chg"],
+[5, 5, "네펜", "Nepen", "solo"],
+[5, 10, "안성훈", "An Seonghun", "gn"],
+[5, 16, "밀로", "Milo", "nanny"],
+[5, 19, "리디아", "Lydia", "senta7"],
+[5, 21, "노아", "Noah", ""],
+[5, 27, "아라온", "Araon", ""],
+[5, 30, "루카스 윈터본", "Lucas Winterborne", "wb"],
+[6, 1, "에드워드 데 에테르가르드", "Edward de Ethergard", "wb"],
+[6, 6, "경주빈", "Gyeong Jubin", "kink"],
+[6, 9, "서승로", "Seo Seungro", ""],
+[6, 13, "마권태", "Ma Gwontae", ""],
+[6, 14, "양하다", "Yang Hada", ""],
+[6, 18, "나은서", "Na Eunseo", ""],
+[6, 24, "오베론", "Oberon", ""],
+[6, 26, "김전서", "Kim Jeonseo", "hunt"],
+[6, 30, "캘 문", "Cal Moon", "senta7"],
+[7, 1, "유스", "Yus", ""],
+[7, 3, "설도하", "Seol Doha", "sora"],
+[7, 9, "한대영", "Han Daeyeong", ""],
+[7, 11, "루비", "Ruby", ""],
+[7, 12, "해인", "Haein", ""],
+[7, 23, "블레이즈", "Blaze", "senga"],
+[7, 26, "서해온", "Seo Haeon", ""],
+[7, 28, "칼라마리", "Calamari", ""],
+[7, 31, "제노", "Zeno", ""],
+[8, 2, "오드윈", "Odwin", "senta7"],
+[8, 8, "권재하", "Kwon Jaeha", ""],
+[8, 15, "강유진", "Kang Yujin", "sora"],
+[8, 16, "이호선", "Lee Hoseon", "kink", "img/ch/hoseon.webp"],
+[8, 18, "옥토", "Octo", ""],
+[8, 19, "주도윤", "Ju Doyun", "chg"],
+[8, 24, "서제이", "Seo Jay", "sora"],
+[8, 24, "소람", "Soram", "maker"],
+[8, 27, "류건우", "Ryu Geonu", ""],
+[8, 30, "하일", "Hail", ""],
+[9, 1, "바라칸", "Barakan", ""],
+[9, 3, "타린", "Tarin", "senta7", "img/ch/tarin.webp"],
+[9, 4, "잭스", "Jax", ""],
+[9, 9, "지유성", "Ji Yuseong", ""],
+[9, 12, "테오", "Teo", "kink", "https://i.imgur.com/hB5OrNj.png"],
+[9, 16, "진이태", "Jin Itae", ""],
+[9, 20, "윌리엄 윈터본", "William Winterborne", "wb"],
+[9, 27, "서이든", "Seo Ideun", "hunt"],
+[9, 29, "이재윤", "Lee Jaeyun", ""],
+[10, 3, "대환웅", "Daehwanung", ""],
+[10, 9, "하퍼 벨", "Harper Bell", "senta7"],
+[10, 10, "범예나", "Beom Yena", "sora"],
+[10, 13, "아자토스", "Azathoth", "lc"],
+[10, 19, "자카리", "Zachary", "senga"],
+[10, 22, "바이퍼", "Viper", ""],
+[10, 25, "두라한", "Dullahan", "collab"],
+[10, 28, "함태윤", "Ham Taeyun", "chg"],
+[10, 30, "크툴", "Cthulhu", "lc"],
+[10, 31, "니알라토텝", "Nyarlathotep", "lc"],
+[11, 4, "유민유", "Yu Minyu", ""],
+[11, 7, "류정", "Ryu Jeong", "kink", "img/ch/ryu.webp"],
+[11, 7, "이리안", "Lee Rian", "gn"],
+[11, 11, "베르", "Ver", ""],
+[11, 14, "하기도", "Hagido", ""],
+[11, 20, "레오", "Leo", "kink", "https://i.imgur.com/DsexiXU.png"],
+[11, 22, "나정오", "Na Jeong-o", "kink", "img/ch/jeongoh.webp"],
+[11, 27, "베스퍼", "Vesper", ""],
+[11, 30, "알렉산더 윈터본", "Alexander Winterborne", "wb"],
+[12, 1, "고태웅", "Go Taeung", ""],
+[12, 3, "수나", "Suna", "hunt"],
+[12, 8, "리오넬", "Lionel", "senga"],
+[12, 17, "백이현", "Baek Ihyeon", ""],
+[12, 21, "에녹", "Enoch", "senta7", "img/ch/enok.webp"],
+[12, 22, "쉐이드", "Shade", ""],
+[12, 25, "차태건", "Cha Taegeon", "kink", "https://i.imgur.com/k3GK1jz.png"],
+[12, 29, "함진영", "Ham Jinyeong", "chg"],
+];
+const BD_NEUTRAL="#b9a7d6";
+const SEOUL=(()=>{ const q=new URLSearchParams(location.search); const o=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date()).filter(p=>p.type!=="literal").map(p=>[p.type,+p.value]));
+  if(q.get("m")) { o.month=+q.get("m"); o.day=+(q.get("d")||1); } return o; })();
+const MONTH_EN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MONTH_EN3=MONTH_EN.map(m=>m.slice(0,3));
+const bdDate=(m,d)=> lang==="en"?`${MONTH_EN3[m-1]} ${d}`: lang==="ko"?`${m}월 ${d}일`:`${m}月${d}日`;
+const bdName=r=> lang==="ko"?r[2]:r[3];
+const bdSer=r=> SERIES[r[4]]||null;
+const bdColor=r=>{ const s=bdSer(r); return s&&s.w!=null?WORLDS[s.w].c:BD_NEUTRAL; };
+/* 예시(더미) 사진: 사진 없는 인물 카드가 실제로 어떻게 보이는지 보여 주려고 넣은 임시 그림. 실제로 쓸 때 이 줄을 지우면 숫자 카드로 돌아간다. */
+const BD_DUMMY=["img/ch/hoseon.webp","img/ch/tarin.webp","img/ch/yuje.webp","img/ch/makia.webp"];
+const BD_DUMMY_OF=new Map(); BDAYS.filter(r=>!r[5]).forEach((r,k)=>BD_DUMMY_OF.set(r,BD_DUMMY[k%BD_DUMMY.length]));
+const bdPic=r=> r[5] || BD_DUMMY_OF.get(r) || "";
+/* 카드용 사진: 얼굴이 같은 높이·같은 크기로 오게 3:4로 미리 잘라 둔 img/ch/bd/ 를 쓴다 */
+const bdCrop=(src,big)=> big ? src : src.replace(/^img\/ch\/([a-z]+)\.webp$/,"img/ch/bd/$1.webp");
+const bdArt=(r,big)=> bdPic(r)
+  ? `<img src="${bdCrop(bdPic(r),big)}" alt="${big?esc(bdName(r)):""}" ${big?"":'loading="lazy"'} draggable="false" style="object-position:${big?"50% 16%":"50% 34%"}" data-d="${String(r[1]).padStart(2,"0")}" ${/^https?:/.test(bdPic(r))?`data-fb="${bdCrop(BD_DUMMY[(r[0]*31+r[1])%BD_DUMMY.length],big)}"`:""} onerror="bdFail(this)">`
+  : `<div class="bart"><i></i><b>${String(r[1]).padStart(2,"0")}</b><small>${esc(bdDate(r[0],r[1]))}</small></div>`;
+let BD_LIST=[];
+/* 시안용: 외부 사진이 막히면 예시 사진으로 바꿔 보여 준다. 공개 때는 이 줄을 지운다. */
+function bdFail(el){ if(el.dataset.fb&&!el.dataset.tried){ el.dataset.tried="1"; el.src=el.dataset.fb; return; } const d=document.createElement("div"); d.className="bart"; d.innerHTML="<i></i><b>"+el.dataset.d+"</b>"; el.replaceWith(d); }
+const yt = id => "https://www.youtube-nocookie.com/embed/"+id+"?rel=0&autoplay=1";
+/* 유튜브 SORAM 채널(@spio237) 곡 목록 2026-12-12 기준. 최신이 위. */
+const TRACKS = [
+  { w:3, isNew:true, title:"Open Ring", sub:{ko:"SENTA7 · 메인 테마",ja:"SENTA7 · メインテーマ",en:"SENTA7 · Main theme",zh:"SENTA7 · 主題曲"},
+    v:[["lyric","Lyric Video","A18051kARmw"]] },
+  { w:3, isNew:true, title:"Guiding High", sub:{ko:"SENTA7 · 에녹 테마",ja:"SENTA7 · エノクのテーマ",en:"SENTA7 · Enoch's theme",zh:"SENTA7 · 以諾主題曲"},
+    v:[["lyric","Lyric Video","M2k8vew2eeg"]] },
+  { w:3, isNew:true, title:"Soft Static", sub:{ko:"SENTA7 · 마키아 테마",ja:"SENTA7 · マキアのテーマ",en:"SENTA7 · Makia's theme",zh:"SENTA7 · 瑪奇亞主題曲"},
+    v:[["lyric","Lyric Video","AmpqHzei1Nk"]] },
+  { w:3, isNew:true, title:"Burn Blue", sub:{ko:"SENTA7 · 타린 테마",ja:"SENTA7 · タリンのテーマ",en:"SENTA7 · Tarin's theme",zh:"SENTA7 · 塔林主題曲"},
+    v:[["lyric","Lyric Video","9ahqHKrzT0A"]] },
+  { w:3, isNew:true, title:"Fang Parade", sub:{ko:"SENTA7 · 카루다 테마",ja:"SENTA7 · カルダのテーマ",en:"SENTA7 · Karuda theme",zh:"SENTA7 · 卡魯達主題曲"},
+    v:[["mv","Music Video","OPH72QT_Ric"]] },
+  { w:3, isNew:true, title:"Seven Cities", sub:{ko:"SENTA7 · 센티나 테마",ja:"SENTA7 · センティナのテーマ",en:"SENTA7 · Sentina theme",zh:"SENTA7 · 森蒂納主題曲"},
+    v:[["mv","Music Video","M1F0ed7xG_s"]] },
+  { w:2, title:"Main Theme", sub:{ko:"만귀록 · 메인 테마",ja:"万鬼録 · メインテーマ",en:"Mangwirok · Main theme",zh:"萬鬼錄 · 主題曲"},
+    v:[["main","Main Theme","IKtL-_vkVXw"]] },
+  { w:2, title:{ko:"다섯 구역 테마",ja:"五つの区のテーマ",en:"Five district themes",zh:"五區主題曲"}, sub:{ko:"만귀록 · 동양 판타지 BGM",ja:"万鬼録 · 東洋ファンタジーBGM",en:"Mangwirok · Eastern fantasy BGM",zh:"萬鬼錄 · 東方奇幻 BGM"},
+    v:[["taepyeong","태평 太平","IfRoH2t1ybI"],["dohwa","도화 桃花","ShbKW4tvFoU"],["haemu","해무 海霧","SWJVGBWHO0k"],["hwanghon","황혼 黄昏","-DkAO9zbbzk"],["baekseol","백설 白雪","8tjAEOZ7gpw"]] },
+  { w:1, title:{ko:"루트",ja:"ルート",en:"Root",zh:"Root"}, sub:{ko:"그레이노이즈 · 리릭비디오",ja:"グレイノイズ · リリックビデオ",en:"Greynoise · Lyric video",zh:"Greynoise · 歌詞影片"},
+    v:[["lyric","Lyric Video","EXfpuGwSIc0"]] },
+  { w:1, title:{ko:"회색",ja:"灰色",en:"Gray",zh:"灰色"}, sub:{ko:"그레이노이즈 · 리릭비디오",ja:"グレイノイズ · リリックビデオ",en:"Greynoise · Lyric video",zh:"Greynoise · 歌詞影片"},
+    v:[["lyric","Lyric Video","201kWJ4F0MM"]] },
+  { w:1, title:{ko:"두 마디",ja:"二小節",en:"Two Bars",zh:"兩小節"}, sub:{ko:"그레이노이즈 · 리릭비디오",ja:"グレイノイズ · リリックビデオ",en:"Greynoise · Lyric video",zh:"Greynoise · 歌詞影片"},
+    v:[["lyric","Lyric Video","KIPwcO8AlL0"]] },
+  { w:1, title:{ko:"네 갈 길",ja:"君の道",en:"Your Own Way",zh:"你的路"}, sub:{ko:"그레이노이즈 · 리릭비디오",ja:"グレイノイズ · リリックビデオ",en:"Greynoise · Lyric video",zh:"Greynoise · 歌詞影片"},
+    v:[["lyric","Lyric Video","NbXiKN1vNXg"]] },
+  { w:1, title:"GRAY NOISE", sub:{ko:"그레이노이즈 · 1st EP 전곡",ja:"グレイノイズ · 1st EP 全曲",en:"Greynoise · 1st EP full album",zh:"Greynoise · 1st EP 全專輯"},
+    v:[["ep","Full Album","n15HtNKtV3A"]] },
+  { w:0, title:"Faith", sub:{ko:"KINK · 테오 테마",ja:"KINK · テオのテーマ",en:"KINK · Teo's theme",zh:"KINK · Teo 主題曲"},
+    v:[["ko","한국어","cAzuHjC5eVg"],["en","English","i7makhx2z9g"],["ja","日本語","SvuxK0fFoP8"],["zh","中文版","leB3GXqaGVQ"]] },
+  { w:0, title:"RED", sub:{ko:"KINK 클럽 송",ja:"KINK クラブソング",en:"KINK club song",zh:"KINK 俱樂部歌曲"},
+    v:[["global","Global","SFkisrK48hw"],["ko","한국어","XT_ujGg-fVM"],["ja","日本語","MY_dwt5q4-k"],["karaoke","Karaoke","X3DjJQETx3I"]] },
+  { w:0, title:{ko:"우리 강아지",ja:"ウリ カンアジ",en:"Uri Gangaji",zh:"Uri Gangaji"}, sub:{ko:"KINK · 루카 테마",ja:"KINK · ルカのテーマ",en:"KINK · Luca's theme",zh:"KINK · Luca 主題曲"},
+    v:[["ko","한국어","CBZBdgAbxws"]] },
+  { w:0, title:"RED (Say the Word)", sub:{ko:"KINK · B 트랙",ja:"KINK · Bトラック",en:"KINK · B track",zh:"KINK · B 曲"},
+    v:[["global","Global","opPpKFc29tA"],["ko","한국어","hvRmtJ5_Ga8"]] },
+  { w:0, title:"Still Falling", sub:{ko:"청해각 · 함태수 OST",ja:"青海閣 · ハム・テス OST",en:"Cheonghaegak · Ham Taesu OST",zh:"青海閣 · 咸泰洙 OST"},
+    v:[["ko","한국어","oDprjwN4aNU"],["en","English","9wKNvaltBs4"],["ja","日本語","j2UcB4h86SI"]] },
+  { w:null, title:"Buzzer Beater", sub:{ko:"Brother Complex OST",ja:"Brother Complex OST",en:"Brother Complex OST",zh:"Brother Complex OST"},
+    v:[["lyric","Lyric Video","ltw2RXSweN0"]] },
+  { w:null, title:"I Pass the Light", sub:{ko:"Brother Complex OST",ja:"Brother Complex OST",en:"Brother Complex OST",zh:"Brother Complex OST"},
+    v:[["lyric","Lyric Video","-UkscontP-w"]] },
+  { w:null, title:"Velvet Game", sub:{ko:"류정 테마",ja:"リュ・ジョンのテーマ",en:"Ryu Jeong's theme",zh:"柳正主題曲"},
+    v:[["ko","Limmings","vzYgXaZHXXw"]] },
+  { w:null, title:{ko:"아빠의 우주",ja:"パパの宇宙",en:"Dad's Universe",zh:"爸爸的宇宙"}, sub:{ko:"경찰청 그 놈들 · 범예나 테마",ja:"警察庁のあいつら · ボム・イェナのテーマ",en:"Those Guys at HQ · Beom Yena's theme",zh:"警察廳那些傢伙 · 范藝娜主題曲"},
+    v:[["ko","Limmings","pGGsqYyL7UA"]] },
+  { w:null, title:"My Little Shield", sub:{ko:"경찰청 그 놈들 · 범주호 테마",ja:"警察庁のあいつら · ボム・ジュホのテーマ",en:"Those Guys at HQ · Beom Juho's theme",zh:"警察廳那些傢伙 · 范柱浩主題曲"},
+    v:[["ko","Limmings","YswJw2dWHCQ"]] },
+];
+
+/* =====================================================================
+   I18N
+   ===================================================================== */
+const LANGS=["ko","ja","en","zh"];
+let lang = (()=>{ try{const s=localStorage.getItem("soram-lang"); if(LANGS.includes(s)) return s;}catch(e){}
+  const n=(navigator.language||"ko").toLowerCase(); if(n.startsWith("ja"))return"ja"; if(n.startsWith("zh"))return"zh"; if(n.startsWith("ko"))return"ko"; return"en"; })();
+const T = o => o==null ? "" : typeof o==="string" ? o : (o[lang] ?? o.ko);
+const nameOf = n => lang==="ko"?n[0]:lang==="ja"?n[1]:lang==="zh"?(n[3]||n[2]):n[2];
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function applyLang(){
+  document.documentElement.lang = lang==="zh"?"zh-Hant":lang;
+  document.querySelectorAll("[data-k]").forEach(el=>{ el.textContent = T(UI[el.dataset.k]); });
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===lang));
+  renderTabs(); renderWorld(true); renderNews(); renderChars(); renderUpcoming(); renderTrFilter(); renderTracks();
+}
+const langsBox=document.querySelector(".langs"), langNarrow=matchMedia("(max-width:520px)");
+document.addEventListener("click",e=>{ if(langsBox.classList.contains("open")&&!langsBox.contains(e.target)) langsBox.classList.remove("open"); });
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{ if(langNarrow.matches&&!langsBox.classList.contains("open")){ langsBox.classList.add("open"); return; } langsBox.classList.remove("open"); lang=b.dataset.lang; try{localStorage.setItem("soram-lang",lang)}catch(e){} applyLang(); window.bgmLabel&&bgmLabel(); }));
+
+/* =====================================================================
+   WORLD STATE
+   ===================================================================== */
+let active = 0;
+const root = document.documentElement;
+const hexRgb = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+let tintNow = hexRgb(WORLDS[0].c), tintTo = tintNow.slice();
+
+function setWorld(i, fromGem){
+  if(i===active && fromGem!=="init") return;
+  active = i;
+  const c = WORLDS[i].c;
+  root.style.setProperty("--wc", c);
+  const [r,g,b]=hexRgb(c).map(v=>Math.round(v*255));
+  root.style.setProperty("--wc-soft", `rgba(${r},${g},${b},.16)`);
+  tintTo = hexRgb(c);
+  spinBoost = 1;
+  document.querySelector('meta[name="theme-color"]').content = "#07060d";
+  gems.forEach((g,k)=>g.el.setAttribute("aria-pressed", k===i));
+  renderTabs(); renderWorld(fromGem==="init");
+  if(fromGem!=="init"){ const f=document.getElementById("flash"); f.classList.remove("on"); void f.offsetWidth; f.classList.add("on"); }
+}
+
+function renderTabs(){
+  const box=document.getElementById("wtabs");
+  box.innerHTML = WORLDS.map((w,i)=>`<button class="wtab" role="tab" aria-selected="${i===active}" style="--c:${w.c}" data-i="${i}"><img src="img/gem-${GEMIMG[i]}.webp" alt="" width="20" height="20">${esc(T(w.tab))}</button>`).join("");
+  box.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ goToGem(+b.dataset.i); hideHint(); }));
+}
+
+let wTimer;
+function renderWorld(instant){
+  const body=document.getElementById("wbody"), w=WORLDS[active];
+  const html = `
+    <h2 class="wname">${esc(T(w.name))}</h2>
+    <p class="wseries">${esc(T(w.series))}</p>
+    <p class="wtext">${esc(T(w.text))}</p>
+    <div class="groups">${w.groups.map((g,gi)=>`<div class="group"><h3>${esc(T(g.t))}</h3><div class="chips">${g.n.map((n,ni)=>`<button class="chip" data-g="${gi}" data-n="${ni}">${esc(nameOf(n))}</button>`).join("")}</div>${g.link?`<div class="glink"><a class="btn ghost" href="${g.link.u}" target="_blank" rel="noopener">${esc(T(g.link.l))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>`:""}</div>`).join("")}</div>
+    ${w.link?`<div class="wlink"><a class="btn" href="${w.link.u}" target="_blank" rel="noopener">${esc(T(w.link.l))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>`:""}`;
+  clearTimeout(wTimer);
+  const bind=()=>body.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>openPerson(active,+b.dataset.g,+b.dataset.n)));
+  if(instant){ body.innerHTML=html; bind(); body.classList.remove("out"); return; }
+  body.classList.add("out");
+  wTimer=setTimeout(()=>{ body.innerHTML=html; bind(); requestAnimationFrame(()=>body.classList.remove("out")); },230);
+}
+
+/* =====================================================================
+   SCENE FIT  (art is 1136 x 769)
+   ===================================================================== */
+const stage=document.getElementById("stage"), scene=document.getElementById("scene");
+const ART={w:1136,h:769, gx:.4555, gy:.6782, gr:.2016};
+let fit={s:1,x:0,y:0,W:0,H:0};
+function layout(){
+  const W=stage.clientWidth, H=stage.clientHeight;
+  const s=Math.max(W/ART.w, H/ART.h);
+  const sw=ART.w*s, sh=ART.h*s;
+  const fx = W<700 ? .48 : .5, fy=.52;
+  let x=W/2-fx*sw, y=H/2-fy*sh;
+  x=Math.min(0,Math.max(W-sw,x)); y=Math.min(0,Math.max(H-sh,y));
+  fit={s,x,y,W,H};
+  scene.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+  back.style.transform=`scale(${1/s}) translate(${-x}px,${-y}px)`;
+  sizeGlobe(); sizeStars();
+  const gx=x+ART.gx*sw, gy=y+ART.gy*sh, gr=ART.gr*sw;
+  orbit.size = Math.max(64, Math.min(118, ART.w*.115*s));
+  orbit.cx = gx; orbit.cy = gy - gr*.12;
+  orbit.rx = Math.max(gr*.9, Math.min(gr*1.34, gx-orbit.size*.5, W-gx-orbit.size*.5));
+  orbit.ry = gr*.42;
+  placeGems();
+}
+
+/* =====================================================================
+   GEMS  (hairpin gems orbiting the figure)
+   ===================================================================== */
+const orbit={cx:0,cy:0,rx:100,ry:30,size:70,tilt:-.06};
+let phi = Math.PI/2; // gem i angle = phi - i*PI/2 ; front at PI/2 (next world sits to the right, like the tab list)
+let vel=0, spinBoost=0, tween=null;
+const gems=[];
+function shade(hex,amt){ const [r,g,b]=hexRgb(hex); const f=v=>Math.round(Math.max(0,Math.min(1,amt<0?v*(1+amt):v+(1-v)*amt))*255); return `rgb(${f(r)},${f(g)},${f(b)})`; }
+const GEMIMG=["red","amber","green","blue"];
+const BOBD=[0,-1.2,-2.4,-3.5], SHD=[0,-1,-2.1,-3.1];
+function gemSVG(c,i){
+  const k=+String(i).replace(/\D/g,""), src=`img/gem-${GEMIMG[k]}.webp`;
+  return `<span class="gglow" style="--c:${c}" aria-hidden="true"></span><span class="gbody" style="--c:${c};animation-delay:${BOBD[k]}s"><img src="${src}" alt="" draggable="false"><span class="gshine" style="--m:url(${src});animation-delay:${SHD[k]}s" aria-hidden="true"></span><i class="spk s1" aria-hidden="true"></i><i class="spk s2" aria-hidden="true"></i></span>`;
+}
+const back=document.getElementById("orbitBack"), front=document.getElementById("orbitFront");
+WORLDS.forEach((w,i)=>{
+  const b=document.createElement("button");
+  b.className="gem"; b.innerHTML=gemSVG(w.c,i); b.setAttribute("aria-label", T(w.name)); b.setAttribute("aria-pressed", i===0);
+  b.dataset.i=i; front.appendChild(b);
+  const tw=document.createElement("span"); tw.className="gem twin"; tw.setAttribute("aria-hidden","true"); tw.innerHTML=gemSVG(w.c,i); back.appendChild(tw);
+  gems.push({el:b,tw,i,lift:0,fa:-1,ta:-1,z:-1,tv:false});
+});
+function placeGems(dt){
+  dt=dt||16;
+  const ct=Math.cos(orbit.tilt), st=Math.sin(orbit.tilt), lk=1-Math.exp(-dt/320);
+  const pop=(tween&&tween.pop!==null)?Math.sin(Math.PI*Math.min(1,tween.p)):0;
+  gems.forEach(g=>{
+    const a=phi-g.i*Math.PI/2, sa=Math.sin(a);
+    const ex=Math.cos(a)*orbit.rx, ey=sa*orbit.ry;
+    let x=orbit.cx+ex*ct-ey*st, y=orbit.cy+ex*st+ey*ct;
+    const depth=(sa+1)/2; // 0 back .. 1 front
+    g.lift+=((g.i===active&&depth>.8?1:0)-g.lift)*lk;
+    let sc=(.6+.45*depth)*(1+.12*g.lift)*orbit.size/100;
+    if(tween&&tween.pop===g.i&&pop>0){ sc*=1+.3*pop; y-=orbit.size*.2*pop; }
+    const tf=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${sc.toFixed(4)})`;
+    const base=.85+.15*depth;
+    const f=Math.max(0,Math.min(1,(sa+.6)/.2)), fs=f*f*(3-2*f); // front share, smooth across sin(a) -.6 .. -.4
+    const fo=+(base*fs).toFixed(3), to=+(base*(1-fs)).toFixed(3);
+    g.el.style.transform=tf;
+    if(fo!==g.fa){ g.el.style.opacity=fo; g.fa=fo; }
+    const z=Math.round(depth*8);
+    if(z!==g.z){ g.el.style.zIndex=z; g.tw.style.zIndex=z; g.z=z; }
+    const tv=to>0;
+    if(tv!==g.tv){ g.tw.style.visibility=tv?"visible":"hidden"; g.tv=tv; }
+    if(tv){ g.tw.style.transform=tf; if(to!==g.ta){ g.tw.style.opacity=to; g.ta=to; } }
+  });
+}
+const TAU=Math.PI*2;
+function nearestPhiFor(i){ // phi such that gem i is at front, closest to current phi
+  const base=Math.PI/2 + i*Math.PI/2; const k=Math.round((phi-base)/TAU); return base+k*TAU;
+}
+/* one time-based motion: cubic Hermite from current angle/speed to the slot, speed 0 at the end */
+function startTween(to,v0,pop){
+  const d=to-phi;
+  if(reduce||Math.abs(d)<.0005){ phi=to; tween=null; vel=0; return; }
+  if(v0*d<0) v0=0;
+  const q=Math.abs(d)/(Math.PI/2);
+  let dur=pop!==null? 950+380*Math.max(0,q-1) : 520+260*Math.min(q,2);
+  if(v0) dur=Math.min(dur,Math.max(380,2.4*Math.abs(d)/Math.abs(v0)));
+  if(Math.abs(v0)*dur>2.6*Math.abs(d)) v0=Math.sign(v0)*2.6*Math.abs(d)/dur;
+  tween={from:phi,to,v0,dur,t0:performance.now(),p:0,pop};
+  vel=0;
+}
+function stepTween(now){
+  const p=Math.min(1,(now-tween.t0)/tween.dur); tween.p=p;
+  if(tween.pop!==null){ const e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2; phi=tween.from+(tween.to-tween.from)*e; }
+  else{ const p2=p*p,p3=p2*p; phi=(2*p3-3*p2+1)*tween.from+(p3-2*p2+p)*tween.v0*tween.dur+(-2*p3+3*p2)*tween.to; }
+  if(p>=1){ phi=tween.to; tween=null; }
+}
+function goToGem(i){ const to=nearestPhiFor(i); setWorld(i); startTween(to,0,i); }
+
+/* drag on stage */
+let drag=null;
+stage.addEventListener("pointerdown",e=>{
+  if(e.button!==0) return;
+  drag={x:e.clientX,y:e.clientY,t:performance.now(),lx:e.clientX,lt:performance.now(),moved:false,gem:e.target.closest(".gem"),id:e.pointerId,axis:null};
+  vel=0; tween=null;
+});
+stage.addEventListener("pointermove",e=>{
+  if(!drag||e.pointerId!==drag.id) return;
+  const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+  if(!drag.axis){ if(Math.abs(dx)>7||Math.abs(dy)>7){ drag.axis=Math.abs(dx)>Math.abs(dy)?"x":"y"; if(drag.axis==="x"){ stage.setPointerCapture(e.pointerId); stage.classList.add("dragging"); hideHint(); } } else return; }
+  if(drag.axis!=="x") return;
+  drag.moved=true;
+  const now=performance.now(), ddx=e.clientX-drag.lx;
+  const dphi=-ddx/orbit.rx;
+  phi+=dphi;
+  const dt=Math.max(1,now-drag.lt); vel=.75*vel+.25*(dphi/dt);
+  drag.lx=e.clientX; drag.lt=now;
+  placeGems(); globeNudge(dphi);
+});
+function endDrag(e){
+  if(!drag) return;
+  const d=drag; drag=null; stage.classList.remove("dragging");
+  if(!d.moved){ if(d.gem){ const gi=+d.gem.dataset.i; goToGem(gi); hideHint(); } return; }
+  if(performance.now()-d.lt>80) vel=0;
+  const land=phi+vel*260;
+  const j=Math.round((land-Math.PI/2)/(Math.PI/2));
+  setWorld(((j%4)+4)%4);
+  startTween(Math.PI/2+j*Math.PI/2,vel,null);
+}
+stage.addEventListener("pointerup",endDrag); stage.addEventListener("pointercancel",endDrag);
+gems.forEach(g=>g.el.addEventListener("click",e=>{ if(e.detail===0){ goToGem(g.i); hideHint(); } })); // keyboard
+stage.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight"){ goToGem((active+1)%4); gems[active].el.focus(); e.preventDefault(); }
+  if(e.key==="ArrowLeft"){ goToGem((active+3)%4); gems[active].el.focus(); e.preventDefault(); }
+});
+
+function hideHint(){ document.getElementById("hint").classList.add("gone"); }
+
+/* =====================================================================
+   GLOBE  (raw WebGL; orthographic picture re-projected and rotated)
+   ===================================================================== */
+const gc=document.getElementById("globe");
+const GR=1.07; // draw a bit past the hole
+let gl=null, prog, uRot, uTint, uMix, gRot=0;
+function sizeGlobe(){
+  const r=ART.gr*ART.w*GR*1.18; // include halo
+  const d=r*2;
+  gc.style.width=d+"px"; gc.style.height=d+"px";
+  gc.style.inset="auto";
+  gc.style.left=(ART.gx*ART.w-r)+"px"; gc.style.top=(ART.gy*ART.h-r)+"px";
+  const px=Math.min(2,window.devicePixelRatio||1)*fit.s;
+  const n=Math.max(256,Math.min(1400,Math.round(d*px)));
+  gc.width=n; gc.height=n;
+  if(gl) gl.viewport(0,0,n,n);
+}
+function initGlobe(){
+  gl=gc.getContext("webgl",{premultipliedAlpha:true,alpha:true,antialias:true});
+  if(!gl){ fallbackGlobe(); return; }
+  const vs=`attribute vec2 p;varying vec2 uv;void main(){uv=p;gl_Position=vec4(p,0.,1.);}`;
+  const fs=`precision mediump float;varying vec2 uv;uniform sampler2D tex;uniform float rot;uniform vec3 tint;uniform float k;
+  const float R=${(1/1.18).toFixed(5)};
+  void main(){
+    vec2 p=uv/R; float r=length(p);
+    if(r>1.){ float d=r-1.; float g=exp(-d*13.)*.42; gl_FragColor=vec4(tint*g,g*.75); return; }
+    float z=sqrt(max(0.,1.-r*r));
+    float c=cos(rot),s=sin(rot);
+    vec2 q=vec2(c*p.x-s*p.y, s*p.x+c*p.y);
+    vec3 col=texture2D(tex,vec2(.5+q.x*.462,.5-q.y*.462)).rgb;
+    float lum=dot(col,vec3(.299,.587,.114));
+    vec3 tinted=mix(col, lum*tint*1.55 + col*.24, k);
+    float light=.80+.24*z+.08*dot(normalize(vec3(p,z)),normalize(vec3(-.4,.5,.75)));
+    vec3 outc=tinted*light + tint*pow(1.-z,3.)*.38;
+    float a=smoothstep(1.,.988,r);
+    gl_FragColor=vec4(outc*a,a);
+  }`;
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o;};
+  prog=gl.createProgram(); gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){ gl=null; fallbackGlobe(); return; }
+  gl.useProgram(prog);
+  const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(prog,"p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  uRot=gl.getUniformLocation(prog,"rot"); uTint=gl.getUniformLocation(prog,"tint"); uMix=gl.getUniformLocation(prog,"k");
+  const img=new Image(); img.onload=()=>{
+    const tx=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,tx);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    globeReady=true;
+  }; img.src="img/globe.webp";
+  sizeGlobe();
+}
+let globeReady=false;
+function fallbackGlobe(){
+  const im=document.createElement("img"); im.src="img/globe.webp"; im.alt="";
+  im.style.cssText="position:absolute;border-radius:50%;z-index:3;object-fit:cover";
+  const r=ART.gr*ART.w*1.02; im.style.width=im.style.height=(r*2)+"px"; im.style.inset="auto"; im.style.left=(ART.gx*ART.w-r)+"px"; im.style.top=(ART.gy*ART.h-r)+"px";
+  gc.replaceWith(im);
+}
+function globeNudge(d){ gRot+=d*.6; }
+function drawGlobe(){
+  if(!gl||!globeReady) return;
+  gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform1f(uRot,gRot); gl.uniform3fv(uTint,tintNow); gl.uniform1f(uMix,0);
+  gl.drawArrays(gl.TRIANGLES,0,6);
+}
+
+/* =====================================================================
+   STARS  (twinkles + an occasional shooting star)
+   ===================================================================== */
+const sc=document.getElementById("stars"), sx=sc.getContext("2d");
+let stars=[], shoot=null, nextShoot=performance.now()+2500;
+function sizeStars(){
+  const dpr=Math.min(2,window.devicePixelRatio||1)*fit.s;
+  sc.width=Math.round(ART.w*dpr); sc.height=Math.round(ART.h*dpr); sx.setTransform(dpr,0,0,dpr,0,0);
+  if(!stars.length) for(let i=0;i<70;i++) stars.push({x:Math.random()*ART.w,y:Math.random()*ART.h*.75,r:.6+Math.random()*1.6,p:Math.random()*TAU,s:.6+Math.random()*1.6});
+}
+function drawStars(t){
+  sx.clearRect(0,0,ART.w,ART.h);
+  for(const s of stars){
+    const a=Math.max(0,Math.sin(t/1000*s.s+s.p)); if(a<.05) continue;
+    sx.globalAlpha=a*.9; sx.fillStyle="#fff";
+    sx.beginPath(); sx.arc(s.x,s.y,s.r*a,0,TAU); sx.fill();
+    if(s.r>1.6&&a>.7){ sx.globalAlpha=(a-.7)*2; sx.fillRect(s.x-s.r*3,s.y-.4,s.r*6,.8); sx.fillRect(s.x-.4,s.y-s.r*3,.8,s.r*6); }
+  }
+  if(!shoot && t>nextShoot){ shoot={x:200+Math.random()*700,y:20+Math.random()*120,t0:t}; }
+  if(shoot){
+    const k=(t-shoot.t0)/900; if(k>1){ shoot=null; nextShoot=t+5000+Math.random()*6000; }
+    else{ const x=shoot.x+k*260, y=shoot.y+k*110; const g=sx.createLinearGradient(x-90,y-38,x,y);
+      g.addColorStop(0,"rgba(255,255,255,0)"); g.addColorStop(1,"rgba(255,255,255,.95)");
+      sx.globalAlpha=Math.sin(k*Math.PI); sx.strokeStyle=g; sx.lineWidth=1.6; sx.beginPath(); sx.moveTo(x-90,y-38); sx.lineTo(x,y); sx.stroke(); }
+  }
+  sx.globalAlpha=1;
+}
+
+/* =====================================================================
+   MAIN LOOP
+   ===================================================================== */
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let last=performance.now();
+function loop(t){
+  const dt=Math.min(50,t-last); last=t;
+  if(!drag){
+    if(tween) stepTween(t);
+    else if(!reduce){ phi+=Math.sin(t/2600)*.00004*dt; }
+  }
+  placeGems(dt);
+  for(let k=0;k<3;k++) tintNow[k]+=(tintTo[k]-tintNow[k])*Math.min(1,dt*.004);
+  if(!reduce){ gRot+=dt*(.00011+spinBoost*.0016); spinBoost*=Math.pow(.97,dt/16); }
+  drawGlobe();
+  if(!reduce) drawStars(t);
+  requestAnimationFrame(loop);
+}
+
+/* =====================================================================
+   NEWS / CHARACTERS / MUSIC
+   ===================================================================== */
+const arrowSVG=`<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
+function renderNews(){
+  const box=document.getElementById("newsList");
+  box.innerHTML=NEWS.map((n,i)=> i===0
+    ? `<button class="nfeat rv in" data-i="0" style="--c:${n.w!=null?WORLDS[n.w].c:"var(--wc)"}"><img src="${n.img.includes("i.ytimg.com")?n.img.replace("hqdefault","maxresdefault"):n.img}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${n.img}'}" alt="" draggable="false"><span class="nf-txt"><span class="ntype ${n.type}">${esc(T(UI[n.type]))}</span><span class="nf-date">${n.date}</span><span class="nf-title">${esc(T(n.title))}</span></span></button>`
+    : `<button class="rv in" data-i="${i}"><span class="ndate">${n.date||"·"}</span><span><span class="ntype ${n.type}">${esc(T(UI[n.type]))}</span><span class="ntitle" style="display:block">${esc(T(n.title))}</span></span>${arrowSVG}</button>`).join("");
+  box.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>openNews(+b.dataset.i)));
+}
+function linkBtn(a){ return `<a class="btn" href="${a.u}" target="_blank" rel="noopener">${esc(T(UI[a.k]))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`; }
+function openNews(i){
+  const n=NEWS[i];
+  openSheet(`${n.img?`<div class="sh-img sh-wide"><img src="${n.img}" alt=""></div>`:""}<p class="sh-w">${esc(T(UI[n.type]))}${n.date?" · "+n.date:""}</p><h2 class="sh-t" id="shT">${esc(T(n.title))}</h2><p class="sh-p">${esc(T(n.body))}</p>${n.a?`<div class="sh-a">${linkBtn(n.a)}</div>`:""}`);
+}
+
+function renderChars(){
+  const rail=document.getElementById("rail");
+  const m=SEOUL.month, today=SEOUL.day;
+  BD_LIST=BDAYS.filter(r=>r[0]===m);
+  document.getElementById("bdLead").textContent=T(UI.bdLead).replace("{m}",m).replace("{M}",MONTH_EN[m-1]).replace("{n}",BD_LIST.length);
+  rail.innerHTML=BD_LIST.map((r,i)=>{ const s=bdSer(r), isT=r[1]===today, past=r[1]<today;
+    return `<button class="card${isT?" is-today":""}${past?" past":""}" style="--c:${bdColor(r)}" data-i="${i}">
+    <div class="ph">${bdArt(r)}</div>
+    <div class="meta"><p class="cd">${esc(bdDate(r[0],r[1]))}${isT?`<span class="today">${esc(T(UI.bdToday))}</span>`:""}</p><p class="cn">${esc(bdName(r))}</p>${s?`<p class="cl">${esc(T(s.l))}</p>`:""}</div></button>`; }).join("");
+  rail.querySelectorAll(".card").forEach(b=>b.addEventListener("click",e=>{ if(railMoved){ e.preventDefault(); return; } openChar(+b.dataset.i); }));
+  updateDots();
+  const first=BD_LIST.findIndex(r=>r[1]>=today);
+  requestAnimationFrame(()=>{ const c=rail.children[first>0?first:0]; if(c&&first>0) rail.scrollLeft=c.offsetLeft-rail.offsetLeft-parseFloat(getComputedStyle(rail).paddingLeft); });
+}
+const monthName=m=> lang==="en"?MONTH_EN[m-1]: lang==="ko"?`${m}월`:`${m}月`;
+const bdDay=(m,d)=> lang==="en"?`${MONTH_EN3[m-1]} ${d}`:`${m}.${d}`;
+function openCalendar(mGo){
+  const mNow=SEOUL.month, dNow=SEOUL.day; mGo=+mGo||mNow;
+  const months=[...Array(12)].map((_,k)=>k+1);
+  const block=m=>{
+    const rows=BDAYS.filter(r=>r[0]===m), pic=rows.find(r=>r[5]);
+    const ps=pic&&bdSer(pic);
+    return `<section class="cal-m" id="calM${m}"><h3 class="cal-mh">${esc(monthName(m))}<small>${esc(T(UI.bdCnt).replace("{n}",rows.length))}</small></h3>
+      ${pic?`<div class="cal-pic" style="--c:${bdColor(pic)}">${bdArt(pic)}<p><span>${esc(bdDate(pic[0],pic[1]))}${ps?" · "+esc(T(ps.l)):""}</span>${esc(bdName(pic))}</p></div>`:""}
+      <div class="cal-list">${rows.map(r=>{ const s=bdSer(r), isT=m===mNow&&r[1]===dNow;
+        return `<div class="cal-row${isT?" is-today":""}" style="--c:${bdColor(r)}"><span class="cal-d">${esc(bdDay(r[0],r[1]))}</span><span class="cal-n" data-t="${esc(T(UI.bdToday))}">${esc(bdName(r))}</span>${s?`<span class="cal-s">${esc(T(s.l))}</span>`:""}</div>`; }).join("")}</div></section>`;
+  };
+  openSheet(`<h2 class="sh-t cal-h" id="shT">${esc(T(UI.bdAllT))}</h2><p class="sh-sub">${esc(T(UI.bdAllL).replace("{n}",BDAYS.length))}</p>
+    <div class="cal-mbar">${months.map(m=>`<button data-m="${m}" class="${m===mNow?"now":""}">${esc(lang==="en"?MONTH_EN3[m-1]:monthName(m))}</button>`).join("")}</div>
+    ${months.map(block).join("")}`);
+  const body=document.getElementById("shBody");
+  const go=(m,smooth)=>{ const el=document.getElementById("calM"+m); if(!el) return; const bar=body.querySelector(".cal-mbar");
+    sheet.scrollTo({top:el.offsetTop-(bar?bar.offsetHeight:0)-(innerWidth>=900?0:20),behavior:smooth&&!reduce?"smooth":"auto"}); };
+  body.querySelectorAll(".cal-mbar button").forEach(b=>b.addEventListener("click",()=>{ body.querySelectorAll(".cal-mbar button").forEach(x=>x.classList.toggle("now",x===b)); go(+b.dataset.m,true); }));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{root:sheet,threshold:.25});
+  body.querySelectorAll(".cal-m").forEach(el=>io.observe(el));
+  requestAnimationFrame(()=>{ go(mGo,false); const bar=body.querySelector(".cal-mbar"); bar.querySelectorAll("button").forEach(x=>x.classList.toggle("now",+x.dataset.m===mGo)); const nb=bar.querySelector(".now"); if(nb) bar.scrollLeft=nb.offsetLeft-(bar.clientWidth-nb.offsetWidth)/2; });
+}
+document.getElementById("bdAll").addEventListener("click",()=>openCalendar());
+function openPerson(wi,gi,ni){
+  const w=WORLDS[wi], g=w.groups[gi], n=g.n[ni];
+  const r=BDAYS.find(b=>b[2]===n[0]);
+  const art = r ? bdArt(r,true) : `<div class="bart"><i></i><b>${esc(nameOf(n).slice(0,1))}</b></div>`;
+  const ln = g.link || w.link;
+  openSheet(`<div class="sh-img" style="--c:${w.c}">${art}</div>
+    <p class="sh-w" style="--c:${w.c}">${esc(T(w.tab))} · ${esc(T(g.t))}</p><h2 class="sh-t" id="shT">${esc(nameOf(n))}</h2>
+    ${r?`<p class="sh-sub">${esc(T(UI.bdLine).replace("{d}",bdDate(r[0],r[1])))}</p>`:""}
+    ${ln?`<div class="sh-a"><a class="btn" href="${ln.u}" target="_blank" rel="noopener">${esc(T(ln.l))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>`:""}`);
+}
+function openChar(i){
+  const r=BD_LIST[i], s=bdSer(r);
+  openSheet(`<div class="sh-img" style="--c:${bdColor(r)}">${bdArt(r,true)}</div>
+    ${s?`<p class="sh-w" style="--c:${bdColor(r)}">${esc(T(s.l))}</p>`:""}<h2 class="sh-t" id="shT">${esc(bdName(r))}</h2>
+    <p class="sh-sub">${esc(T(UI.bdLine).replace("{d}",bdDate(r[0],r[1])))}</p>
+    ${s&&s.u?`<div class="sh-a">${linkBtn({u:s.u,k:"site"})}</div>`:""}`);
+}
+
+const UP_GROUPS=[["new","upNew","#f08ab8"],["port","upPort","#8fb8ff"],["post","upPost","#b9a7d6"]], UP_STEP=8;
+let upG="new", upShown=UP_STEP;
+const upTxt=a=> a[["ko","ja","en","zh"].indexOf(lang)]||a[2];
+function renderUpcoming(){
+  const chips=document.getElementById("upChips"), box=document.getElementById("ups"), more=document.getElementById("upMore");
+  chips.innerHTML=UP_GROUPS.map(([g,k,c])=>`<button aria-pressed="${g===upG}" data-g="${g}" style="--c:${c}">${esc(T(UI[k]))} <span class="cnt">${UPCOMING.filter(u=>u.g===g).length}</span></button>`).join("");
+  chips.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ upG=b.dataset.g; upShown=UP_STEP; renderUpcoming(); }));
+  const c=UP_GROUPS.find(x=>x[0]===upG)[2], list=UPCOMING.filter(u=>u.g===upG);
+  box.style.setProperty("--c",c);
+  box.innerHTML=(upG==="port"?`<p class="upnote">${esc(T(UI.upPortNote))}</p>`:upG==="post"?`<p class="upnote">${esc(T(UI.upPostNote))}</p>`:"")+list.slice(0,upShown).map(u=>`<div class="up"><p class="upt">${esc(upTxt(u.t))}</p>${u.n?`<p class="upn">${esc(upTxt(u.n))}</p>`:""}</div>`).join("");
+  const left=list.length-upShown; more.hidden=left<=0; more.textContent=T(UI.upMore).replace("{n}",left);
+}
+document.getElementById("upMore").addEventListener("click",()=>{ upShown+=99; renderUpcoming(); });
+
+const TR_NEUTRAL="#b9a7d6", TR_STEP=6;
+let trFilter="all", trShown=TR_STEP;
+function renderTrFilter(){
+  const box=document.getElementById("trChips");
+  const opts=[["all",T(UI.all)],...WORLDS.map((w,i)=>[String(i),T(w.tab)]),["etc",T(UI.etc)]];
+  box.innerHTML=opts.map(o=>`<button aria-pressed="${o[0]===trFilter}" data-f="${o[0]}" style="--c:${o[0]==="all"||o[0]==="etc"?TR_NEUTRAL:WORLDS[+o[0]].c}">${esc(o[1])}</button>`).join("");
+  box.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ trFilter=b.dataset.f; trShown=TR_STEP; renderTrFilter(); renderTracks(); }));
+}
+function trList(){ return TRACKS.map((t,i)=>[t,i]).filter(([t])=> trFilter==="all" || (trFilter==="etc"? t.w==null : String(t.w)===trFilter)); }
+function renderTracks(){
+  const box=document.getElementById("tracks");
+  const list=trList(), more=document.getElementById("trMore");
+  box.innerHTML=list.map(([t,i])=>{ const w=t.w!=null?WORLDS[t.w]:{c:TR_NEUTRAL}; const v0=t.v[0][2]; return `<button class="track rv in" style="--c:${w.c}" data-i="${i}">
+    <div class="cover"><span>${esc(T(t.title))}</span><img src="https://i.ytimg.com/vi/${v0}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></i></div>
+    <div><p class="tt">${esc(T(t.title))}${t.isNew?'<span class="new" style="background:var(--c)">NEW</span>':""}</p><p class="ts">${esc(T(t.sub))}</p><p class="tv">${t.v.map(v=>v[1]).join(" · ")}</p></div></button>`; }).join("");
+  box.querySelectorAll(".track").forEach(b=>b.addEventListener("click",()=>openTrack(+b.dataset.i)));
+  more.hidden=true; box.scrollLeft=0;
+}
+(function(){
+  const box=document.getElementById("tracks"); let d=null, moved=false;
+  box.addEventListener("pointerdown",e=>{ if(e.pointerType!=="mouse"||e.button!==0) return; d={x:e.clientX,s:box.scrollLeft,id:e.pointerId}; moved=false; });
+  box.addEventListener("pointermove",e=>{ if(!d) return; const dx=e.clientX-d.x; if(!moved&&Math.abs(dx)>6){ moved=true; box.classList.add("dragging"); box.setPointerCapture(d.id); } if(moved) box.scrollLeft=d.s-dx; });
+  const end=()=>{ if(!d) return; d=null; if(moved){ box.classList.remove("dragging"); const pad=parseFloat(getComputedStyle(box).paddingLeft), cols=[...new Set([...box.children].map(c=>c.offsetLeft))]; const near=cols.reduce((a,x)=>Math.abs(x-box.offsetLeft-pad-box.scrollLeft)<Math.abs(a-box.offsetLeft-pad-box.scrollLeft)?x:a,cols[0]); box.scrollTo({left:near-box.offsetLeft-pad,behavior:"smooth"}); } };
+  box.addEventListener("pointerup",end); box.addEventListener("pointercancel",end);
+  box.addEventListener("click",e=>{ if(moved){ e.stopPropagation(); e.preventDefault(); moved=false; } },true);
+})();
+document.getElementById("trMore").addEventListener("click",()=>{ trShown+=TR_STEP; renderTracks(); });
+function openTrack(i){
+  const t=TRACKS[i];
+  const pref = t.v.find(v=>v[0]===lang) || t.v[0];
+  const draw=id=>`<div class="yt"><iframe src="${yt(id)}" title="${esc(T(t.title))}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+  openSheet(`<span id="ytBox">${draw(pref[2])}</span><h2 class="sh-t" id="shT" style="margin-top:14px">${esc(T(t.title))}</h2><p class="sh-sub">${esc(T(t.sub))}</p>
+    ${t.v.length>1?`<div class="vers" role="group" aria-label="${esc(T(UI.versions))}">${t.v.map(v=>`<button data-id="${v[2]}" aria-pressed="${v===pref}">${esc(v[1])}</button>`).join("")}</div>`:""}
+    <div class="sh-a"><a class="btn ghost" id="ytLink" href="https://www.youtube.com/watch?v=${pref[2]}" target="_blank" rel="noopener">${esc(T(UI.youtube))}</a></div>`);
+  document.querySelectorAll(".vers button").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll(".vers button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    document.getElementById("ytBox").innerHTML=draw(b.dataset.id);
+    document.getElementById("ytLink").href="https://www.youtube.com/watch?v="+b.dataset.id;
+  }));
+}
+
+/* carousel: touch swipe is native; mouse drag added; dots */
+const rail=document.getElementById("rail"); let railMoved=false;
+(function(){
+  let d=null;
+  rail.addEventListener("pointerdown",e=>{ if(e.pointerType!=="mouse"||e.button!==0) return; d={x:e.clientX,s:rail.scrollLeft,id:e.pointerId}; railMoved=false; });
+  rail.addEventListener("pointermove",e=>{ if(!d) return; const dx=e.clientX-d.x; if(!railMoved&&Math.abs(dx)>6){ railMoved=true; rail.classList.add("dragging"); rail.setPointerCapture(d.id); } if(railMoved) rail.scrollLeft=d.s-dx; });
+  const end=()=>{ if(!d) return; d=null; if(railMoved){ rail.classList.remove("dragging"); const cards=[...rail.children]; const near=cards.reduce((a,c)=>Math.abs(c.offsetLeft-rail.offsetLeft-rail.scrollLeft-parseFloat(getComputedStyle(rail).paddingLeft))<Math.abs(a.offsetLeft-rail.offsetLeft-rail.scrollLeft-parseFloat(getComputedStyle(rail).paddingLeft))?c:a,cards[0]); rail.scrollTo({left:near.offsetLeft-rail.offsetLeft-parseFloat(getComputedStyle(rail).paddingLeft),behavior:"smooth"}); setTimeout(()=>railMoved=false,60);} };
+  rail.addEventListener("pointerup",end); rail.addEventListener("pointercancel",end);
+  rail.addEventListener("scroll",()=>requestAnimationFrame(updateDots),{passive:true});
+})();
+function railPages(){ const cards=[...rail.children]; if(!cards.length) return []; const per=Math.max(1,Math.round(rail.clientWidth/(cards[0].offsetWidth+14))); const pages=[]; for(let i=0;i<cards.length;i+=per) pages.push(Math.min(i,cards.length-per)); return [...new Set(pages)]; }
+function updateDots(){
+  const dots=document.getElementById("dots"), pages=railPages(), cards=[...rail.children]; if(!cards.length) return;
+  const step=cards[0].offsetWidth+14; const cur=Math.round(rail.scrollLeft/step);
+  let idx=0; pages.forEach((p,k)=>{ if(cur>=p-.5) idx=k; }); if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4) idx=pages.length-1;
+  if(dots.children.length!==pages.length){ dots.innerHTML=pages.map((p,k)=>`<button aria-label="${k+1}" data-p="${p}"></button>`).join(""); dots.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>rail.scrollTo({left:+b.dataset.p*step,behavior:"smooth"}))); }
+  [...dots.children].forEach((b,k)=>b.setAttribute("aria-current",k===idx));
+}
+
+/* =====================================================================
+   SHEET
+   ===================================================================== */
+const sheet=document.getElementById("sheet"), scrim=document.getElementById("scrim"); let lastFocus=null;
+/* ---------- !검색 ---------- */
+const sNorm=x=>String(x||"").toLowerCase().replace(/[\s·・:'"「」『』《》]/g,"");
+const allL=o=> o==null?[]: typeof o==="string"?[o]: Array.isArray(o)?o: Object.values(o);
+function searchIndex(){
+  const out=[], seen=new Set();
+  const K=k=>T(UI[k]);
+  WORLDS.forEach((w,wi)=>{
+    out.push({k:"kWorld",c:w.c,t:T(w.name),s:T(w.series),keys:[...allL(w.name),...allL(w.tab),...allL(w.series)],go:()=>{ closeSheet(); goToGem(wi); document.getElementById("home").scrollIntoView({behavior:reduce?"auto":"smooth"}); }});
+    w.groups.forEach((g,gi)=>g.n.forEach((n,ni)=>{
+      seen.add(n[0]); const r=BDAYS.find(b=>b[2]===n[0]);
+      out.push({k:"kChar",c:w.c,t:nameOf(n),s:[T(w.tab),T(g.t),r?bdDate(r[0],r[1]):""].filter(Boolean).join(" · "),keys:[...n,...allL(g.t),...allL(w.tab)],go:()=>openPerson(wi,gi,ni)});
+    }));
+  });
+  out.push({k:"kBday",c:"var(--wc)",t:K("bdAllT"),s:K("bdAll"),keys:[...allL(UI.kBday),...allL(UI.bdAllT),"생일달력","birthday"],go:()=>openCalendar()});
+  BDAYS.forEach(r=>{ if(seen.has(r[2])) return; const sr=bdSer(r);
+    out.push({k:"kBday",c:bdColor(r),t:bdName(r),s:[bdDate(r[0],r[1]),sr?T(sr.l):""].filter(Boolean).join(" · "),keys:[r[2],r[3],...(sr?allL(sr.l):[])],go:()=>openCalendar(r[0])}); });
+  NEWS.forEach((n,i)=>out.push({k:"kNews",c:n.w!=null&&WORLDS[n.w]?WORLDS[n.w].c:"var(--wc)",t:T(n.title),s:[T(UI[n.type]),n.date].filter(Boolean).join(" · "),keys:[...allL(n.title),...allL(n.body)],go:()=>openNews(i)}));
+  TRACKS.forEach((t,i)=>out.push({k:"kMusic",c:t.w!=null?WORLDS[t.w].c:TR_NEUTRAL,t:T(t.title),s:T(t.sub),keys:[...allL(t.title),...allL(t.sub),...allL(UI.kMusic)],go:()=>openTrack(i)}));
+  UPCOMING.forEach(u=>{ const gr=UP_GROUPS.find(x=>x[0]===u.g);
+    out.push({k:"kSoon",c:gr[2],t:upTxt(u.t),s:T(UI[gr[1]]),keys:[...u.t,...allL(UI[gr[1]]),...allL(UI.kSoon)],go:()=>{ closeSheet(); upG=u.g; upShown=99; renderUpcoming(); document.getElementById("soon").scrollIntoView({behavior:reduce?"auto":"smooth"}); }}); });
+  return out;
+}
+const SRCH_SUG={ko:["에녹","KINK","생일","신작","테마곡"],ja:["エノク","KINK","誕生日","SENTA7","テーマ"],en:["Enoch","KINK","Birthday","SENTA7","theme"],zh:["以諾","KINK","生日","SENTA7","主題曲"]};
+function hiTxt(t,q){ const i=t.toLowerCase().indexOf(q.toLowerCase().trim()); return i<0||!q.trim()?esc(t):esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+q.trim().length))+"</mark>"+esc(t.slice(i+q.trim().length)); }
+function runSearch(q){
+  const box=document.getElementById("srs"), sug=document.getElementById("cmdSug"), x=document.getElementById("cmdX");
+  const nq=sNorm(q.replace(/^!?검색/,"")); x.hidden=!q; sug.hidden=!!nq;
+  if(!nq){ box.innerHTML=""; return; }
+  const order=["kChar","kWorld","kBday","kNews","kMusic","kSoon"];
+  const hits=searchIndex().map(it=>{ let sc=9; it.keys.forEach(k=>{ const nk=sNorm(k); if(!nk) return; if(nk===nq) sc=Math.min(sc,0); else if(nk.startsWith(nq)) sc=Math.min(sc,1); else if(nk.includes(nq)) sc=Math.min(sc,2); }); return [sc,it]; })
+    .filter(([sc])=>sc<9).sort((a,b)=>a[0]-b[0]||order.indexOf(a[1].k)-order.indexOf(b[1].k)).slice(0,24).map(a=>a[1]);
+  window.__srHits=hits;
+  box.innerHTML=hits.length? `<p class="srs-h">${esc(T(UI.srchCnt).replace("{n}",hits.length))}</p>`+hits.map((it,i)=>`<button class="sres" data-i="${i}" style="--c:${it.c};animation-delay:${Math.min(i,8)*40}ms"><p class="sres-k">${esc(T(UI[it.k]))}</p><p class="sres-t">${hiTxt(it.t,q.replace(/^!?검색/,""))}</p>${it.s?`<p class="sres-s">${esc(it.s)}</p>`:""}</button>`).join("")
+    : `<p class="srs-none">${esc(T(UI.srchNone))}</p>`;
+  box.querySelectorAll(".sres").forEach(b=>b.addEventListener("click",()=>hits[+b.dataset.i].go()));
+}
+function openSearch(q){
+  openSheet(`<h2 class="sh-t" id="shT">${esc(T(UI.srchT))}</h2>
+    <form class="cmd" id="cmdF" role="search" autocomplete="off"><span class="cmd-k" aria-hidden="true">!검색</span>
+      <input id="cmdIn" type="search" enterkeyhint="search" aria-label="!검색" placeholder="${esc(T(UI.srchPh))}">
+      <button type="button" class="cmd-x" id="cmdX" hidden aria-label="clear"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+    <p class="cmd-note">${T(UI.srchNote)}</p>
+    <div class="cmd-sug" id="cmdSug"><p class="srs-h" style="width:100%">${esc(T(UI.srchSug))}</p>${SRCH_SUG[lang].map(w=>`<button type="button">${esc(w)}</button>`).join("")}</div>
+    <div class="srs" id="srs" aria-live="polite"></div>`);
+  const inp=document.getElementById("cmdIn");
+  inp.addEventListener("input",()=>runSearch(inp.value));
+  document.getElementById("cmdF").addEventListener("submit",e=>{ e.preventDefault(); inp.blur(); });
+  document.getElementById("cmdX").addEventListener("click",()=>{ inp.value=""; runSearch(""); inp.focus(); });
+  document.querySelectorAll("#cmdSug button").forEach(b=>b.addEventListener("click",()=>{ inp.value=b.textContent; runSearch(inp.value); }));
+  if(q){ inp.value=q; runSearch(q); }
+  setTimeout(()=>{ if(matchMedia("(hover:hover)").matches) inp.focus({preventScroll:true}); },120);
+}
+document.getElementById("srchBtn").addEventListener("click",()=>openSearch());
+document.addEventListener("keydown",e=>{ if(e.key==="/"&&!sheet.classList.contains("open")&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); openSearch(); } });
+function openSheet(html){
+  lastFocus=document.activeElement;
+  document.getElementById("shBody").innerHTML=html;
+  sheet.scrollTop=0; sheet.style.transform="";
+  scrim.classList.add("open"); sheet.classList.add("open");
+  document.body.style.overflow="hidden";
+  setTimeout(()=>sheet.focus({preventScroll:true}),50);
+}
+function closeSheet(){
+  scrim.classList.remove("open"); sheet.classList.remove("open"); document.body.style.overflow="";
+  setTimeout(()=>{ if(!sheet.classList.contains("open")) document.getElementById("shBody").innerHTML=""; },450);
+  if(lastFocus) lastFocus.focus({preventScroll:true});
+}
+scrim.addEventListener("click",closeSheet); document.getElementById("shX").addEventListener("click",closeSheet);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&sheet.classList.contains("open")) closeSheet(); });
+(function(){ // swipe down to close (phone)
+  let y0=null, dy=0; const grab=document.getElementById("grab");
+  grab.addEventListener("pointerdown",e=>{ y0=e.clientY; dy=0; grab.setPointerCapture(e.pointerId); sheet.style.transition="none"; });
+  grab.addEventListener("pointermove",e=>{ if(y0===null) return; dy=Math.max(0,e.clientY-y0); sheet.style.transform=`translateY(${dy}px)`; });
+  const up=()=>{ if(y0===null) return; y0=null; sheet.style.transition=""; sheet.style.transform=""; if(dy>90) closeSheet(); };
+  grab.addEventListener("pointerup",up); grab.addEventListener("pointercancel",up);
+})();
+
+/* =====================================================================
+   NAV: scroll spy + reveal
+   ===================================================================== */
+const navLinks=[...document.querySelectorAll(".tabs a,.topnav a")];
+const secs=["home","news","chars","music"].map(id=>document.getElementById(id));
+let spyRaf=0;
+function spyNow(){ spyRaf=0; const line=innerHeight*0.4; let cur=secs[0];
+  for(const sec of secs){ if(sec && sec.getBoundingClientRect().top<=line) cur=sec; }
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) cur=secs[secs.length-1];
+  navLinks.forEach(a=>a.setAttribute("aria-current", a.getAttribute("href")==="#"+cur.id)); }
+addEventListener("scroll",()=>{ if(!spyRaf) spyRaf=requestAnimationFrame(spyNow); },{passive:true});
+addEventListener("resize",()=>{ if(!spyRaf) spyRaf=requestAnimationFrame(spyNow); });
+spyNow();
+const rvo=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); rvo.unobserve(e.target); } }),{threshold:.08});
+document.querySelectorAll(".rv").forEach(el=>rvo.observe(el));
+
+/* =====================================================================
+   START
+   ===================================================================== */
+applyLang();
+setWorld(0,"init");
+layout(); initGlobe();
+new ResizeObserver(()=>layout()).observe(stage);
+window.addEventListener("resize",()=>{ updateDots(); });
+requestAnimationFrame(loop);
+const qs=new URLSearchParams(location.search); if(qs.has("w")) goToGem(+qs.get("w")); if(qs.has("lang")){ lang=qs.get("lang"); applyLang(); }
+
+/* BGM: 브라우저가 소리 자동재생을 막아서, 화면을 처음 누르는 순간 켠다. 끄면 다음 방문에도 꺼진 채로 둔다. */
+(()=>{
+  const a=document.getElementById("bgm"), b=document.getElementById("bgmBtn"); if(!a||!b) return;
+  const KEY="soramBgmOff", VOL=.4; let fadeT=null, started=false;
+  const label=()=>{ const on=!a.paused; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); b.setAttribute("aria-label",T(on?UI.bgmOff:UI.bgmOn)); };
+  const fade=(to,ms,done)=>{ clearInterval(fadeT); const from=a.volume, t0=performance.now(); fadeT=setInterval(()=>{ const k=Math.min(1,(performance.now()-t0)/ms); a.volume=from+(to-from)*k; if(k>=1){ clearInterval(fadeT); done&&done(); } },40); };
+  const play=()=>{ a.volume=0; const p=a.play(); if(p&&p.then) p.then(()=>{ fade(VOL,1200); label(); }).catch(()=>label()); else label(); };
+  const stop=()=>fade(0,400,()=>{ a.pause(); label(); });
+  a.addEventListener("canplay",()=>b.classList.add("ready"),{once:true});
+  a.addEventListener("error",()=>b.remove());
+  const first=e=>{ if(started) return; started=true; ["pointerdown","keydown","touchstart"].forEach(t=>removeEventListener(t,first,true)); if(e.target.closest&&e.target.closest("#bgmBtn")) return; if(localStorage.getItem(KEY)!=="1") play(); };
+  ["pointerdown","keydown","touchstart"].forEach(t=>addEventListener(t,first,{capture:true,passive:true}));
+  b.addEventListener("click",()=>{ started=true; if(a.paused){ localStorage.removeItem(KEY); play(); } else { localStorage.setItem(KEY,"1"); stop(); } });
+  let byVideo=false;
+  new MutationObserver(()=>{ const vid=!!document.querySelector("#shBody iframe"); if(vid&&!a.paused){ byVideo=true; stop(); } else if(!vid&&byVideo&&a.paused){ byVideo=false; if(localStorage.getItem(KEY)!=="1") play(); } }).observe(document.getElementById("shBody"),{childList:true,subtree:true});
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden&&!a.paused){ a.pause(); a.dataset.hid="1"; } else if(!document.hidden&&a.dataset.hid){ delete a.dataset.hid; play(); } });
+  window.bgmLabel=label; label();
+})();
+</script>
+</body>
+</html>
