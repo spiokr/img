@@ -35,6 +35,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .grade{max-width:640px;margin:18px auto 0;display:grid;gap:12px}
 .grade .chips{justify-content:center}
 .grade .chip b{font-size:15px}
+@media(max-width:899px){.grade .chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.grade .chips::-webkit-scrollbar{display:none}.grade .chip{flex:none}}
 .scale{position:relative;height:96px;border-radius:14px;background:var(--card);overflow:hidden}
 .scale::before{content:"";position:absolute;inset:auto 0 22px 0;height:1px;background:var(--border)}
 .blob{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:calc(var(--s)*1px);height:calc(var(--s)*0.62px);border-radius:48% 52% 40% 44% / 60% 58% 42% 40%;background:radial-gradient(60% 70% at 40% 35%,color-mix(in oklab,var(--danger) 70%,var(--card)),color-mix(in oklab,var(--danger) 25%,var(--card)));box-shadow:0 0 24px color-mix(in oklab,var(--danger) 35%,transparent);transition:width .55s var(--ease),height .55s var(--ease)}
