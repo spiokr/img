@@ -43,10 +43,10 @@ a{color:inherit;text-decoration:none}
 .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;-webkit-user-select:none;user-select:none}
 .shots::-webkit-scrollbar{display:none}
 .shots.drag{cursor:grabbing;scroll-snap-type:none}
-.shot{flex:0 0 84%;scroll-snap-align:start;margin:0;display:grid;gap:8px;transition:opacity .4s var(--ease)}
-@media(min-width:600px){.shot{flex-basis:76%}}
+.shot{--h:250px;flex:0 0 auto;width:calc(var(--h)*var(--r));max-width:88%;scroll-snap-align:start;margin:0;display:grid;gap:8px;transition:opacity .4s var(--ease)}
+@media(min-width:600px){.shot{--h:320px}}
 .shot:not(.on){opacity:.55}
-.shot-img{position:relative;overflow:hidden;border-radius:12px;background:var(--card);aspect-ratio:4/3}
+.shot-img{position:relative;overflow:hidden;border-radius:12px;background:var(--card);height:var(--h)}
 .shot-img img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 1.2s var(--ease);pointer-events:none}
 .shot.on .shot-img img{transform:scale(1)}
 .shot figcaption{font-size:15px;color:var(--muted-foreground)}
@@ -70,9 +70,9 @@ a{color:inherit;text-decoration:none}
     </div>
     <div class="cr-shots">
       <div class="shots" id="shots" aria-label="크리쳐와 싸우는 센티넬" tabindex="0">
-        <figure class="shot on"><div class="shot-img"><img src="img/cr_mirovald.webp" alt="사슬로 크리쳐를 묶는 미로발트" style="object-position:50% 28%" draggable="false"></div><figcaption>미로발트</figcaption></figure>
-        <figure class="shot"><div class="shot-img"><img src="img/cr_odwin.webp" alt="크리쳐를 바닥에 누르는 오드윈" style="object-position:40% 30%" draggable="false"></div><figcaption>오드윈</figcaption></figure>
-        <figure class="shot"><div class="shot-img"><img src="img/cr_tarazed.webp" alt="날개를 펴고 날아드는 크리쳐를 상대하는 타라제드" style="object-position:50% 40%" draggable="false"></div><figcaption>타라제드</figcaption></figure>
+        <figure class="shot on" style="--r:1"><div class="shot-img"><img src="img/cr_mirovald.webp" alt="사슬로 크리쳐를 묶는 미로발트" style="object-position:50% 50%" draggable="false"></div><figcaption>미로발트</figcaption></figure>
+        <figure class="shot" style="--r:1"><div class="shot-img"><img src="img/cr_odwin.webp" alt="크리쳐를 바닥에 누르는 오드윈" style="object-position:50% 50%" draggable="false"></div><figcaption>오드윈</figcaption></figure>
+        <figure class="shot" style="--r:1.4615"><div class="shot-img"><img src="img/cr_tarazed.webp" alt="날개를 펴고 날아드는 크리쳐를 상대하는 타라제드" style="object-position:0% 50%" draggable="false"></div><figcaption>타라제드</figcaption></figure>
       </div>
       <div class="dots" id="dots"><button aria-label="1번 사진" aria-current="true"></button><button aria-label="2번 사진"></button><button aria-label="3번 사진"></button></div>
     </div>
