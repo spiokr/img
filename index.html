@@ -45,7 +45,7 @@ a{color:inherit;-webkit-tap-highlight-color:transparent}
 
 /* ---------- bottom tab bar ---------- */
 .tabs{position:fixed;inset:auto 0 0 0;z-index:40;height:calc(var(--tab) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
-  display:grid;grid-template-columns:repeat(4,1fr);background:rgba(10,9,17,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  display:grid;grid-template-columns:repeat(5,1fr);background:rgba(10,9,17,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;font-size:14px;line-height:1.2;color:var(--muted);transition:color .25s;position:relative}
 .tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
 .tabs a[aria-current="true"]{color:var(--text)}
@@ -361,7 +361,7 @@ footer svg{width:16px;height:16px;fill:currentColor}
   .rv{opacity:1;transform:none}
 }
 /* BGM: 오른쪽 아래 플로팅 버튼 + 누르면 올라오는 플레이어 판. 첫 터치에 소람 채널 곡을 랜덤으로 튼다 */
-.bgm{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,.35);transition:border-color .3s,transform .25s,opacity .3s}
+.bgm{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(var(--tab) + 12px + env(safe-area-inset-bottom));z-index:45;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,.35);transition:border-color .3s,transform .25s,opacity .3s}
 .bgm:hover{border-color:var(--wc)}
 .bgm:active{transform:scale(.92)}
 .bgm.hide{opacity:0;pointer-events:none;transform:scale(.8)}
@@ -371,7 +371,7 @@ footer svg{width:16px;height:16px;fill:currentColor}
 .bgm .eq i:nth-child(2),.pl-row .eq i:nth-child(2){animation-delay:-.35s}.bgm .eq i:nth-child(3),.pl-row .eq i:nth-child(3){animation-delay:-.7s}.bgm .eq i:nth-child(4){animation-delay:-.2s}
 .bgm:not(.on)::after{content:"";position:absolute;width:26px;height:2px;border-radius:2px;background:var(--muted);transform:rotate(-40deg)}
 @keyframes bgmEq{0%,100%{height:5px}50%{height:18px}}
-.pl{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:46;width:min(360px,calc(100vw - 28px));max-height:min(620px,calc(100svh - var(--top) - 40px));display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.5);transform:translateY(calc(100% + 40px));opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .45s}
+.pl{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(var(--tab) + 12px + env(safe-area-inset-bottom));z-index:46;width:min(360px,calc(100vw - 28px));max-height:min(620px,calc(100svh - var(--top) - var(--tab) - 40px));display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.5);transform:translateY(calc(100% + 40px));opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .45s}
 .pl.open{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .pl-top{display:flex;align-items:center;gap:4px;padding:6px 6px 6px 16px;flex:0 0 auto}
 .pl-top b{flex:1;font-size:14px;font-weight:500;color:var(--muted);letter-spacing:.02em}
@@ -395,6 +395,7 @@ footer svg{width:16px;height:16px;fill:currentColor}
 .pl-row small{display:block;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl-row[aria-current="true"] strong{color:var(--wc)}
 .pl-row .eq{display:flex;align-items:flex-end;gap:3px;height:16px;flex:0 0 auto}
+@media (min-width:900px){.bgm,.pl{bottom:calc(14px + env(safe-area-inset-bottom))}.pl{max-height:min(620px,calc(100svh - var(--top) - 40px))}}
 @media (prefers-reduced-motion:reduce){.bgm.on .eq i,.pl-row .eq i{animation:none;height:12px}.pl,.pl.open{transition:none}}
 </style>
 </head>
