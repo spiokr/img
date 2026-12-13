@@ -360,18 +360,42 @@ footer svg{width:16px;height:16px;fill:currentColor}
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none}
 }
-/* BGM: 첫 터치에 재생, 오른쪽 아래 작은 켜기·끄기 버튼 */
-.bgm{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;width:48px;height:48px;border-radius:50%;display:none;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,.35);transition:border-color .3s,transform .25s}
-.bgm.ready{display:grid}
+/* BGM: 오른쪽 아래 플로팅 버튼 + 누르면 올라오는 플레이어 판. 첫 터치에 소람 채널 곡을 랜덤으로 튼다 */
+.bgm{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,.35);transition:border-color .3s,transform .25s,opacity .3s}
 .bgm:hover{border-color:var(--wc)}
 .bgm:active{transform:scale(.92)}
+.bgm.hide{opacity:0;pointer-events:none;transform:scale(.8)}
 .bgm .eq{display:flex;align-items:flex-end;gap:3px;height:18px}
-.bgm .eq i{width:3px;height:5px;border-radius:2px;background:var(--wc);transition:height .3s}
-.bgm.on .eq i{animation:bgmEq 1s ease-in-out infinite}
-.bgm.on .eq i:nth-child(2){animation-delay:-.35s}.bgm.on .eq i:nth-child(3){animation-delay:-.7s}.bgm.on .eq i:nth-child(4){animation-delay:-.2s}
+.bgm .eq i,.pl-row .eq i{width:3px;height:5px;border-radius:2px;background:var(--wc)}
+.bgm.on .eq i,.pl-row .eq i{animation:bgmEq 1s ease-in-out infinite}
+.bgm .eq i:nth-child(2),.pl-row .eq i:nth-child(2){animation-delay:-.35s}.bgm .eq i:nth-child(3),.pl-row .eq i:nth-child(3){animation-delay:-.7s}.bgm .eq i:nth-child(4){animation-delay:-.2s}
 .bgm:not(.on)::after{content:"";position:absolute;width:26px;height:2px;border-radius:2px;background:var(--muted);transform:rotate(-40deg)}
 @keyframes bgmEq{0%,100%{height:5px}50%{height:18px}}
-@media (prefers-reduced-motion:reduce){.bgm.on .eq i{animation:none;height:12px}}
+.pl{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:46;width:min(360px,calc(100vw - 28px));max-height:min(620px,calc(100svh - var(--top) - 40px));display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.5);transform:translateY(calc(100% + 40px));opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .45s}
+.pl.open{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.pl-top{display:flex;align-items:center;gap:4px;padding:6px 6px 6px 16px;flex:0 0 auto}
+.pl-top b{flex:1;font-size:14px;font-weight:500;color:var(--muted);letter-spacing:.02em}
+.pl button{color:var(--muted);transition:color .2s,background .2s}
+.pl button:hover{color:var(--text)}
+.pl-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.pl-ic:hover{background:var(--surface2)}
+.pl-ic svg{width:22px;height:22px;fill:currentColor}
+.pl-v{position:relative;aspect-ratio:16/9;background:#000;flex:0 0 auto}
+.pl-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pl-meta{padding:12px 16px 4px;flex:0 0 auto}
+.pl-meta h3{font-size:17px;font-weight:600;line-height:1.35;color:var(--text);margin:0}
+.pl-meta p{font-size:14px;line-height:1.5;color:var(--muted);margin:2px 0 0}
+.pl-ctl{display:flex;justify-content:center;align-items:center;gap:12px;padding:4px 0 10px;flex:0 0 auto}
+.pl-ctl .pl-play{width:52px;height:52px;border-radius:50%;border:1px solid var(--wc);color:var(--text)}
+.pl-q{list-style:none;margin:0;padding:4px 8px 10px;overflow:auto;border-top:1px solid var(--line);flex:1 1 auto;min-height:120px;overscroll-behavior:contain}
+.pl-row{width:100%;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 10px;border-radius:10px;text-align:left}
+.pl-row:hover{background:var(--surface2)}
+.pl-row span{flex:1;min-width:0}
+.pl-row strong{display:block;font-size:15px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-row small{display:block;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-row[aria-current="true"] strong{color:var(--wc)}
+.pl-row .eq{display:flex;align-items:flex-end;gap:3px;height:16px;flex:0 0 auto}
+@media (prefers-reduced-motion:reduce){.bgm.on .eq i,.pl-row .eq i{animation:none;height:12px}.pl,.pl.open{transition:none}}
 </style>
 </head>
 <body>
@@ -458,8 +482,8 @@ footer svg{width:16px;height:16px;fill:currentColor}
   <a href="#music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span data-k="music"></span></a>
 </nav>
 
-<button class="bgm" id="bgmBtn" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
-<audio id="bgm" src="bgm/main.mp3" loop preload="auto"></audio>
+<aside class="pl" id="pl" aria-hidden="true" aria-labelledby="plH"><div class="pl-top"><b id="plH"></b><button class="pl-ic" type="button" id="plMin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 8.6 12 15l6.4-6.4 1.4 1.4L12 17.8 4.2 10z"/></svg></button><button class="pl-ic" type="button" id="plX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"/></svg></button></div><div class="pl-v"><div id="ytPl"></div></div><div class="pl-meta"><h3 id="plT"></h3><p id="plS"></p></div><div class="pl-ctl"><button class="pl-ic" type="button" id="plPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h2v12H7zM18 6v12l-8.5-6z"/></svg></button><button class="pl-ic pl-play" type="button" id="plPlay"></button><button class="pl-ic" type="button" id="plNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12l8.5-6zM15 6h2v12h-2z"/></svg></button></div><ol class="pl-q" id="plQ"></ol></aside>
+<button class="bgm" id="bgmBtn" type="button" aria-pressed="false" aria-controls="pl"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" tabindex="-1">
   <span class="grab" id="grab" aria-hidden="true"></span>
@@ -478,7 +502,7 @@ const UI = {
   chars:{ko:"캐릭터",ja:"キャラクター",en:"Characters",zh:"角色"},
   music:{ko:"음악",ja:"音楽",en:"Music",zh:"音樂"},
   srchT:{ko:"무엇이든 찾아보세요",ja:"なんでも探してみてください",en:"Look anything up",zh:"想找什麼都可以"},
-  bgmOn:{ko:"배경음악 켜기",ja:"BGMをオン",en:"Turn music on",zh:"開啟音樂"},bgmOff:{ko:"배경음악 끄기",ja:"BGMをオフ",en:"Turn music off",zh:"關閉音樂"},srchBtn:{ko:"문의",ja:"質問",en:"Ask",zh:"提問"},
+  bgmOn:{ko:"배경음악 켜기",ja:"BGMをオン",en:"Turn music on",zh:"開啟音樂"},bgmOff:{ko:"배경음악 끄기",ja:"BGMをオフ",en:"Turn music off",zh:"關閉音樂"},bgmNext:{ko:"다음 곡",ja:"次の曲",en:"Next song",zh:"下一首"},bgmPrev:{ko:"이전 곡",ja:"前の曲",en:"Previous song",zh:"上一首"},bgmPlay:{ko:"재생",ja:"再生",en:"Play",zh:"播放"},bgmPause:{ko:"일시정지",ja:"一時停止",en:"Pause",zh:"暫停"},bgmNow:{ko:"지금 흐르는 곡",ja:"いま流れている曲",en:"Now playing",zh:"正在播放"},bgmMin:{ko:"플레이어 내리기",ja:"プレーヤーを閉じる",en:"Hide player",zh:"收起播放器"},bgmOpen:{ko:"배경음악 플레이어",ja:"BGMプレーヤー",en:"Music player",zh:"音樂播放器"},srchBtn:{ko:"문의",ja:"質問",en:"Ask",zh:"提問"},
   srchPh:{ko:"키워드",ja:"キーワード",en:"keyword",zh:"關鍵字"},
   srchNote:{ko:"<b>궁금한 점은 AI가 답변해 줘요.</b> 내용은 유저님만 볼 수 있어요. 버그 제보나 소람님께 하고 싶은 말은 티팟 댓글로 부탁드려요!",
     ja:"<b>気になることはAIが答えてくれます。</b>内容はあなたにしか見えません。バグ報告やSORAMさんへのメッセージは、Teapotのコメントでお願いします！",
@@ -536,7 +560,7 @@ const WORLDS = [
           zh:"臨海的城市索拉市。太陽下山後，這座城市換上另一副面孔。會員制俱樂部KINK與青海閣的故事，在同一片夜色下延續。"},
     groups:[
       {t:"KINK", link:{u:"https://club-kink.lovable.app",l:{ko:"KINK 사이트 보기",ja:"KINKサイトを見る",en:"Visit KINK site",zh:"前往 KINK 網站"}}, n:[["테오","テオ","Teo"],["하루","ハル","Haru"],["루카","ルカ","Luca"],["카인","カイン","Cain"],["레오","レオ","Leo"],["차태건","チャ・テゴン","Cha Taegeon"],["이호선","イ・ホソン","Lee Hoseon"],["나정오","ナ・ジョンオ","Na Jeong-o"]]},
-      {t:{ko:"청해각의 밤",ja:"青海閣の夜",en:"Cheonghaegak",zh:"青海閣之夜"}, n:[["함태수","ハム・テス","Ham Taesu"],["함태윤","ハム・テユン","Ham Taeyun"],["함진권","ハム・ジングォン","Ham Jingwon"],["함승운","ハム・スンウン","Ham Seungwoon"],["주도윤","チュ・ドユン","Ju Doyun"]]}],
+      {t:{ko:"청해각의 밤",ja:"青海閣の夜",en:"Cheonghaegak",zh:"青海閣之夜"}, n:[["함태수","ハム・テス","Ham Taesu"],["함태윤","ハム・テユン","Ham Taeyun"],["함진권","ハム・ジングォン","Ham Jingwon"],["함승운","ハム・スンウン","Ham Seungun"],["주도윤","チュ・ドユン","Ju Doyun"]]}],
     link:null },
   { c:"#f2a93b", tab:{ko:"소라시의 낮",ja:"ソラ市の昼",en:"Sora by Day",zh:"索拉市之晝"},
     name:{ko:"소라시의 낮",ja:"ソラ市の昼",en:"Sora City by Day",zh:"索拉市之晝"},
@@ -547,7 +571,7 @@ const WORLDS = [
           zh:"同一座索拉市的白天。有站在鏡頭前的人，也有從小小Live酒吧起步的樂團Greynoise。平凡的日子裡，總有誰的故事擦肩而過。"},
     groups:[
       {t:{ko:"연예계",ja:"芸能界",en:"Showbiz",zh:"演藝圈"}, n:[["설도하","ソル・ドハ","Seol Doha"],["범주호","ボム・ジュホ","Beom Juho"],["강유진","カン・ユジン","Kang Yujin"]]},
-      {t:{ko:"그레이노이즈",ja:"グレイノイズ",en:"Greynoise",zh:"Greynoise"}, n:[["김준","キム・ジュン","Kim Jun"],["이리안","イ・リアン","Lee Rian"],["안성훈","アン・ソンフン","Ahn Seonghun"],["주하은","チュ・ハウン","Ju Haeun"]]}],
+      {t:{ko:"그레이노이즈",ja:"グレイノイズ",en:"Greynoise",zh:"Greynoise"}, n:[["김준","キム・ジュン","Kim Jun"],["이리안","イ・リアン","Lee Rian"],["안성훈","アン・ソンフン","An Seonghun"],["주하은","チュ・ハウン","Ju Haeun"]]}],
     link:null },
   { c:"#3fc98a", tab:{ko:"만귀록",ja:"万鬼録",en:"Mangwirok",zh:"萬鬼錄"},
     name:{ko:"만귀록",ja:"万鬼録",en:"Mangwirok",zh:"萬鬼錄"},
@@ -676,6 +700,7 @@ const BDAYS=[
 [2, 11, "리바이어", "Levier", ""],
 [2, 13, "고진래", "Go Jinrae", "kink"],
 [2, 14, "아스모", "Asmo", ""],
+[2, 14, "설도하", "Seol Doha", "sora"],
 [2, 19, "규호랑", "Kyu Horang", "solo"],
 [2, 22, "최실장", "Manager Choi", "kink"],
 [2, 25, "에드워드 윈터본", "Edward Winterborne", "wb"],
@@ -719,7 +744,6 @@ const BDAYS=[
 [6, 26, "김전서", "Kim Jeonseo", "hunt"],
 [6, 30, "캘 문", "Cal Moon", "senta7"],
 [7, 1, "유스", "Yus", ""],
-[7, 3, "설도하", "Seol Doha", "sora"],
 [7, 9, "한대영", "Han Daeyeong", ""],
 [7, 11, "루비", "Ruby", ""],
 [7, 12, "해인", "Haein", ""],
@@ -1419,22 +1443,60 @@ window.addEventListener("resize",()=>{ updateDots(); });
 requestAnimationFrame(loop);
 const qs=new URLSearchParams(location.search); if(qs.has("w")) goToGem(+qs.get("w")); if(qs.has("lang")){ lang=qs.get("lang"); applyLang(); }
 
-/* BGM: 브라우저가 소리 자동재생을 막아서, 화면을 처음 누르는 순간 켠다. 끄면 다음 방문에도 꺼진 채로 둔다. */
+/* BGM: 오른쪽 아래 버튼을 누르면 플레이어 판이 올라온다. 브라우저가 첫 터치 전 소리를 막아서, 화면을 처음 누르는 순간 소람 채널 곡을 랜덤으로 튼다.
+   판을 내려도(⌄) 음악은 계속, X를 누르면 멈춘다. 끄면 다음 방문에도 저절로 켜지지 않는다. */
 (()=>{
-  const a=document.getElementById("bgm"), b=document.getElementById("bgmBtn"); if(!a||!b) return;
-  const KEY="soramBgmOff", VOL=.4; let fadeT=null, started=false;
-  const label=()=>{ const on=!a.paused; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); b.setAttribute("aria-label",T(on?UI.bgmOff:UI.bgmOn)); };
-  const fade=(to,ms,done)=>{ clearInterval(fadeT); const from=a.volume, t0=performance.now(); fadeT=setInterval(()=>{ const k=Math.min(1,(performance.now()-t0)/ms); a.volume=from+(to-from)*k; if(k>=1){ clearInterval(fadeT); done&&done(); } },40); };
-  const play=()=>{ a.volume=0; const p=a.play(); if(p&&p.then) p.then(()=>{ fade(VOL,1200); label(); }).catch(()=>label()); else label(); };
-  const stop=()=>fade(0,400,()=>{ a.pause(); label(); });
-  a.addEventListener("canplay",()=>b.classList.add("ready"),{once:true});
-  a.addEventListener("error",()=>b.remove());
-  const first=e=>{ if(started) return; started=true; ["pointerdown","keydown","touchstart"].forEach(t=>removeEventListener(t,first,true)); if(e.target.closest&&e.target.closest("#bgmBtn")) return; if(localStorage.getItem(KEY)!=="1") play(); };
-  ["pointerdown","keydown","touchstart"].forEach(t=>addEventListener(t,first,{capture:true,passive:true}));
-  b.addEventListener("click",()=>{ started=true; if(a.paused){ localStorage.removeItem(KEY); play(); } else { localStorage.setItem(KEY,"1"); stop(); } });
+  const btn=document.getElementById("bgmBtn"), pl=document.getElementById("pl"), $=id=>document.getElementById(id);
+  if(!btn||!pl) return;
+  const KEY="soramBgmOff", LANGV=["ko","en","ja","zh","global"];
+  const pick=t=>{ const ks=t.v.map(v=>v[0]); return t.v.find(v=>v[0]===lang)||t.v.find(v=>v[0]==="global")||t.v.find(v=>v[0]==="ko")||t.v[0]; };
+  const songs=[]; TRACKS.forEach(t=>{ const vs=t.v.filter(v=>v[0]!=="karaoke"); if(vs.every(v=>LANGV.includes(v[0]))) songs.push({t,ver:null}); else vs.forEach(v=>songs.push({t,ver:v})); });
+  const vidOf=s=>(s.ver||pick(s.t))[2];
+  const nameOf=s=>s.ver&&s.t.v.length>1 ? s.ver[1] : T(s.t.title);
+  const subOf=s=>s.ver&&s.t.v.length>1 ? T(s.t.title)+" · "+T(s.t.sub) : T(s.t.sub);
+  const order=songs.map((_,i)=>i); for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; }
+  let pos=0, cur=order[0], player=null, ready=false, playing=false, want=false, started=false, apiP=null, guard=null;
+  const off=()=>{ try{return localStorage.getItem(KEY)==="1"}catch(e){return false} };
+  const setOff=v=>{ try{ v?localStorage.setItem(KEY,"1"):localStorage.removeItem(KEY) }catch(e){} };
+  const isOpen=()=>pl.classList.contains("open");
+  const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  const label=()=>{
+    btn.classList.toggle("on",playing); btn.setAttribute("aria-pressed",playing); btn.setAttribute("aria-label",T(UI.bgmOpen)); btn.classList.toggle("hide",isOpen());
+    $("plH").textContent=T(UI.bgmNow); $("plMin").setAttribute("aria-label",T(UI.bgmMin)); $("plX").setAttribute("aria-label",T(UI.bgmOff));
+    $("plPrev").setAttribute("aria-label",T(UI.bgmPrev)); $("plNext").setAttribute("aria-label",T(UI.bgmNext));
+    $("plPlay").innerHTML=playing?PAUSE:PLAY; $("plPlay").setAttribute("aria-label",T(playing?UI.bgmPause:UI.bgmPlay));
+    const s=songs[cur]; $("plT").textContent=nameOf(s); $("plS").textContent=subOf(s);
+    $("plQ").innerHTML=songs.map((s,i)=>`<li><button class="pl-row" type="button" data-i="${i}" aria-current="${i===cur}"><span><strong>${esc(nameOf(s))}</strong><small>${esc(subOf(s))}</small></span>${i===cur&&playing?'<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>':""}</button></li>`).join("");
+  };
+  const api=()=> apiP||(apiP=new Promise(res=>{ if(window.YT&&YT.Player) return res(); const prev=window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady=()=>{ prev&&prev(); res(); }; const sc=document.createElement("script"); sc.src="https://www.youtube.com/iframe_api"; document.head.appendChild(sc); }));
+  const make=()=> api().then(()=> new Promise(res=>{
+    if(player) return res();
+    player=new YT.Player("ytPl",{ host:"https://www.youtube-nocookie.com", videoId:vidOf(songs[cur]),
+      playerVars:{ autoplay:1, playsinline:1, rel:0, modestbranding:1 },
+      events:{ onReady:()=>{ ready=true; player.setVolume(40); res(); },
+               onStateChange:e=>{ const p=e.data===1; if(p!==playing&&(e.data===1||e.data===2||e.data===0)){ playing=p; label(); } if(p) clearTimeout(guard); if(e.data===0) step(1); },
+               onError:()=>step(1) } });
+  }));
+  /* 소리가 막혀 시작되지 않으면(아이폰 등) 판을 열어 직접 누를 수 있게 한다 */
+  const watch=()=>{ clearTimeout(guard); guard=setTimeout(()=>{ if(want&&!playing) open(); },2500); };
+  const load=i=>{ cur=i; label(); if(player&&ready){ player.loadVideoById(vidOf(songs[cur])); watch(); } };
+  function step(d){ pos=(pos+d+order.length)%order.length; want=true; load(order[pos]); }
+  const play=()=>{ want=true; setOff(false); make().then(()=>{ if(!want) return; player.playVideo(); watch(); }); };
+  const pause=()=>{ want=false; clearTimeout(guard); if(player&&ready) player.pauseVideo(); };
+  function open(){ pl.classList.add("open"); pl.setAttribute("aria-hidden","false"); make(); label(); const r=pl.querySelector('.pl-row[aria-current="true"]'), q=$("plQ"); if(r) q.scrollTop=r.offsetTop-q.offsetTop-8; }
+  const close=()=>{ pl.classList.remove("open"); pl.setAttribute("aria-hidden","true"); label(); btn.focus({preventScroll:true}); };
+  const first=e=>{ if(started) return; started=true; ["pointerdown","keydown"].forEach(t=>removeEventListener(t,first,true)); if(e.target.closest&&e.target.closest("#bgmBtn,#pl")) return; if(!off()) play(); };
+  ["pointerdown","keydown"].forEach(t=>addEventListener(t,first,{capture:true,passive:true}));
+  btn.addEventListener("click",()=>{ started=true; open(); if(!playing&&!off()) play(); });
+  $("plMin").addEventListener("click",close);
+  $("plX").addEventListener("click",()=>{ setOff(true); pause(); close(); });
+  $("plPlay").addEventListener("click",()=>{ playing?(setOff(true),pause()):play(); });
+  $("plPrev").addEventListener("click",()=>step(-1));
+  $("plNext").addEventListener("click",()=>step(1));
+  $("plQ").addEventListener("click",e=>{ const r=e.target.closest(".pl-row"); if(!r) return; const i=+r.dataset.i; pos=order.indexOf(i); want=true; setOff(false); if(player&&ready) load(i); else { cur=i; play(); } });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&isOpen()&&!document.getElementById("sheet").classList.contains("open")) close(); });
   let byVideo=false;
-  new MutationObserver(()=>{ const vid=!!document.querySelector("#shBody iframe"); if(vid&&!a.paused){ byVideo=true; stop(); } else if(!vid&&byVideo&&a.paused){ byVideo=false; if(localStorage.getItem(KEY)!=="1") play(); } }).observe(document.getElementById("shBody"),{childList:true,subtree:true});
-  document.addEventListener("visibilitychange",()=>{ if(document.hidden&&!a.paused){ a.pause(); a.dataset.hid="1"; } else if(!document.hidden&&a.dataset.hid){ delete a.dataset.hid; play(); } });
+  new MutationObserver(()=>{ const vid=!!document.querySelector("#shBody iframe"); if(vid&&playing){ byVideo=true; pause(); } else if(!vid&&byVideo){ byVideo=false; if(!off()) play(); } }).observe(document.getElementById("shBody"),{childList:true,subtree:true});
   window.bgmLabel=label; label();
 })();
 </script>
