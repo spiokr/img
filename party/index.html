@@ -226,6 +226,7 @@ function open(id,toForm){openId=id;const x=items[id];const s=$('#sheet');const k
  if(x.img)s.append(el('img',{class:'sh-img',src:x.img,alt:x.name}));
  s.append(el('div',{class:'sh-head'+(x.img?'':' noimg')},el('h2',{text:x.name}),x.desc?el('p',{text:x.desc}):null,x.price?el('p',{class:'price',text:won(x.price)}):null));
  s.append(el('div',{class:'btns'},ok?el('a',{class:'main',href:x.url,target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer',text:x.from==='add'?'링크 열기 ↗':'쿠팡에서 보기 ↗'}):null,x.from!=='add'?el('button',{type:'button',text:'이름 복사',on:{click:()=>cpName(x.name)}}):null));
+ if(ok&&x.from!=='add')s.append(el('p',{class:'note',text:'쿠팡에서 "사용권한이 없습니다"가 뜨면 "쿠팡 홈으로"를 한 번 누른 뒤 여기로 돌아와 다시 눌러 주세요. 그다음부터는 바로 열려요.'}));
  s.append(el('div',{class:'btns vote'},el('button',{type:'button',class:'up','aria-pressed':String(mine==='like'),text:'👍 좋아요 '+(t0.y.length||''),on:{click:()=>vote(id,'like')}}),el('button',{type:'button',class:'dn','aria-pressed':String(mine==='nope'),text:'👎 싫어요 '+(t0.n.length||''),on:{click:()=>vote(id,'nope')}})));
  const t=tally(id);
  if(t.y.length||t.n.length)s.append(el('p',{class:'note',text:[t.y.length?'👍 '+t.y.join(', '):'',t.n.length?'👎 '+t.n.join(', '):''].filter(Boolean).join('   ')}));
@@ -256,7 +257,7 @@ document.querySelectorAll('.sort .chip').forEach(b=>b.addEventListener('click',(
 // 가로 줄 끌어서 넘기기
 document.querySelectorAll('.row').forEach(r=>{let d=null;r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d={x:e.clientX,s:r.scrollLeft,m:0}});addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>4){d.m=1;r.classList.add('drag')}r.scrollLeft=d.s-dx});addEventListener('pointerup',()=>{if(d&&d.m){const stop=e=>{e.stopPropagation();e.preventDefault()};r.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>r.removeEventListener('click',stop,{capture:true}),400)}d=null;r.classList.remove('drag')})});
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
-document.addEventListener('click',e=>{const a=e.target.closest('a[target=_blank]');if(!a||e.defaultPrevented)return;e.preventDefault();let w=null;try{w=window.open(a.href,'_blank')}catch(_){}if(w){try{w.opener=null}catch(_){}}else{try{top.location.href=a.href}catch(_){location.href=a.href}}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[target=_blank]');if(!a||e.defaultPrevented)return;e.preventDefault();const href=a.href,cp=/(^|\.)coupang\.com$/.test(new URL(href).hostname),warm=(()=>{try{return sessionStorage.getItem('cp-warm')}catch(_){return 1}})();let w=null;try{w=window.open(cp&&!warm?'https://www.coupang.com/':href,'_blank')}catch(_){}if(w){if(cp&&!warm){try{sessionStorage.setItem('cp-warm','1')}catch(_){}setTimeout(()=>{try{w.location.href=href}catch(_){}},2800)}}else{try{top.location.href=href}catch(_){location.href=href}}});
 names();build();tabs();render();load();setInterval(()=>{if(!openId&&document.visibilityState==='visible')load()},20000);
 })();
 </script>
