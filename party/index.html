@@ -124,7 +124,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k
 let me=store.get('pw-me')||'';let rows=[];let tab='goods',sub=0,sort='base';
 // 상품 목록
 const items={};const groups={goods:D.goods,cart:D.cart};
-for(const k of['goods','cart'])groups[k].forEach(g=>g[1].forEach(x=>{items[x[3]]={id:x[3],name:x[0],desc:x[1],price:x[2],url:'https://www.coupang.com/vp/products/'+x[3]+(x[4]?'?vendorItemId='+x[4]:''),img:'img/p'+x[3]+'.webp',from:k,group:g[0]}}));
+for(const k of['goods','cart'])groups[k].forEach(g=>g[1].forEach(x=>{items[x[3]]={id:x[3],name:x[0],desc:x[1],price:x[2],url:'https://www.coupang.com/vp/products/'+x[3],img:'img/p'+x[3]+'.webp',from:k,group:g[0]}}));
 // 기록 정리
 let state={votes:{},comments:{},adds:[]};
 function build(){
