@@ -1306,10 +1306,10 @@ const UI = {
   srchT:{ko:"무엇이든 찾아보세요",ja:"なんでも探してみてください",en:"Look anything up",zh:"想找什麼都可以"},
   bgmOn:{ko:"배경음악 켜기",ja:"BGMをオン",en:"Turn music on",zh:"開啟音樂"},bgmOff:{ko:"배경음악 끄기",ja:"BGMをオフ",en:"Turn music off",zh:"關閉音樂"},bgmNext:{ko:"다음 곡",ja:"次の曲",en:"Next song",zh:"下一首"},bgmPrev:{ko:"이전 곡",ja:"前の曲",en:"Previous song",zh:"上一首"},bgmPlay:{ko:"재생",ja:"再生",en:"Play",zh:"播放"},bgmPause:{ko:"일시정지",ja:"一時停止",en:"Pause",zh:"暫停"},bgmNow:{ko:"지금 흐르는 곡",ja:"いま流れている曲",en:"Now playing",zh:"正在播放"},bgmMin:{ko:"플레이어 내리기",ja:"プレーヤーを閉じる",en:"Hide player",zh:"收起播放器"},bgmOpen:{ko:"배경음악 플레이어",ja:"BGMプレーヤー",en:"Music player",zh:"音樂播放器"},srchBtn:{ko:"문의",ja:"質問",en:"Ask",zh:"提問"},
   srchPh:{ko:"키워드",ja:"キーワード",en:"keyword",zh:"關鍵字"},
-  srchNote:{ko:"<b>이름이나 작품 이름을 쓰고 찾기를 눌러 주세요.</b> 버그 제보나 소람님께 하고 싶은 말은 티팟 댓글로 부탁드려요!",
-    ja:"<b>名前や作品名を入れて「検索」を押してください。</b>不具合の報告やSORAMへのメッセージは、Teapotのコメントでお願いします！",
-    en:"<b>Type a name or a title, then press Search.</b> For bug reports or messages to SORAM, please leave a comment on Teapot!",
-    zh:"<b>輸入名字或作品名後按「搜尋」。</b>錯誤回報或想對 SORAM 說的話，請在 Teapot 留言喔！"},
+  srchNote:{ko:"<b>이름이나 작품 이름을 쓰고 찾기를 눌러 주세요.</b> 버그 제보나 문의는 <a href=\"https://open.kakao.com/o/gAbdoF0i\" target=\"_blank\" rel=\"noopener\">팬톡방(카카오톡 오픈채팅)</a>으로 보내 주세요. 티팟 댓글은 확인하지 않아요.",
+    ja:"<b>名前や作品名を入れて「検索」を押してください。</b>不具合の報告やお問い合わせは<a href=\"https://open.kakao.com/o/gAbdoF0i\" target=\"_blank\" rel=\"noopener\">ファントークルーム（カカオトークのオープンチャット）</a>へお願いします。Teapotのコメントは確認していません。",
+    en:"<b>Type a name or a title, then press Search.</b> For bug reports or questions, please use the <a href=\"https://open.kakao.com/o/gAbdoF0i\" target=\"_blank\" rel=\"noopener\">fan chat room (KakaoTalk open chat)</a>. I no longer read Teapot comments.",
+    zh:"<b>輸入名字或作品名後按「搜尋」。</b>錯誤回報或詢問請到<a href=\"https://open.kakao.com/o/gAbdoF0i\" target=\"_blank\" rel=\"noopener\">粉絲聊天室（KakaoTalk 開放聊天室）</a>。我不再查看 Teapot 留言。"},
   srchGo:{ko:"찾기",ja:"検索",en:"Search",zh:"搜尋"},
   srchSug:{ko:"이렇게 찾아보세요",ja:"たとえば",en:"Try",zh:"試試看"},
   srchCnt:{ko:"찾은 것 {n}개",ja:"{n}件見つかりました",en:"{n} found",zh:"找到 {n} 項"},
@@ -1343,6 +1343,7 @@ const UI = {
   site:{ko:"사이트 보기",ja:"サイトを見る",en:"Visit site",zh:"前往網站"},
   teapot:{ko:"티팟에서 보기",ja:"Teapotで見る",en:"Open on Teapot",zh:"在 Teapot 查看"},
   marpple:{ko:"굿즈 보러 가기",ja:"グッズを見る",en:"See the goods",zh:"查看周邊"},
+  talkGo:{ko:"팬톡방 가기",ja:"ファントークルームへ",en:"Open the fan chat room",zh:"前往粉絲聊天室"},
   youtube:{ko:"유튜브에서 보기",ja:"YouTubeで見る",en:"Watch on YouTube",zh:"在 YouTube 觀看"},
   versions:{ko:"버전",ja:"バージョン",en:"Versions",zh:"版本"},
   all:{ko:"전체",ja:"すべて",en:"All",zh:"全部"},
@@ -2822,7 +2823,7 @@ const LINKS=[
   go:{ko:"공식 홈페이지 보기",ja:"公式サイトを見る",en:"Official site",zh:"前往官方網站"}}];
 const LK_TOP=[
  {k:"talk",c:"#f2c53d",u:"https://open.kakao.com/o/gAbdoF0i",i:'<path d="M12 4c5 0 8.5 3 8.5 6.8S17 17.600 12 17.600c-.8 0-1.600-.1-2.300-.2L5.800 20l.7-3.900c-1.900-1.200-3-3-3-5.300C3.500 7 7 4 12 4Z"/>',
-  t:{ko:"팬톡방",ja:"ファントークルーム",en:"Fan chat room",zh:"粉絲聊天室"},s:{ko:"질문하고 대화 로그도 나누는 카카오톡 오픈채팅",ja:"質問や会話ログの共有に（韓国語）",en:"Questions and chat logs (in Korean)",zh:"可提問、分享聊天紀錄（韓文）"}},
+  t:{ko:"팬톡방",ja:"ファントークルーム",en:"Fan chat room",zh:"粉絲聊天室"},s:{ko:"문의는 여기서만 받아요 · 카카오톡 오픈채팅",ja:"お問い合わせはここだけで受け付けます（韓国語）",en:"The only place for questions (in Korean)",zh:"只在這裡接受詢問（韓文）"}},
  {k:"tp",c:"#00df82",u:"https://teapotchat.com/user/uue9DIAi0NYNouOwNcZExIVAOmr2",i:'<path d="M4.500 9h11v6a4.500 4.500 0 0 1-4.500 4.500H9A4.500 4.500 0 0 1 4.500 15V9Z"/><path d="M15.500 10.500h1.800a2.600 2.600 0 0 1 0 5.200h-1.900M8 3.500v2.300M12 3.500v2.300"/>',
   t:{ko:"티팟 프로필",ja:"Teapotプロフィール",en:"Teapot profile",zh:"Teapot 個人檔案"},s:{ko:"새 작품과 업데이트가 올라오는 곳",ja:"新作とアップデートはここで公開",en:"Where new works and updates come out",zh:"新作與更新都在這裡公開"}}];
 const LK_OLD=[["POSTYPE","https://www.postype.com/@soram-5"],[{ko:"케이브덕",ja:"Caveduck",en:"Caveduck",zh:"Caveduck"},"https://caveduck.io/user/SORAM"],[{ko:"플레이툰",ja:"Plaitoon",en:"Plaitoon",zh:"Plaitoon"},"https://www.plaitoon.com/soram"],[{ko:"크랙",ja:"Crack",en:"Crack",zh:"Crack"},"https://crack.wrtn.ai/profile/8Rt4f7AmYvu-GGKOWjRLSEFR?type=story"],[{ko:"팅글",ja:"Tingle",en:"Tingle",zh:"Tingle"},"https://tingle.chat/chat/users/197530/profile?tab=characters"]];
