@@ -88,6 +88,7 @@ textarea{min-height:80px;resize:vertical}
 input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 .go{border:0;background:var(--gold);color:var(--on);font-weight:800;border-radius:12px;padding:12px;cursor:pointer;font-size:16px}
 .go:disabled{opacity:.5}
+.cpn{margin-left:10px;font:inherit;font-size:13px;color:var(--sub);background:none;border:1px solid var(--line);border-radius:8px;padding:3px 9px;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2b2232;border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
 .note{font-size:13px;color:var(--sub);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:8px 0 0}
@@ -144,6 +145,7 @@ const tally=id=>{const v=state.votes[id]||{};const y=[],n=[];for(const[w,t]of Ob
 function names(){const box=$('#names');box.textContent='';const list=[...new Set([...STAFF,...(me&&!STAFF.includes(me)?[me]:[])])];
  list.forEach(n=>box.append(el('button',{class:'chip','aria-pressed':String(n===me),text:n,on:{click(){me=n;store.set('pw-me',n);names();render()}}})));
  box.append(el('button',{class:'chip','aria-pressed':'false',text:'+ 직접',on:{click(){const n=(prompt('이름을 적어 주세요')||'').trim().slice(0,12);if(n){me=n;store.set('pw-me',n);names();render()}}}}));}
+async function cpName(n){try{await navigator.clipboard.writeText(n)}catch(e){const t=document.createElement('textarea');t.value=n;document.body.append(t);t.select();document.execCommand('copy');t.remove()}toast('이름을 복사했어요. 쿠팡 앱 검색창에 붙여 넣어 주세요')}
 function need(){if(me)return true;toast('먼저 위에서 이름을 골라 주세요');$('#names').scrollIntoView({behavior:'smooth',block:'center'});return false}
 // 탭
 const TABS=[['goods','굿즈 후보'],['cart','장바구니에 담은 것'],['add','스태프 추천']];
@@ -168,7 +170,7 @@ function render(){
    el('div',{style:'cursor:pointer',on:{click:()=>open(x.id)}},pic),
    el('p',{class:'nm',text:x.name}),
    x.desc?el('p',{class:'ds',text:x.desc}):null,
-   el('div',{class:'pr'},el('b',{text:won(x.price)}),x.url&&/^https:\/\//.test(x.url)?el('a',{href:x.url,target:'_blank',rel:'noopener',text:'상품 보기'}):null),
+   el('div',{class:'pr'},el('b',{text:won(x.price)}),x.url&&/^https:\/\//.test(x.url)?el('a',{href:x.url,target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer',text:'상품 보기'}):null),
    el('div',{class:'act'},
     el('button',{class:'up','aria-pressed':String(mine==='like'),text:'좋아요',on:{click:()=>vote(x.id,'like')}}),
     el('button',{class:'dn','aria-pressed':String(mine==='nope'),text:'싫어요',on:{click:()=>vote(x.id,'nope')}}),
@@ -191,7 +193,7 @@ function close(){$('#scrim').classList.remove('open');openId=null}
 $('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim')close()});
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 function open(id){openId=id;const x=items[id];const s=$('#sheet');s.textContent='';
- s.append(el('div',{class:'sh-head'},x.img?el('img',{src:x.img,alt:''}):null,el('div',{},el('h2',{text:x.name}),el('p',{text:[won(x.price),x.desc].filter(Boolean).join(' · ')}),x.url&&/^https:\/\//.test(x.url)?el('a',{href:x.url,target:'_blank',rel:'noopener',text:'상품 보기'}):null),el('button',{class:'x','aria-label':'닫기',text:'×',on:{click:close}})));
+ s.append(el('div',{class:'sh-head'},x.img?el('img',{src:x.img,alt:''}):null,el('div',{},el('h2',{text:x.name}),el('p',{text:[won(x.price),x.desc].filter(Boolean).join(' · ')}),x.url&&/^https:\/\//.test(x.url)?el('a',{href:x.url,target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer',text:'상품 보기'}):null,x.from!=='add'?el('button',{class:'cpn',type:'button',text:'이름 복사',on:{click:()=>cpName(x.name)}}):null),el('button',{class:'x','aria-label':'닫기',text:'×',on:{click:close}})));
  const t=tally(id);
  s.append(el('p',{class:'note',text:'좋아요 '+(t.y.join(', ')||'아직 없음')+'  /  싫어요 '+(t.n.join(', ')||'아직 없음')}));
  const cs=state.comments[id]||[];
@@ -199,7 +201,7 @@ function open(id){openId=id;const x=items[id];const s=$('#sheet');s.textContent=
  cs.forEach(c=>{const mine=c.who===me;const box=el('div',{class:'cm'},
   el('div',{class:'meta'},el('b',{text:c.who}),el('span',{text:(c.time||'').slice(5,16).replace('T',' ')+(c.edited?' · 수정됨':'')}),
    mine?el('button',{text:'수정',on:{click:()=>editC(c)}}):null,(mine||me==='소람')?el('button',{text:'삭제',on:{click:async()=>{if(confirmDel())await post({kind:'del',ref:c.id,item:id}),open(id)}}}):null),
-  c.text?el('p',{text:c.text}):null,c.url&&/^https:\/\//.test(c.url)?el('a',{href:c.url,target:'_blank',rel:'noopener',text:c.url}):null);s.append(box)});
+  c.text?el('p',{text:c.text}):null,c.url&&/^https:\/\//.test(c.url)?el('a',{href:c.url,target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer',text:c.url}):null);s.append(box)});
  if(x.from==='add'&&(x.who===me||me==='소람'))s.append(el('button',{class:'chip',style:'margin-top:8px',text:'이 추천 지우기',on:{click:async()=>{if(confirmDel()){await post({kind:'del',ref:x.rid,item:id});close()}}}}));
  const f=el('form',{},el('label',{for:'ct',text:'댓글'}),el('textarea',{id:'ct',placeholder:'예: 이건 빼요 / 수량을 늘려요'}),el('label',{for:'cu',text:'다른 상품 링크 (있으면)'}),el('input',{id:'cu',type:'url',placeholder:'https://'}),el('button',{class:'go',type:'submit',text:'남기기'}));
  f.addEventListener('submit',async e=>{e.preventDefault();if(!need())return;const tx=$('#ct').value.trim(),u=$('#cu').value.trim();if(!tx&&!u)return;if(u&&!/^https:\/\//.test(u)){toast('링크는 https:// 로 시작해야 해요');return}f.querySelector('.go').disabled=true;const ok=await post({kind:'comment',item:id,text:tx,url:u});if(ok)open(id);else f.querySelector('.go').disabled=false});
