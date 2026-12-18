@@ -22,6 +22,9 @@ h1 b{color:var(--gold);font-weight:800}
 .who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-radius:14px;transition:background .3s,box-shadow .3s}
 .who span{font-size:15px;color:var(--sub);margin-right:2px}
 .who.need{background:var(--goldbg);box-shadow:0 0 0 2px var(--gold);padding:8px 10px}
+.own{display:flex;gap:6px;align-items:center}.own input{width:110px;min-height:36px;border:1px solid var(--gold);border-radius:999px;padding:4px 12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+button,a,.chip,.tab,.card{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.who.shake{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .who.need span{color:var(--gold);font-weight:700}
 .chip{flex:none;border:1px solid var(--line);background:var(--soft);border-radius:999px;min-height:36px;padding:5px 15px;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s,background .2s,color .2s}
 .chip:active{transform:scale(.95)}
@@ -163,9 +166,9 @@ const tally=id=>{const v=state.votes[id]||{};const y=[],n=[];for(const[w,t]of Ob
 // 이름 고르기
 function names(){const box=$('#names');box.textContent='';$('#who').classList.toggle('need',!me);$('#whoT').textContent=me?'저는':'먼저 이름을 골라 주세요';const list=[...new Set([...STAFF,...(me&&!STAFF.includes(me)?[me]:[])])];
  list.forEach(n=>box.append(el('button',{class:'chip','aria-pressed':String(n===me),text:n,on:{click(){me=n;store.set('pw-me',n);names();render();if(openId)open(openId)}}})));
- box.append(el('button',{class:'chip','aria-pressed':'false',text:'+ 직접',on:{click(){const n=(prompt('이름을 적어 주세요')||'').trim().slice(0,12);if(n){me=n;store.set('pw-me',n);names();render()}}}}));}
+ const add=el('button',{class:'chip','aria-pressed':'false',text:'+ 직접',on:{click(){const f=el('form',{class:'own'},el('input',{id:'ownN',maxlength:'12',placeholder:'이름',autocomplete:'off','aria-label':'이름'}),el('button',{class:'chip',type:'submit','aria-pressed':'true',text:'확인'}));f.addEventListener('submit',e=>{e.preventDefault();const n=$('#ownN').value.trim().slice(0,12);if(n){me=n;store.set('pw-me',n);names();render();if(openId)open(openId)}});add.replaceWith(f);$('#ownN').focus()}}});box.append(add);}
 async function cpName(n){try{await navigator.clipboard.writeText(n)}catch(e){const t=document.createElement('textarea');t.value=n;document.body.append(t);t.select();document.execCommand('copy');t.remove()}toast('이름을 복사했어요. 쿠팡 앱 검색창에 붙여 넣어 주세요')}
-function need(){if(me)return true;close();toast('먼저 위에서 이름을 골라 주세요');$('#who').scrollIntoView({behavior:'smooth',block:'center'});return false}
+function need(){if(me)return true;close();const w=$('#who');w.scrollIntoView({behavior:'smooth',block:'center'});w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');toast('이름을 먼저 눌러 주세요. 누른 뒤 다시 누르면 돼요');return false}
 // 탭
 const TABS=[['goods','굿즈 후보'],['cart','장바구니에 담은 것'],['add','스태프 추천']];
 function tabs(){const t=$('#tabs'),sl=[t.scrollLeft,$('#subs').scrollLeft];t.textContent='';requestAnimationFrame(()=>{t.scrollLeft=sl[0];$('#subs').scrollLeft=sl[1]});TABS.forEach(([k,n])=>t.append(el('button',{class:'tab',role:'tab','aria-selected':String(k===tab),text:n+(k==='add'?' '+state.adds.length:''),on:{click(){tab=k;sub=0;keep();tabs();anim=true;render();toTop();this.scrollIntoView({inline:'center',block:'nearest'})}}})));
@@ -205,11 +208,12 @@ function render(){
 }
 // 서버
 const sync=(on,t)=>{$('#sync').classList.toggle('on',on);$('#syncT').textContent=t};
-async function load(){if(!API.startsWith('https://')){sync(false,'저장 연결 준비 중');return}
- try{const r=await fetch(API,{cache:'no-store'});const j=await r.json();if(!j.ok)throw 0;rows=j.rows;build();tabs();render();sync(true,'실시간 저장 중')}catch(e){sync(false,'잠시 연결이 안 돼요')}}
+let lastSig='',lastTouch=0;addEventListener('pointerdown',()=>lastTouch=Date.now(),{capture:true,passive:true});addEventListener('touchstart',()=>lastTouch=Date.now(),{capture:true,passive:true});
+async function load(force){if(!API.startsWith('https://')){sync(false,'저장 연결 준비 중');return}
+ try{const r=await fetch(API,{cache:'no-store'});const j=await r.json();if(!j.ok)throw 0;const sig=JSON.stringify(j.rows);if(sig!==lastSig){if(Date.now()-lastTouch<1500&&!force){setTimeout(load,1600);return}lastSig=sig;rows=j.rows;build();tabs();render()}sync(true,'실시간 저장 중')}catch(e){sync(false,'잠시 연결이 안 돼요')}}
 async function post(d){if(!API.startsWith('https://')){toast('아직 저장 연결 전이에요');return false}
  rows.push({...d,id:'tmp'+Date.now(),time:new Date().toISOString(),who:me});build();tabs();render();
- try{const r=await fetch(API,{method:'POST',body:JSON.stringify({...d,who:me})});const j=await r.json();if(!j.ok)throw 0;await load();return true}catch(e){toast('저장이 안 됐어요. 다시 눌러 주세요');rows=rows.filter(x=>!String(x.id).startsWith('tmp'));build();render();return false}}
+ try{const r=await fetch(API,{method:'POST',body:JSON.stringify({...d,who:me})});const j=await r.json();if(!j.ok)throw 0;await load(true);return true}catch(e){toast('저장이 안 됐어요. 다시 눌러 주세요');rows=rows.filter(x=>!String(x.id).startsWith('tmp'));build();render();return false}}
 async function vote(id,v){if(!need())return;const cur=(state.votes[id]||{})[me];const p=post({kind:'vote',item:id,text:cur===v?'':v});if(openId===id)open(id);await p;if(openId===id)open(id)}
 // 댓글 창
 let openId=null;
@@ -250,8 +254,9 @@ $('#add').addEventListener('click',()=>{if(!need())return;const s=$('#sheet');s.
 const sortBtns=()=>document.querySelectorAll('.sort .chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.s===sort)));sortBtns();
 document.querySelectorAll('.sort .chip').forEach(b=>b.addEventListener('click',()=>{sort=b.dataset.s;keep();sortBtns();anim=true;render();toTop()}));
 // 가로 줄 끌어서 넘기기
-document.querySelectorAll('.row').forEach(r=>{let d=null;r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d={x:e.clientX,s:r.scrollLeft,m:0}});addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>4){d.m=1;r.classList.add('drag')}r.scrollLeft=d.s-dx});addEventListener('pointerup',()=>{if(d&&d.m){const stop=e=>{e.stopPropagation();e.preventDefault()};r.addEventListener('click',stop,{capture:true,once:true})}d=null;r.classList.remove('drag')})});
+document.querySelectorAll('.row').forEach(r=>{let d=null;r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d={x:e.clientX,s:r.scrollLeft,m:0}});addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>4){d.m=1;r.classList.add('drag')}r.scrollLeft=d.s-dx});addEventListener('pointerup',()=>{if(d&&d.m){const stop=e=>{e.stopPropagation();e.preventDefault()};r.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>r.removeEventListener('click',stop,{capture:true}),400)}d=null;r.classList.remove('drag')})});
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[target=_blank]');if(!a||e.defaultPrevented)return;e.preventDefault();let w=null;try{w=window.open(a.href,'_blank')}catch(_){}if(w){try{w.opener=null}catch(_){}}else{try{top.location.href=a.href}catch(_){location.href=a.href}}});
 names();build();tabs();render();load();setInterval(()=>{if(!openId&&document.visibilityState==='visible')load()},20000);
 })();
 </script>
