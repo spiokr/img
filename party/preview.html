@@ -224,7 +224,7 @@ function open(id,toForm){openId=id;const x=items[id];const s=$('#sheet');const k
  s.append(el('div',{class:'btns'},ok?el('a',{class:'main',href:x.url,target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer',text:x.from==='add'?'링크 열기 ↗':'쿠팡에서 보기 ↗'}):null,x.from!=='add'?el('button',{type:'button',text:'이름 복사',on:{click:()=>cpName(x.name)}}):null));
  s.append(el('div',{class:'btns vote'},el('button',{type:'button',class:'up','aria-pressed':String(mine==='like'),text:'👍 좋아요 '+(t0.y.length||''),on:{click:()=>vote(id,'like')}}),el('button',{type:'button',class:'dn','aria-pressed':String(mine==='nope'),text:'👎 싫어요 '+(t0.n.length||''),on:{click:()=>vote(id,'nope')}})));
  const t=tally(id);
- s.append(el('p',{class:'note',text:'좋아요 '+(t.y.join(', ')||'아직 없음')+'  /  싫어요 '+(t.n.join(', ')||'아직 없음')}));
+ if(t.y.length||t.n.length)s.append(el('p',{class:'note',text:[t.y.length?'👍 '+t.y.join(', '):'',t.n.length?'👎 '+t.n.join(', '):''].filter(Boolean).join('   ')}));
  const cs=state.comments[id]||[];
  if(!cs.length)s.append(el('p',{class:'empty',text:'아직 댓글이 없어요.'}));
  cs.forEach(c=>{const mine=c.who===me;const box=el('div',{class:'cm'},
