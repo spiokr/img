@@ -1,0 +1,99 @@
+// 생일파티 사이트의 모든 읽기·쓰기. 표는 RLS로 잠겨 있고, 이 함수만 service role로 다룬다.
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const MEMBERS = ["철사","아메쭙","코코넛","그레이스","배추","동글동글","꽥꾸리","Yui","에페드린","루카정실","히로","Lish","소람","미아","악개","윤수달","셀레나","블링크","미르","솜별","율"];
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const out = (b: unknown) => new Response(JSON.stringify(b), { headers: { ...cors, "Content-Type": "application/json" } });
+const fail = (error: string) => out({ ok: false, error });
+async function sha(t: string) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+  return Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+const clip = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  try {
+    const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const body = await req.json().catch(() => ({}));
+    const action = body.action;
+
+    if (action === "status") {
+      const { data, error } = await db.from("couple_answers").select("name");
+      if (error) throw error;
+      return out({ ok: true, done: (data || []).map((r) => r.name) });
+    }
+
+    const staffOk = async () => {
+      const pw = clip(body.password, 100);
+      if (!pw) return false;
+      const { data } = await db.from("site_content").select("data").eq("key", "staff_auth").maybeSingle();
+      return !!data && data.data?.hash === (await sha("staff:" + pw));
+    };
+
+    if (action === "staff") {
+      if (!(await staffOk())) return fail("암호가 맞지 않아요.");
+      const [{ data: c }, { data: a, error }] = await Promise.all([
+        db.from("site_content").select("data").eq("key", "staff").maybeSingle(),
+        db.from("couple_answers").select("name,character,gender,tags,note,pin_hash,created_at,updated_at").order("updated_at", { ascending: false }),
+      ]);
+      if (error) throw error;
+      const answers = (a || []).map(({ pin_hash, ...r }) => ({ ...r, locked: !!pin_hash }));
+      return out({ ok: true, html: c?.data?.html || "", answers });
+    }
+
+    if (action === "reset") {
+      if (!(await staffOk())) return fail("암호가 맞지 않아요.");
+      const { error } = await db.from("couple_answers").update({ pin_hash: null }).eq("name", clip(body.name, 40));
+      if (error) throw error;
+      return out({ ok: true });
+    }
+
+    const name = clip(body.name, 40);
+    if (!MEMBERS.includes(name)) return fail("명단에 없는 이름이에요.");
+    const pin = clip(body.pin, 4);
+    if (!/^\d{4}$/.test(pin)) return fail("숫자 4자리를 넣어 주세요.");
+    const pinHash = await sha(`${name}:${pin}:soram-0109`);
+    const { data: row, error: e1 } = await db.from("couple_answers").select("*").eq("name", name).maybeSingle();
+    if (e1) throw e1;
+
+    if (action === "load") {
+      if (!row) return fail("아직 보낸 내용이 없어요.");
+      if (row.pin_hash && row.pin_hash !== pinHash) return fail("숫자가 맞지 않아요. 기억이 안 나면 스태프에게 말해 주세요.");
+      const { pin_hash, ...answer } = row;
+      return out({ ok: true, answer });
+    }
+
+    if (action === "save") {
+      if (row && row.pin_hash && row.pin_hash !== pinHash) {
+        // 불러올 때 맞는 숫자를 넣었다면 새 숫자로 바꿀 수 있게, 예전 숫자도 함께 확인한다
+        const old = clip(body.oldPin, 4);
+        if (!old || (await sha(`${name}:${old}:soram-0109`)) !== row.pin_hash) return fail("숫자가 맞지 않아요. 기억이 안 나면 스태프에게 말해 주세요.");
+      }
+      const character = clip(body.character, 60);
+      const tags = clip(body.tags, 1200);
+      if (!character) return fail("좋아하는 소람캐를 골라 주세요.");
+      if (!tags) return fail("페르소나 외형 태그를 적어 주세요.");
+      const rec = {
+        name,
+        character,
+        gender: clip(body.gender, 10) || null,
+        tags,
+        note: clip(body.note, 600) || null,
+        pin_hash: pinHash,
+        updated_at: new Date().toISOString(),
+      };
+      const { error } = await db.from("couple_answers").upsert(rec, { onConflict: "name" });
+      if (error) throw error;
+      return out({ ok: true });
+    }
+
+    return fail("알 수 없는 요청이에요.");
+  } catch (_e) {
+    return fail("잠시 뒤에 다시 해 주세요.");
+  }
+});

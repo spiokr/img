@@ -1,0 +1,277 @@
+import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { MEMBERS, STARS, starImg } from "@/party/data";
+import { party } from "@/party/api";
+import { DragRow, Icon, Img, Sparkles, ThemeButton, useReveal, useTheme } from "@/party/ui";
+import PokaSheet from "@/party/PokaSheet";
+
+const COVERS = [
+  { file: "cover-taegeon.webp", alt: "정장을 입은 차태건", pos: "50% 14%" },
+  { file: "cover-seungwoon.webp", alt: "소파에 앉은 함승운", pos: "50% 20%" },
+  { file: "cover-jinrae.webp", alt: "넥타이를 맨 고진래", pos: "50% 12%" },
+  { file: "cover-cain.webp", alt: "흰 셔츠를 입은 카인", pos: "50% 26%" },
+];
+
+const PARKS = [
+  { name: "창일 공영주차장", sub: "걸어서 8분 · 5분에 300원", url: "https://place.map.kakao.com/20587427" },
+  { name: "숭인 공영주차장", sub: "걸어서 8분 · 5분에 300원", url: "https://place.map.kakao.com/425519460" },
+  { name: "성동공고 공영주차장", sub: "걸어서 19분 · 5분에 200~300원", url: "https://maps.google.com/?cid=15917333837695049963" },
+];
+
+const DAY: { t: string; h: string; p?: string; hot?: boolean; night?: string }[] = [
+  { t: "오후 1시", h: "도착, 이름표와 굿즈 받기", p: "점심은 먹고 와 주세요. 간식과 음료가 있어요." },
+  { t: "1시 30분", h: "빙고" },
+  { t: "2시 10분", h: "네 컷 사진과 젠가", p: "번갈아 가며 해요." },
+  { t: "3시 40분", h: "간식 시간" },
+  { t: "4시", h: "굿즈 자랑" },
+  { t: "5시", h: "자유롭게 놀기", p: "저녁 메뉴도 이때 골라요." },
+  { t: "저녁 7시", h: "저녁", p: "맵지 않은 치킨을 먹어요." },
+  { t: "8시", h: "단체 사진과 케이크", p: "이날은 함진권 생일이에요.", hot: true },
+  { t: "8시 20분", h: "캐릭터 퀴즈" },
+  { t: "9시", h: "시상" },
+  { t: "10시", h: "먼저 가는 분 배웅" },
+  { t: "11시", h: "조용히 놀기" },
+  { t: "밤 12시", h: "쉬기" },
+  { t: "아침 7시", h: "정리", night: "다음 날 아침" },
+  { t: "8시", h: "퇴실" },
+];
+
+const KNOW = [
+  { i: "cup", h: "술 없는 파티예요", p: "낮 간식과 음료, 케이크는 준비해 둘게요." },
+  { i: "clock", h: "저녁은 먹는 분끼리 나눠 내요", p: "배달 음식만 1인 1만 2천~1만 4천 원 정도예요." },
+  { i: "bed", h: "밤새지 않아도 돼요", p: "편할 때 가셔도 돼요. 누울 자리와 이불은 넉넉하지 않아요." },
+  { i: "ban", h: "실내에서는 이것만 참아 주세요", p: "테이프, 꽃가루, 진짜 초, 담배는 안 돼요. 밤 11시부터는 조용히 놀아요." },
+  { i: "sparkle", h: "사진은 먼저 물어봐요", p: "SNS에 올릴 때는 같이 찍힌 분께 먼저 물어봐 주세요." },
+];
+const BRING = ["좋아하는 굿즈", "편한 옷", "작은 담요", "충전기"];
+
+const sorted = [...MEMBERS].sort((a, b) => a.localeCompare(b, "ko"));
+
+export default function Guest() {
+  const [theme, toggle] = useTheme();
+  const [cover, setCover] = useState(0);
+  const [doneSet, setDone] = useState<Set<string>>(new Set());
+  const [loaded, setLoaded] = useState(false);
+  const [who, setWho] = useState<string | null>(null);
+  useReveal(loaded);
+
+  useEffect(() => {
+    document.title = "1월 9일 소람캐 생일파티";
+    party<{ done: string[] }>({ action: "status" })
+      .then((r) => setDone(new Set(r.done)))
+      .catch(() => {})
+      .finally(() => setLoaded(true));
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setCover((c) => (c + 1) % COVERS.length), 5600);
+    return () => clearInterval(t);
+  }, []);
+
+  const saved = useCallback((n: string) => setDone((s) => new Set(s).add(n)), []);
+  const close = useCallback(() => setWho(null), []);
+  const n = doneSet.size;
+
+  return (
+    <div className="pt">
+      <header className="top">
+        <div className="w">
+          <span className="brand">
+            <b className="serif">0109</b> 소람캐 생일파티
+          </span>
+          <ThemeButton theme={theme} toggle={toggle} />
+        </div>
+      </header>
+
+      <section className="hero" aria-label="첫 화면">
+        <div className="hero-pics">
+          {COVERS.map((c, i) => (
+            <Img key={c.file} file={c.file} alt={c.alt} className={i === cover ? "on" : ""} style={{ objectPosition: c.pos }} />
+          ))}
+        </div>
+        <Sparkles />
+        <div className="hero-txt">
+          <div className="w">
+            <span className="kick serif">2027. 01. 09 SAT</span>
+            <h1 className="serif">소람캐 생일파티에 와 주셔서 고마워요</h1>
+            <p>오후 1시, 동대문 파티룸에서 만나요.</p>
+            <div className="hero-dots" role="group" aria-label="사진 넘기기">
+              {COVERS.map((c, i) => (
+                <button key={c.file} type="button" aria-label={`${i + 1}번째 사진`} aria-current={i === cover} onClick={() => setCover(i)} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main className="w">
+        <section className="sec" id="when">
+          <div className="sec-hd rv">
+            <span className="eyebrow serif">WHEN · WHERE</span>
+            <h2>언제, 어디서</h2>
+          </div>
+          <div className="stack">
+            <div className="card info rv">
+              <Icon n="clock" />
+              <div>
+                <h3>1월 9일 토요일 오후 1시</h3>
+                <p>다음 날 아침 8시까지 놀아요. 점심은 먹고 와 주세요.</p>
+              </div>
+            </div>
+            <div className="card info rv">
+              <Icon n="pin" />
+              <div>
+                <h3>206 동대문 파티룸 2층</h3>
+                <p>서울 종로구 종로63라길 8, 동묘앞역 2번 출구에서 걸어서 5분이에요.</p>
+                <div className="acts">
+                  <a className="btn ghost" href="https://map.kakao.com/link/search/서울 종로구 종로63라길 8" target="_blank" rel="noreferrer">
+                    <Icon n="map" />
+                    <span>지도 열기</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div className="card info rv">
+              <Icon n="car" />
+              <div>
+                <h3>건물에는 주차할 곳이 없어요</h3>
+                <p>차로 오시면 가까운 공영주차장을 써 주세요.</p>
+                <div className="park">
+                  {PARKS.map((p) => (
+                    <a key={p.name} href={p.url} target="_blank" rel="noreferrer">
+                      <div>
+                        <strong>{p.name}</strong>
+                        <span>{p.sub}</span>
+                      </div>
+                      <Icon n="arrow" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="sec" id="poka">
+          <div className="sec-hd rv">
+            <span className="eyebrow serif">COUPLE PHOTOCARD</span>
+            <div className="poka-hd">
+              <h2>커플 포카 신청</h2>
+              <span className="count">
+                <b>{n}</b> / {MEMBERS.length}명
+              </span>
+            </div>
+            <p>내 이름을 눌러 좋아하는 소람캐와 커플 페르소나의 외형을 적어 주세요. 소람이 커플 그림을 뽑아 포카로 만들어 드려요.</p>
+          </div>
+          <div className="meter rv" aria-hidden="true">
+            <i style={{ width: `${(n / MEMBERS.length) * 100}%` }} />
+          </div>
+          <div className="names rv">
+            {sorted.map((m) => {
+              const d = doneSet.has(m);
+              return (
+                <button key={m} type="button" className={`nm${d ? " done" : ""}`} onClick={() => setWho(m)} aria-label={d ? `${m}, 보냄` : m}>
+                  <span>{m}</span>
+                  {d && (
+                    <span className="tick">
+                      <Icon n="check" />
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="sec" id="day">
+          <div className="sec-hd rv">
+            <span className="eyebrow serif">TIMETABLE</span>
+            <h2>그날의 순서</h2>
+          </div>
+          <ol className="tl card rv">
+            {DAY.flatMap((d, i) => [
+              ...(d.night
+                ? [
+                    <li key={`n${i}`} className="sep" aria-hidden="true">
+                      <span className="night">{d.night}</span>
+                    </li>,
+                  ]
+                : []),
+              <li key={i} className={d.hot ? "hot" : ""}>
+                <span className="t">{d.t}</span>
+                <div className="b">
+                  <h3>{d.h}</h3>
+                  {d.p && <p>{d.p}</p>}
+                </div>
+              </li>,
+            ])}
+          </ol>
+        </section>
+
+        <section className="sec" id="stars">
+          <div className="sec-hd rv">
+            <span className="eyebrow serif">BIRTHDAY</span>
+            <h2>생일 주인공 15명</h2>
+            <p>11월부터 2월까지 생일인 소람캐를 함께 축하해요.</p>
+          </div>
+          <DragRow label="생일 주인공" className="rv">
+            {STARS.map((s) => (
+              <div key={s.id} className={`star${s.today ? " today" : ""}`}>
+                <figure>
+                  <Img file={starImg(s.id)} alt={s.name} />
+                  {s.today && (
+                    <span className="badge">
+                      <Icon n="sparkle" />
+                      파티 날 생일
+                    </span>
+                  )}
+                </figure>
+                <div className="cap">
+                  <b>{s.name}</b>
+                  <span>{s.date}</span>
+                </div>
+              </div>
+            ))}
+          </DragRow>
+        </section>
+
+        <section className="sec" id="know">
+          <div className="sec-hd rv">
+            <span className="eyebrow serif">GOOD TO KNOW</span>
+            <h2>알아 두세요</h2>
+          </div>
+          <div className="know">
+            {KNOW.map((k) => (
+              <div key={k.h} className="card rv">
+                <Icon n={k.i} />
+                <div>
+                  <h3>{k.h}</h3>
+                  <p>{k.p}</p>
+                </div>
+              </div>
+            ))}
+            <div className="card rv">
+              <Icon n="bag" />
+              <div>
+                <h3>가져오면 좋아요</h3>
+                <ul className="bring">
+                  {BRING.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="foot">
+        <div className="serif">© SORAM</div>
+        <Link to="/staff">스태프</Link>
+      </footer>
+
+      <PokaSheet name={who} done={!!who && doneSet.has(who)} onClose={close} onSaved={saved} />
+    </div>
+  );
+}

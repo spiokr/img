@@ -1,0 +1,25 @@
+import { supabase } from "@/integrations/supabase/client";
+
+export type Answer = {
+  name: string;
+  character: string;
+  gender: string;
+  tags: string;
+  note: string;
+  created_at?: string;
+  updated_at?: string;
+  locked?: boolean;
+};
+
+export async function party<T = Record<string, unknown>>(body: Record<string, unknown>): Promise<T> {
+  let data: any;
+  try {
+    const res = await supabase.functions.invoke("party", { body });
+    if (res.error) throw res.error;
+    data = res.data;
+  } catch {
+    throw new Error("연결이 잠깐 끊겼어요. 조금 뒤에 다시 눌러 주세요.");
+  }
+  if (!data || data.ok === false) throw new Error(data?.error || "잠시 뒤에 다시 해 주세요.");
+  return data as T;
+}

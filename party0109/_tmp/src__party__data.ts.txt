@@ -1,0 +1,29 @@
+// 생일파티 사이트 공용 데이터
+const SHA = "f602809cc15ccab2355a089f7c149519d6fb79ad";
+export const IMG = (file: string) => `https://cdn.jsdelivr.net/gh/spiokr/img@${SHA}/party0109/${file}`;
+export const IMG_RAW = (file: string) => `https://raw.githubusercontent.com/spiokr/img/${SHA}/party0109/${file}`;
+
+export const GUESTS = ["철사", "아메쭙", "코코넛", "그레이스", "배추", "동글동글", "꽥꾸리", "Yui", "에페드린", "루카정실", "히로", "Lish"];
+export const STAFF = ["소람", "미아", "악개", "윤수달", "셀레나", "블링크", "미르", "솜별", "율"];
+export const MEMBERS = [...GUESTS, ...STAFF];
+
+export type Star = { id: string; name: string; date: string; today?: boolean };
+export const STARS: Star[] = [
+  { id: "minyu", name: "유민유", date: "11월 4일" },
+  { id: "rian", name: "이리안", date: "11월 7일" },
+  { id: "ryu", name: "류정", date: "11월 7일" },
+  { id: "leo", name: "레오", date: "11월 20일" },
+  { id: "jeongo", name: "나정오", date: "11월 22일" },
+  { id: "suna", name: "수나", date: "12월 3일" },
+  { id: "taegeon", name: "차태건", date: "12월 25일" },
+  { id: "cain", name: "카인", date: "1월 8일" },
+  { id: "jinkwon", name: "함진권", date: "1월 9일", today: true },
+  { id: "beomseo", name: "도범서", date: "1월 14일" },
+  { id: "taeha", name: "태하", date: "1월 27일" },
+  { id: "ian", name: "이안 콜드웰", date: "1월 31일" },
+  { id: "seungwoon", name: "함승운", date: "2월 6일" },
+  { id: "jinrae", name: "고진래", date: "2월 13일" },
+  { id: "dodo", name: "도도도", date: "2월 28일" },
+];
+export const starImg = (id: string) => `${id}.webp`;
+export const starByName = (name: string) => STARS.find((s) => s.name === name);
