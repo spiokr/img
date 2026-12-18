@@ -1071,6 +1071,18 @@ html[lang="ja"] .hm-m b,html[lang^="zh"] .hm-m b,html[lang="ja"] .hm-q b,html[la
 @media(min-width:900px){.hs .hs-win,.hs .hs-in button,.hs .hs-all{height:56px}.hs .hs-in b{font-size:17px}}
 @media(max-width:599px){.hs .hs-in b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.25;font-size:15px;word-break:keep-all;overflow-wrap:anywhere}}
 @media(max-width:599px){.hs{padding:8px 10px;gap:4px}.hs .hs-t{display:none}.hs .hs-all{font-size:0;padding:0 4px;gap:0}.hs .hs-all svg{width:20px;height:20px}.hs .hs-in button{padding:0 10px 0 12px}}
+
+/* 12/18: 방문자 카운터 */
+.hm-hr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hm-hr .hm-h{margin-bottom:12px}
+.vc{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;padding:6px 14px;border-radius:999px;border:1px solid rgba(224,49,79,.35);background:linear-gradient(100deg,rgba(224,49,79,.14),var(--surface) 75%);font-size:13px;line-height:1.3;color:var(--text2);position:relative;overflow:hidden}
+.vc span{display:inline-flex;align-items:baseline;gap:6px}
+.vc em{font-style:normal}
+.vc b{font-family:var(--display);font-size:16px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.vc i{width:6px;height:6px;border-radius:1px;transform:rotate(45deg);background:#e0314f}
+.vc.pop::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-100%);animation:vcShine .9s .2s ease-out forwards;pointer-events:none}
+@keyframes vcShine{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.vc.pop::after{animation:none}}
 /* 12/18 소람님: 작품 사진이 너무 크다 → 세로로 긴 화면에서도 사진 높이를 폭의 1.1배까지만 */
 @media (max-width:899px) and (min-height:560px){
   .v-works .wk-pin{grid-template-rows:auto auto auto;align-content:center}
@@ -2777,11 +2789,33 @@ function renderHome(){ const box=document.getElementById("hm"); if(!box) return;
   const C=NEWS.map((n,i)=>[n,i]).filter(([n])=>isChar(n)).sort((a,b)=>whenOf(b[0])-whenOf(a[0])).slice(0,3);
   const nc=([n,i],k)=>{ const w=n.w!=null?WORLDS[n.w]:null; return `<button type="button" class="hm-n${k?"":" big"}" data-i="${i}" style="--c:${w?w.c:"var(--wc)"}"><img src="${n.pic||n.img}" alt="" draggable="false" loading="lazy">${isNew(n)?`<span class="hm-new">NEW</span>`:""}<span class="hm-m"><small>${esc(w?T(w.tab):"")}${n.date?" · "+fmtD(n.date):""}</small><b>${esc(T(n.title))}</b>${!k&&n.body?`<span>${esc(T(n.body))}</span>`:""}</span></button>`; };
 
-  box.innerHTML=`<h2 class="hm-h">${esc(T(UI.hmNew))}</h2><div class="hm-ns">${C.map(nc).join("")}</div>
+  box.innerHTML=`<div class="hm-hr"><h2 class="hm-h">${esc(T(UI.hmNew))}</h2><p class="vc" id="vc" hidden></p></div><div class="hm-ns">${C.map(nc).join("")}</div>
 `;
   const bw=document.getElementById("hmw"); if(bw) bw.innerHTML=`  <h2 class="hm-h">${esc(T(UI.hmW))}</h2><div class="hm-ws">${HMW.map(w=>`<a class="hm-w" href="${w.u}" target="_blank" rel="noopener" style="--c:${w.c}"><img src="${w.img}" alt="" draggable="false" loading="lazy" style="object-position:${w.pos}"><span><b>${esc(typeof w.t==="string"?w.t:T(w.t))}</b><small>${esc(T(w.s))}</small></span>${ICO.out}</a>`).join("")}</div>`;
   box.querySelectorAll("[data-i]").forEach(b=>b.addEventListener("click",()=>openNews(+b.dataset.i)));
+  vcPaint(false);
 }
+/* 12/18: 방문자 카운터 — 한국 시간 기준, 한 브라우저는 하루 한 번만 센다 (countapi.mileshilliard.com) */
+const VC_B="https://countapi.mileshilliard.com/api/v1/", VC_K="spiokr-soram-home", VC_L={t:{ko:"오늘",ja:"今日",en:"Today",zh:"今日"},a:{ko:"전체",ja:"累計",en:"Total",zh:"累計"}};
+let VC=null;
+async function vcLoad(){
+  try{
+    const d=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul"}).format(new Date()).replace(/-/g,"");
+    let seen=null; try{ seen=localStorage.getItem("vc_day"); }catch(e){}
+    const first=seen!==d, op=first?"hit":"get";
+    const f=k=>fetch(VC_B+op+"/"+k).then(r=>r.ok?r.json():{value:0}).then(j=>+j.value||0).catch(()=>null);
+    const [t,a]=await Promise.all([f(VC_K+"-d"+d),f(VC_K+"-total")]);
+    if(t==null&&a==null) return;
+    if(first){ try{ localStorage.setItem("vc_day",d); }catch(e){} }
+    VC={t:t||0,a:a||0}; vcPaint(true);
+  }catch(e){}
+}
+function vcPaint(anim){ const el=document.getElementById("vc"); if(!el||!VC) return;
+  el.innerHTML=`<span><em>${esc(T(VC_L.t))}</em><b data-n="${VC.t}">${VC.t.toLocaleString()}</b></span><i aria-hidden="true"></i><span><em>${esc(T(VC_L.a))}</em><b data-n="${VC.a}">${VC.a.toLocaleString()}</b></span>`;
+  el.hidden=false;
+  if(anim&&!reduceQ.matches){ el.classList.add("pop"); el.querySelectorAll("b").forEach(b=>{ const n=+b.dataset.n, t0=performance.now(); const st=now=>{ const k=Math.min(1,(now-t0)/700), e=1-Math.pow(1-k,3); b.textContent=Math.round(n*e).toLocaleString(); if(k<1) requestAnimationFrame(st); }; requestAnimationFrame(st); }); }
+}
+setTimeout(vcLoad,300);
  dragRow(document.getElementById("ups"));
 /* 링크 탭: 리틀리에 모아 두던 것 중 홈페이지에 없던 것만 옮겼다. 누르면 짧은 소개 창이 뜨고, 거기서 넘어간다 */
 const LINKS=[
