@@ -1055,6 +1055,12 @@ html[lang="ja"] .hm-m b,html[lang^="zh"] .hm-m b,html[lang="ja"] .hm-q b,html[la
 @media(min-width:900px){.hm{padding:24px 28px 8px}.hs{padding:10px max(28px,calc((100vw - 1240px)/2))}.hm-h{font-size:24px;margin-top:30px}.hm-ns{gap:16px}.hm-n.big .hm-m b{font-size:30px}.hm-qs{gap:16px}.hm-ws{grid-template-columns:repeat(6,1fr);gap:14px}.hm-w,.hm-w:first-child{grid-column:span 2;height:170px}.hm-w:nth-child(-n+2){grid-column:span 3;height:200px}}
 @media(min-width:1400px){.hm{max-width:1400px}}
 @media(prefers-reduced-motion:reduce){.hs .hs-in,.hm-n,.hm-q,.hm-w,.hm-n img,.hm-w img{transition:none}}
+/* 12/18: 링크 탭 내용을 홈으로 — 폭·제목을 홈 칸과 맞춤 */
+.view[data-v="home"] #links{max-width:1240px;margin:0 auto;padding:8px 16px 8px!important}
+.view[data-v="home"] #links>h2{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.3;margin:22px 0 12px}
+@media(min-width:900px){.view[data-v="home"] #links{padding:8px 28px 8px!important}.view[data-v="home"] #links>h2{font-size:24px;margin-top:30px}.view[data-v="home"] #lkRail{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1200px){.view[data-v="home"] #lkRail{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1400px){.view[data-v="home"] #links{max-width:1400px}}
 /* 12/18 소람님: 작품 사진이 너무 크다 → 세로로 긴 화면에서도 사진 높이를 폭의 1.1배까지만 */
 @media (max-width:899px) and (min-height:560px){
   .v-works .wk-pin{grid-template-rows:auto auto auto;align-content:center}
@@ -1067,6 +1073,8 @@ html[lang="ja"] .hm-m b,html[lang^="zh"] .hm-m b,html[lang="ja"] .hm-q b,html[la
 #rail .bd-mh span{font-family:inherit;font-size:13px;font-weight:400;color:var(--text2);opacity:.85}
 #rail .bd-mh.now{color:var(--text)}
 #rail .bd-mh.now::before{content:"";width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:var(--wc,#e0405a);align-self:center}
+.tabs{grid-template-columns:repeat(5,1fr)}.tabs::after{left:calc(100%/10 - 5px);transform:translateX(calc(var(--i,0)*100vw/5)) rotate(45deg)}
+[data-v="home"] #links{scroll-margin-top:calc(var(--top) + 76px)}
 </style>
 </head>
 <body>
@@ -1074,7 +1082,7 @@ html[lang="ja"] .hm-m b,html[lang^="zh"] .hm-m b,html[lang="ja"] .hm-q b,html[la
 <header class="top">
   <a class="brand" href="#home" aria-label="SORAM"><i aria-hidden="true"></i>SORAM</a>
   <nav class="topnav" aria-label="menu">
-    <a href="#home" data-k="home"></a><a href="#news" data-k="news"></a><a href="#works" data-k="worksN"></a><a href="#chars" data-k="charsS"></a><a href="#music" data-k="music"></a><a href="#links" data-k="linkN"></a>
+    <a href="#home" data-k="home"></a><a href="#news" data-k="news"></a><a href="#works" data-k="worksN"></a><a href="#chars" data-k="charsS"></a><a href="#music" data-k="music"></a>
   </nav>
   <button class="srch" id="srchBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><b class="srch-l" data-k="srchBtn"></b><span aria-hidden="true">!</span></button>
   <div class="langs" role="group" aria-label="Language">
@@ -1107,6 +1115,16 @@ html[lang="ja"] .hm-m b,html[lang^="zh"] .hm-m b,html[lang="ja"] .hm-q b,html[la
     </div>
   </section>
   <section class="hm" id="hm" aria-label="home"></section>
+  <section id="links" class="sec" aria-labelledby="h-links">
+    <h2 id="h-links" data-k="linkN"></h2>
+    <div class="lk-top" id="lkTop"></div>
+    <h3 class="lk-h" data-k="lkMore"></h3>
+    <div class="lk-rail" id="lkRail"></div>
+    <h3 class="lk-h" data-k="lkOldT"></h3>
+    <p class="lk-note"><span data-k="lkOldS"></span> <a href="https://www.postype.com/@soram-5/post/23341415" target="_blank" rel="noopener" data-k="lkNotice"></a></p>
+    <div class="lk-old" id="lkOld"></div>
+  </section>
+  <section class="hm" id="hmw" aria-label="worlds"></section>
   <section id="about" class="about" aria-labelledby="h-about">
     <div class="ab-t rv"><h2 id="h-about" data-k="abT"></h2><p data-k="ab1"></p><p data-k="ab2"></p></div>
   </section>
@@ -1178,17 +1196,6 @@ html[lang="ja"] .hm-m b,html[lang^="zh"] .hm-m b,html[lang="ja"] .hm-q b,html[la
     <button class="trmore" id="trMore" hidden></button>
   </section>
   </div>
-  <div class="view" data-v="links">
-  <section id="links" class="sec" aria-labelledby="h-links">
-    <h2 id="h-links" data-k="linkN"></h2>
-    <div class="lk-top" id="lkTop"></div>
-    <h3 class="lk-h" data-k="lkMore"></h3>
-    <div class="lk-rail" id="lkRail"></div>
-    <h3 class="lk-h" data-k="lkOldT"></h3>
-    <p class="lk-note"><span data-k="lkOldS"></span> <a href="https://www.postype.com/@soram-5/post/23341415" target="_blank" rel="noopener" data-k="lkNotice"></a></p>
-    <div class="lk-old" id="lkOld"></div>
-  </section>
-  </div>
 <footer>
     <nav aria-label="links">
       <a href="https://teapotchat.com/user/uue9DIAi0NYNouOwNcZExIVAOmr2" target="_blank" rel="noopener"><svg class="f-tp" viewBox="0 0 345 292" aria-hidden="true"><path d="M281.47 71.53C278.92 71.53 276.4 71.7 273.93 72H213.99V0H143.99C64.47 0 0 64.47 0 143.99H0.02C0.02 144.3 0 144.6 0 144.91C0 226.14 65.85 291.99 147.07 291.99C208.26 291.99 260.21 252.42 278.73 197.48C279.64 197.52 280.54 197.55 281.46 197.55C316.26 197.55 344.46 169.34 344.46 134.55C344.46 99.76 316.25 71.55 281.46 71.55L281.47 71.53ZM213.9 141.99H213.8L213.42 154.15C212.59 183.36 188.25 206.37 159.03 205.55L81.89 205L81.16 124.59C81.16 95.37 104.85 71.68 134.07 71.68H137.72L213.89 72V142L213.9 141.99Z" fill="#00DF82"/></svg><span data-k="fTeapot"></span></a>
@@ -1205,7 +1212,7 @@ html[lang="ja"] .hm-m b,html[lang^="zh"] .hm-m b,html[lang="ja"] .hm-q b,html[la
   <a href="#works"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19.5 12 12 20.5 4.5 12Z"/><path d="M4.5 12h15M12 3.5 9 12l3 8.5L15 12Z"/></svg><span data-k="worksN"></span></a>
   <a href="#chars"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg><span data-k="charsS"></span></a>
   <a href="#music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span data-k="music"></span></a>
-  <a href="#links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1.200 1.200"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1.200-1.200"/></svg><span data-k="linkN"></span></a>
+  
 </nav>
 
 <aside class="pl" id="pl" aria-hidden="true" aria-labelledby="plH"><div class="pl-top"><b id="plH"></b><button class="pl-ic" type="button" id="plMin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 8.6 12 15l6.4-6.4 1.4 1.4L12 17.8 4.2 10z"/></svg></button><button class="pl-ic" type="button" id="plX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"/></svg></button></div><div class="pl-v"><div id="ytPl"></div></div><div class="pl-meta"><h3 id="plT"></h3><p id="plS"></p></div><div class="pl-ctl"><button class="pl-ic" type="button" id="plPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h2v12H7zM18 6v12l-8.5-6z"/></svg></button><button class="pl-ic pl-play" type="button" id="plPlay"></button><button class="pl-ic" type="button" id="plNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12l8.5-6zM15 6h2v12h-2z"/></svg></button></div><ol class="pl-q" id="plQ"></ol></aside>
@@ -1572,17 +1579,12 @@ const NEWS = [
   { img:"img/wk/soram.webp", type:"goods", date:"12.01", end:"12.31", title:{ko:"(팬 전용) 비공개 굿즈 판매 중 (해외 배송 가능)",ja:"(ファン限定) 非公開グッズ販売中 (海外配送可)",en:"(Fans only) Private goods on sale (ships worldwide)",zh:"(粉絲限定) 非公開周邊販售中 (可海外配送)"},
     body:{ko:"성인 인증 뒤 볼 수 있어요. 판매는 한 달 동안 열려요.",ja:"成人認証後にご覧いただけます。販売期間は1か月です。",en:"Adult verification is required to view. The shop is open for one month.",zh:"需成人認證後才能瀏覽，販售期間為一個月。"},
     a:{u:"https://marpple.shop/kr/soram_5/",k:"marpple"} },
-  { img:"img/wk/soram.webp", type:"notice", date:"10.29", title:{ko:"티팟이 어려울 때, 소람 티팟 무물보",ja:"Teapotで困ったら、なんでも質問箱",en:"Stuck on Teapot? Ask SORAM anything",zh:"使用 Teapot 遇到困難？有問必答"},
-    body:{ko:"티팟이 어려울 때 소람에게 무엇이든 물어보세요. 포스타입 글에 댓글을 달거나 팬톡방으로 오시면 돼요. 자주 묻는 질문도 모아 두었어요.",ja:"Teapotで困ったときは何でも聞いてください。Postypeの記事にコメントするか、ファントークルームへどうぞ。よくある質問もまとめています。（韓国語）",en:"Ask me anything about Teapot. Comment on the Postype post or join the fan chat room. Frequently asked questions are there too. (Korean)",zh:"使用 Teapot 有任何問題都可以問我。可在 Postype 文章留言或加入粉絲聊天室，也整理了常見問題。（韓文）"},
-    a:{u:"https://www.postype.com/@soram-5/post/23501321",k:"openLink"} },
   { img:"img/wk/soram.webp", type:"notice", date:"10.20", title:{ko:"티팟 공식 크리에이터 활동 안내",ja:"Teapot公式クリエイター活動のお知らせ",en:"I am now an official Teapot creator",zh:"Teapot 官方創作者活動公告"},
     body:{ko:"10월 말부터 티팟의 공식 크리에이터로 활동해요. 활동 기간에 나오는 신작은 티팟에서만 만나 보실 수 있어요. 기존 플랫폼의 작품은 내리지 않고 그대로 두지만, 업데이트는 되지 않을 예정이에요. 이용하시는 분이 적은 오래된 작품은 재출시를 염두에 두고 비공개될 수 있어요.",ja:"10月末からTeapotの公式クリエイターとして活動しています。活動期間中の新作はTeapotだけで公開します。既存プラットフォームの作品はそのまま残りますが、アップデートの予定はありません。利用の少ない古い作品は、再公開を見据えて非公開になることがあります。",en:"Since the end of October I have been an official Teapot creator. New works during this period come out only on Teapot. Works on other platforms stay up but will not be updated, and older, less used ones may be made private ahead of a re-release.",zh:"自10月底起，我以 Teapot 官方創作者的身分活動。活動期間的新作只在 Teapot 公開。其他平台的既有作品會保留，但不會再更新；使用者較少的舊作可能會為了重新推出而轉為不公開。"},
     a:{u:"https://www.postype.com/@soram-5/post/23341415",k:"openLink"} },
   { img:"https://i.ytimg.com/vi/IKtL-_vkVXw/hqdefault.jpg", pic:"img/ch/yuje.webp", type:"update", date:"11.25", w:2, title:{ko:"만귀록 「경매장 편」 1주차",ja:"万鬼録『オークション編』第1週",en:"Mangwirok “Auction” week 1",zh:"萬鬼錄《拍賣篇》第1週"},
     body:{ko:"스스로 노예가 되어 경매에 오른 당신. 이제 어느 재벌가에 팔려갈지가 정해진다.",ja:"自ら奴隷となり競売にかけられたあなた。どの財閥家に買われるのかが、いま決まる。",en:"You put yourself up for auction as a slave. Now it is decided which great house will buy you.",zh:"自願成為奴隸、站上拍賣台的你。即將決定會被哪個財閥家族買走。"},
     a:{u:"https://teapotchat.com/character/jQZSDAOFtej73aOYLKLy",k:"teapot"} },
-  { img:"img/wk/soram.webp", type:"notice", date:"", title:{ko:"4개 국어로 볼 수 있어요",ja:"4か国語で見られます",en:"Available in four languages",zh:"提供四種語言"},
-    body:{ko:"오른쪽 위에서 한국어, 일본어, 영어, 번체 중국어를 고를 수 있어요.",ja:"右上で韓国語・日本語・英語・繁体字中国語を選べます。",en:"Pick Korean, Japanese, English or Traditional Chinese at the top right.",zh:"可在右上角選擇韓文、日文、英文或繁體中文。"} },
 ];
 /* 티팟에 공개된 캐릭터. [제목(4개 언어), 티팟 ID, 사진, 세계 번호, 티팟 공개일]
    공개일은 2026-12-16에 티팟 작품 페이지의 「공개일」을 보고 적었다. 에녹·만귀록 경매장 편은 위 NEWS에 있다.
@@ -2535,7 +2537,7 @@ function searchIndex(){
   WPOST.forEach(p=>{ const wi=WORKS.findIndex(w=>w.k===p.wk), w=WORKS[wi]; out.push({k:"wpT",c:w.c,t:blT(p),s:T(w.t),keys:[p.h.ko,blT(p),(p.t||"").slice(0,300),...allL(w.t),...allL(UI.wpT)],go:()=>p.u?openWork(wi):openPost(p,0,{c:w.c,n:T(w.t),go:()=>openWork(wi)})}); });
   BLOG.forEach((p,i)=>out.push({k:"blogT",c:p.c||"var(--wc)",t:blT(p),s:fmtD(p.d),keys:[blT(p),p.h?p.h.ko:"",p.t.slice(0,400),...allL(UI.blogT)],go:()=>openBlog(i)}));
   LINKS.forEach((l,i)=>out.push({k:"linkN",c:l.c,t:T(l.t),s:T(l.s),keys:[...allL(l.t),...allL(l.s),...allL(UI.linkN)],go:()=>openLink(i)}));
-  LK_TOP.forEach(l=>out.push({k:"linkN",c:l.c,t:T(l.t),s:T(l.s),keys:[...allL(l.t),...allL(l.s),...allL(UI.linkN)],go:()=>{ closeSheet(); VIEW.open("links"); }}));
+  LK_TOP.forEach(l=>out.push({k:"linkN",c:l.c,t:T(l.t),s:T(l.s),keys:[...allL(l.t),...allL(l.s),...allL(UI.linkN)],go:()=>{ closeSheet(); VIEW.open("home"); setTimeout(()=>document.getElementById("links")?.scrollIntoView({behavior:"smooth",block:"start"}),420); }}));
   return out;
 }
 const SRCH_SUG={ko:["에녹","KINK","생일","신작","테마곡"],ja:["エノク","KINK","誕生日","SENTA7","テーマ"],en:["Enoch","KINK","Birthday","SENTA7","theme"],zh:["以諾","KINK","生日","SENTA7","主題曲"]};
@@ -2721,7 +2723,7 @@ const WK=(function(){
 
 /* 화면 다섯 개를 탭으로 넘긴다. 휴대폰 뒤로 가기를 누르면 앞 탭으로 돌아간다 */
 const VIEW=(function(){
-  const order=["home","news","works","chars","music","links"], alias={link:"links",about:"home",soon:"works",newch:"chars"}, main=document.querySelector("main"), de=document.documentElement;
+  const order=["home","news","works","chars","music"], alias={link:"home",links:"home",about:"home",soon:"works",newch:"chars"}, main=document.querySelector("main"), de=document.documentElement;
   const vs=Object.fromEntries(order.map(k=>[k,document.querySelector(`.view[data-v="${k}"]`)])), links=[...document.querySelectorAll(".tabs a,.topnav a")], tabs=document.querySelector(".tabs"); let cur="home";
   const key=h=>{ const k=(h||"").replace("#",""); return vs[k]?k:alias[k]||"home"; };
   const mark=()=>{ links.forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+cur)); tabs.style.setProperty("--i",order.indexOf(cur)); main.dataset.v=cur; };
@@ -2761,12 +2763,12 @@ function renderTop(){ const box=document.getElementById("hs");
 function renderHome(){ const box=document.getElementById("hm"); if(!box) return;
   const C=NEWS.map((n,i)=>[n,i]).filter(([n])=>isChar(n)).sort((a,b)=>whenOf(b[0])-whenOf(a[0])).slice(0,3);
   const nc=([n,i],k)=>{ const w=n.w!=null?WORLDS[n.w]:null; return `<button type="button" class="hm-n${k?"":" big"}" data-i="${i}" style="--c:${w?w.c:"var(--wc)"}"><img src="${n.pic||n.img}" alt="" draggable="false" loading="lazy">${isNew(n)?`<span class="hm-new">NEW</span>`:""}<span class="hm-m"><small>${esc(w?T(w.tab):"")}${n.date?" · "+fmtD(n.date):""}</small><b>${esc(T(n.title))}</b>${!k&&n.body?`<span>${esc(T(n.body))}</span>`:""}</span></button>`; };
-  const Q=["prompt","pixai","move","couple"].map(k=>LINKS.findIndex(l=>l.k===k)).filter(i=>i>=0);
+
   box.innerHTML=`<h2 class="hm-h">${esc(T(UI.hmNew))}</h2><div class="hm-ns">${C.map(nc).join("")}</div>
-  <h2 class="hm-h">${esc(T(UI.hmQ))}</h2><div class="hm-qs">${Q.map(i=>{ const l=LINKS[i]; return `<button type="button" class="hm-q" data-l="${i}" style="--c:${l.c}"><span class="lk-p">${lkArt(l)}</span><b>${esc(T(l.t))}</b><small>${esc(T(l.s))}</small></button>`; }).join("")}</div>
-  <h2 class="hm-h">${esc(T(UI.hmW))}</h2><div class="hm-ws">${HMW.map(w=>`<a class="hm-w" href="${w.u}" target="_blank" rel="noopener" style="--c:${w.c}"><img src="${w.img}" alt="" draggable="false" loading="lazy" style="object-position:${w.pos}"><span><b>${esc(typeof w.t==="string"?w.t:T(w.t))}</b><small>${esc(T(w.s))}</small></span>${ICO.out}</a>`).join("")}</div>`;
+`;
+  const bw=document.getElementById("hmw"); if(bw) bw.innerHTML=`  <h2 class="hm-h">${esc(T(UI.hmW))}</h2><div class="hm-ws">${HMW.map(w=>`<a class="hm-w" href="${w.u}" target="_blank" rel="noopener" style="--c:${w.c}"><img src="${w.img}" alt="" draggable="false" loading="lazy" style="object-position:${w.pos}"><span><b>${esc(typeof w.t==="string"?w.t:T(w.t))}</b><small>${esc(T(w.s))}</small></span>${ICO.out}</a>`).join("")}</div>`;
   box.querySelectorAll("[data-i]").forEach(b=>b.addEventListener("click",()=>openNews(+b.dataset.i)));
-  box.querySelectorAll("[data-l]").forEach(b=>b.addEventListener("click",()=>openLink(+b.dataset.l))); }
+}
  dragRow(document.getElementById("ups"));
 /* 링크 탭: 리틀리에 모아 두던 것 중 홈페이지에 없던 것만 옮겼다. 누르면 짧은 소개 창이 뜨고, 거기서 넘어간다 */
 const LINKS=[
@@ -2816,7 +2818,7 @@ const lkArt=l=>(l.img?`<img src="${l.img}" alt="" draggable="false" style="objec
 function renderLinks(){
   document.getElementById("lkTop").innerHTML=LK_TOP.map(l=>`<a class="lk-b" href="${l.u}" target="_blank" rel="noopener" style="--c:${l.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${l.i}</svg><span><b>${esc(T(l.t))}</b><small>${esc(T(l.s))}</small></span>${ICO.out}</a>`).join("");
   const r=document.getElementById("lkRail");
-  r.innerHTML=LINKS.map((l,i)=>`<button type="button" class="lk-c" data-i="${i}" style="--c:${l.c}"><span class="lk-p">${lkArt(l)}</span><b>${esc(T(l.t))}</b><small>${esc(T(l.s))}</small></button>`).join("");
+  r.innerHTML=LINKS.map((l,i)=>l.k==="egnore"?"":`<button type="button" class="lk-c" data-i="${i}" style="--c:${l.c}"><span class="lk-p">${lkArt(l)}</span><b>${esc(T(l.t))}</b><small>${esc(T(l.s))}</small></button>`).join("");
   r.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>openLink(+b.dataset.i)));
   document.getElementById("lkOld").innerHTML=LK_OLD.map(([n,u])=>`<a class="chip" href="${u}" target="_blank" rel="noopener">${esc(T(n))}${ICO.out}</a>`).join("");
 }
