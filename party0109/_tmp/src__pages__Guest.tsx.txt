@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { MEMBERS, STARS, starImg } from "@/party/data";
 import { party } from "@/party/api";
 import { DragRow, Icon, Img, Sparkles, ThemeButton, useReveal, useTheme } from "@/party/ui";
@@ -268,7 +267,7 @@ export default function Guest() {
 
       <footer className="foot">
         <div className="serif">© SORAM</div>
-        <Link to="/staff">스태프</Link>
+        <a href="/staff">스태프</a>
       </footer>
 
       <PokaSheet name={who} done={!!who && doneSet.has(who)} onClose={close} onSaved={saved} />

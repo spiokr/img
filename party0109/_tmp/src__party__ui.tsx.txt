@@ -40,15 +40,22 @@ export function Img({ file, alt, className, style }: { file: string; alt: string
 
 /* ---------- 다크·라이트 ---------- */
 export function useTheme() {
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const ready = useRef(false);
+  useEffect(() => {
+    let t: "dark" | "light" = "dark";
     try {
       const s = localStorage.getItem("party-theme");
-      if (s === "dark" || s === "light") return s;
+      if (s === "dark" || s === "light") t = s;
+      else if (window.matchMedia?.("(prefers-color-scheme: light)").matches) t = "light";
     } catch {}
-    return window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark";
-  });
+    ready.current = true;
+    document.documentElement.dataset["theme"] = t;
+    setTheme(t);
+  }, []);
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
+    if (!ready.current) return;
+    document.documentElement.dataset["theme"] = theme;
     try {
       localStorage.setItem("party-theme", theme);
     } catch {}
@@ -113,9 +120,9 @@ export function DragRow({ children, className = "", label }: { children: ReactNo
     const snap = () => {
       const kids = Array.from(el.children) as HTMLElement[];
       const mid = el.scrollLeft + el.clientWidth / 2;
-      let best = kids[0];
+      let best: HTMLElement | undefined;
       kids.forEach((k) => {
-        if (Math.abs(k.offsetLeft + k.offsetWidth / 2 - mid) < Math.abs(best.offsetLeft + best.offsetWidth / 2 - mid)) best = k;
+        if (!best || Math.abs(k.offsetLeft + k.offsetWidth / 2 - mid) < Math.abs(best.offsetLeft + best.offsetWidth / 2 - mid)) best = k;
       });
       if (best) el.scrollTo({ left: best.offsetLeft + best.offsetWidth / 2 - el.clientWidth / 2, behavior: "smooth" });
     };
@@ -156,11 +163,12 @@ export function DragRow({ children, className = "", label }: { children: ReactNo
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: ReactNode; children: ReactNode }) {
   const [show, setShow] = useState(open);
   useEffect(() => {
-    if (open) setShow(true);
-    else {
-      const t = setTimeout(() => setShow(false), 260);
-      return () => clearTimeout(t);
+    if (open) {
+      setShow(true);
+      return undefined;
     }
+    const t = setTimeout(() => setShow(false), 260);
+    return () => clearTimeout(t);
   }, [open]);
   useEffect(() => {
     if (!open) return;
