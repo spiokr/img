@@ -1059,8 +1059,18 @@ html[lang="ja"] .hm-m b,html[lang^="zh"] .hm-m b,html[lang="ja"] .hm-q b,html[la
 .view[data-v="home"] #links{max-width:1240px;margin:0 auto;padding:8px 16px 8px!important}
 .view[data-v="home"] #links>h2{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.3;margin:22px 0 12px}
 @media(min-width:900px){.view[data-v="home"] #links{padding:8px 28px 8px!important}.view[data-v="home"] #links>h2{font-size:24px;margin-top:30px}.view[data-v="home"] #lkRail{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1200px){.view[data-v="home"] #lkRail{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1200px){.view[data-v="home"] #lkRail{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(min-width:1400px){.view[data-v="home"] #links{max-width:1400px}}
+
+/* 12/18: 맨 위 공지 줄을 더 크게 */
+.hs .hs-win{height:52px}
+.hs .hs-in button{height:52px;padding:0 14px;gap:10px}
+.hs .hs-in b{font-size:16px;font-weight:600}
+.hs .hs-t{font-size:14px;padding:6px 9px}
+.hs .hs-all{height:52px;font-size:15px}
+@media(min-width:900px){.hs .hs-win,.hs .hs-in button,.hs .hs-all{height:56px}.hs .hs-in b{font-size:17px}}
+@media(max-width:599px){.hs .hs-in b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.25;font-size:15px;word-break:keep-all;overflow-wrap:anywhere}}
+@media(max-width:599px){.hs{padding:8px 10px;gap:4px}.hs .hs-t{display:none}.hs .hs-all{font-size:0;padding:0 4px;gap:0}.hs .hs-all svg{width:20px;height:20px}.hs .hs-in button{padding:0 10px 0 12px}}
 /* 12/18 소람님: 작품 사진이 너무 크다 → 세로로 긴 화면에서도 사진 높이를 폭의 1.1배까지만 */
 @media (max-width:899px) and (min-height:560px){
   .v-works .wk-pin{grid-template-rows:auto auto auto;align-content:center}
@@ -1576,6 +1586,8 @@ const NEWS = [
     body:{ko:"당신의 남자친구 에녹에게 새 가이드 마키아가 생겼다. 센타 7지부를 무대로 한 첫 이야기.",ja:"あなたの恋人エノクに、新しいガイドのマキアがついた。センタ第7支部を舞台にした最初の物語。",en:"Your boyfriend Enoch has a new guide, Makia. The first story set in SENTA Branch 7.",zh:"你的男友以諾有了新的嚮導瑪奇亞。以SENTA第7支部為舞台的第一個故事。"},
     a:{u:"https://teapotchat.com/character/ykEZyTSBv8vsPZ59VX2D",k:"teapot"} },
   /* 사진은 예시(더미) */
+  { img:"img/wk/soram.webp", type:"notice", date:"12.18", end:"12.28", title:{ko:"12월 28일(월) 위프·케이브덕 캐릭터 비공개",ja:"12月28日(月) WHIF・Caveduck 非公開へ",en:"Dec 28 (Mon): WHIF & Caveduck go private",zh:"12月28日(一) WHIF、Caveduck 角色轉為非公開"},
+    body:{ko:"12월 28일 월요일, 위프와 케이브덕에 올린 모든 캐릭터를 비공개로 돌릴 예정이에요. 두 플랫폼은 새 캐릭터 업로드가 없으면 불이익을 받게 되기 때문이에요. 플레이툰은 지금 아무런 불이익이 없어서 계속 유지할 예정이고, 이용자분이 없는 캐릭터만 조용히 내릴게요.",ja:"12月28日（月）、WHIFとCaveduckに公開しているすべてのキャラクターを非公開にする予定です。両プラットフォームでは新しいキャラクターのアップロードがないと不利益を受けてしまうためです。Plaitoonは今のところ不利益がないので引き続き公開し、利用者のいないキャラクターだけ静かに非公開にします。",en:"On Monday, December 28, all my characters on WHIF and Caveduck will be set to private, because both platforms penalize creators who stop uploading new characters. Plaitoon has no such penalty for now, so my characters there will stay up. Only the ones nobody is using will quietly come down.",zh:"12月28日（一），WHIF 與 Caveduck 上的所有角色將轉為非公開，因為這兩個平台若沒有上傳新角色就會受到不利影響。Plaitoon 目前沒有任何不利影響，因此會繼續保留，只會悄悄下架沒有使用者的角色。"} },
   { img:"img/wk/soram.webp", type:"goods", date:"12.01", end:"12.31", title:{ko:"(팬 전용) 비공개 굿즈 판매 중 (해외 배송 가능)",ja:"(ファン限定) 非公開グッズ販売中 (海外配送可)",en:"(Fans only) Private goods on sale (ships worldwide)",zh:"(粉絲限定) 非公開周邊販售中 (可海外配送)"},
     body:{ko:"성인 인증 뒤 볼 수 있어요. 판매는 한 달 동안 열려요.",ja:"成人認証後にご覧いただけます。販売期間は1か月です。",en:"Adult verification is required to view. The shop is open for one month.",zh:"需成人認證後才能瀏覽，販售期間為一個月。"},
     a:{u:"https://marpple.shop/kr/soram_5/",k:"marpple"} },
@@ -2758,7 +2770,7 @@ function renderTop(){ const box=document.getElementById("hs");
   box.innerHTML=`<div class="hs-win"><div class="hs-in">${L.map(([n,i])=>`<button type="button" data-i="${i}" style="--c:${n.w!=null?WORLDS[n.w].c:"#e0314f"}"><span class="hs-t">${esc(T(UI[n.type]))}</span><b>${esc(T(n.title))}</b>${ddayOf(n)}</button>`).join("")}</div></div><button type="button" class="hs-all" aria-label="${esc(T(UI.newsAll))}">${esc(T(UI.hmAll))}${ICO.go}</button>`;
   box.querySelectorAll("[data-i]").forEach(b=>b.addEventListener("click",()=>openNews(+b.dataset.i))); box.querySelector(".hs-all").addEventListener("click",()=>VIEW.open("news"));
   const inn=box.querySelector(".hs-in"), n=L.length; let k=0; clearInterval(hmTimer);
-  if(n>1&&!reduceQ.matches) hmTimer=setInterval(()=>{ if(box.matches(":hover,:focus-within")||document.hidden) return; k=(k+1)%n; inn.style.transform=`translateY(${-k*44}px)`; },3800);
+  if(n>1&&!reduceQ.matches) hmTimer=setInterval(()=>{ if(box.matches(":hover,:focus-within")||document.hidden) return; k=(k+1)%n; inn.style.transform=`translateY(${-k*(box.querySelector(".hs-in button")?.offsetHeight||52)}px)`; },3800);
   renderHome(); }
 function renderHome(){ const box=document.getElementById("hm"); if(!box) return;
   const C=NEWS.map((n,i)=>[n,i]).filter(([n])=>isChar(n)).sort((a,b)=>whenOf(b[0])-whenOf(a[0])).slice(0,3);
@@ -2798,6 +2810,11 @@ const LINKS=[
   s:{ko:"본편에 쓰지 않은 그림과 제작 후기",ja:"本編で使わなかった絵と制作後記",en:"Unused art and making-of notes",zh:"未收錄的圖與製作後記"},
   b:{ko:"캐릭터챗 B컷과 제작 후기를 올리는 포스타입 시리즈예요. 유료 글과 성인 글이 섞여 있어요.",ja:"キャラクターチャットのBカットと制作後記を載せているPostypeシリーズです。有料・成人向けの記事も含まれます。",en:"A Postype series with B-cuts and making-of notes. Some posts are paid or for adults only.",zh:"刊登角色聊天 B 圖與製作後記的 Postype 系列，部分文章為付費或成人內容。"},
   go:{ko:"포스타입에서 보기",ja:"Postypeで見る",en:"Open on Postype",zh:"在 Postype 查看"}},
+ {k:"youtube",c:"#ff3d4a",img:"https://i.ytimg.com/vi/A18051kARmw/maxresdefault.jpg",pos:"50% 30%",u:"https://www.youtube.com/@spio237",
+  t:{ko:"소람 유튜브",ja:"SORAMのYouTube",en:"SORAM on YouTube",zh:"SORAM 的 YouTube"},
+  s:{ko:"캐릭터 테마곡과 가사 영상",ja:"キャラクターのテーマ曲と歌詞動画",en:"Character theme songs and lyric videos",zh:"角色主題曲與歌詞影片"},
+  b:{ko:"캐릭터 테마곡을 가사 영상으로 올리는 소람의 유튜브 채널이에요. 가사는 한국어, 영어, 일본어, 번체 중국어로 볼 수 있어요.",ja:"キャラクターのテーマ曲を歌詞動画で公開しているSORAMのYouTubeチャンネルです。歌詞は韓国語・英語・日本語・繁体字中国語で見られます。",en:"SORAM's YouTube channel with lyric videos of character theme songs. Lyrics come in Korean, English, Japanese and Traditional Chinese.",zh:"SORAM 以歌詞影片發布角色主題曲的 YouTube 頻道，歌詞提供韓文、英文、日文、繁體中文。"},
+  go:{ko:"유튜브에서 보기",ja:"YouTubeで見る",en:"Open on YouTube",zh:"在 YouTube 觀看"}},
  {k:"egnore",c:"#c2313a",img:"img/up/durahan.webp",u:"https://world-egnore.lovable.app/",
   t:{ko:"EGNORE",ja:"EGNORE",en:"EGNORE",zh:"EGNORE"},
   s:{ko:"두라한이 나오는 인외 합작 세계관",ja:"デュラハンが登場する人外の合作世界",en:"A shared non-human world, home of Dullahan",zh:"Dullahan 登場的非人合作世界觀"},
