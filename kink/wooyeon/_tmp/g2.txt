@@ -1,0 +1,89 @@
+<style>
+@keyframes dbUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes dbBlink{50%{opacity:.25}}
+.db{max-width:640px;margin:0 auto;padding:12px;box-sizing:border-box;background:#f2f5f9;border-radius:18px;text-align:left;word-break:keep-all;overflow-wrap:break-word;font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo',sans-serif;font-size:14px;line-height:1.7;font-weight:400}
+.db *{box-sizing:border-box}
+.db p,.db div,.db span{text-wrap:pretty}
+.db .wl{height:0;overflow:hidden;visibility:hidden;font-size:14px;line-height:0}
+.db .t{color:#17222e !important;-webkit-text-fill-color:#17222e}
+.db .s{color:#5d6b7c !important;-webkit-text-fill-color:#5d6b7c}
+.db .a{color:#0878b8 !important;-webkit-text-fill-color:#0878b8}
+.db .w{color:#fff !important;-webkit-text-fill-color:#fff}
+.db .kk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;padding:10px 14px;border-radius:12px;background:#0e0e12;text-decoration:none}
+.db .kk b{font-size:16px;font-weight:800;letter-spacing:2px}
+.db .kk span{font-size:13px;color:#d9c08a !important;-webkit-text-fill-color:#d9c08a}
+.db .app{margin-top:10px;background:#fff;border:1px solid #e1e7ee;border-radius:14px;overflow:hidden}
+.db .lg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:11px 14px 9px}
+.db .lg b{font-size:20px;font-weight:800;letter-spacing:-.3px}
+.db .n19{margin-left:auto;padding:1px 8px;border-radius:999px;border:1.5px solid #e5484d;font-size:13px;font-weight:700;color:#e5484d !important;-webkit-text-fill-color:#e5484d}
+.db .nav{display:flex;flex-wrap:wrap;gap:0 2px;padding:0 8px;border-top:1px solid #e1e7ee}
+.db .nav span{padding:8px 8px 7px;font-size:13px;font-weight:600;border-bottom:3px solid transparent}
+.db .nav .on{border-bottom-color:#12a4ea}
+.db .pf{margin-top:10px;background:#fff;border:1px solid #e1e7ee;border-radius:14px;overflow:hidden;animation:dbUp .7s ease both}
+.db .pf img{display:block;width:100%;object-fit:cover}
+.db .pfb{padding:12px 14px 14px}
+.db .nm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.db .nm b{font-size:20px;font-weight:800;line-height:1.3}
+.db .ck{display:inline-flex;align-items:center;justify-content:center;flex:none;width:18px;height:18px;border-radius:50%;background:#12a4ea;font-size:12px;font-weight:800;line-height:1}
+.db .live{display:inline-flex;align-items:center;gap:5px;padding:1px 9px;border-radius:999px;background:#ffecee;font-size:13px;font-weight:700;color:#d1343b !important;-webkit-text-fill-color:#d1343b}
+.db .live i{width:7px;height:7px;border-radius:50%;background:#e5484d;animation:dbBlink 1.6s ease-in-out infinite}
+.db .st{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;padding:8px 0;border-top:1px solid #e9eef3;border-bottom:1px solid #e9eef3;font-size:13px}
+.db .st b{font-weight:700}
+.db .q{margin:10px 0 0;font-size:18px;font-weight:700;line-height:1.45}
+.db .btn{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px;margin-top:12px;padding:10px 16px;border-radius:999px;background:#12a4ea;font-size:14px;font-weight:700}
+.db .btn2{display:block;margin-top:8px;padding:9px 16px;border-radius:999px;border:1.5px solid #12a4ea;text-align:center;font-size:14px;font-weight:700}
+.db .sec{margin-top:24px}
+.db .sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0 2px 8px}
+.db .sh b{font-size:17px;font-weight:700}
+.db .sh small{font-size:13px;font-weight:600;letter-spacing:.5px}
+.db .card{background:#fff;border:1px solid #e1e7ee;border-radius:14px;padding:14px;margin-top:10px}
+.db .big{display:block;font-size:18px;font-weight:700;line-height:1.35}
+.db .def{margin-top:2px;font-size:13px;font-weight:600}
+.db .cimg{position:relative;margin:-14px -14px 12px;border-radius:13px 13px 0 0;overflow:hidden;background:#dfe6ee}
+.db .cimg img{display:block;width:100%;object-fit:cover}
+.db .cov{position:absolute;left:0;right:0;bottom:0;padding:56px 14px 12px;background:linear-gradient(180deg,rgba(10,16,24,0) 0,rgba(10,16,24,.62) 55%,rgba(10,16,24,.86) 100%)}
+.db .cov .cd{margin-top:2px;font-size:14px;font-weight:500;color:#cfe9fb !important;-webkit-text-fill-color:#cfe9fb}
+.db .post{background:#fff;border:1px solid #e1e7ee;border-radius:14px;margin-top:10px;overflow:hidden}
+.db .ph{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:11px 14px 0}
+.db .ph b{font-size:14px;font-weight:700}
+.db .tag{margin-left:auto;padding:1px 9px;border-radius:999px;background:#e8f5fd;font-size:13px;font-weight:700}
+.db .tag.v{background:#fff3d6;color:#8a5a00 !important;-webkit-text-fill-color:#8a5a00}
+.db .pc{padding:6px 14px 10px}
+.db .pc b{display:block;font-size:16px;font-weight:700;line-height:1.45}
+.db .post img{display:block;width:100%;object-fit:cover}
+.db .pa{display:flex;flex-wrap:wrap;gap:4px 16px;padding:9px 14px;font-size:13px;font-weight:600}
+.db .rw{display:flex;gap:8px;margin-top:7px;line-height:1.6}
+.db .rw>span:first-child{flex:none}
+.db .rw>span:last-child{min-width:0}
+.db details{margin-top:10px}
+.db summary{cursor:pointer;list-style:none;display:block;padding:8px 10px;border:1.5px solid #12a4ea;border-radius:999px;text-align:center;font-size:14px;font-weight:700}
+.db summary::-webkit-details-marker{display:none}
+.db details[open]>summary .o,.db details:not([open])>summary .c{display:none}
+.db details>div{padding:4px 2px 0;animation:dbUp .4s ease both}
+.db .n6{display:flex;gap:8px;margin-top:10px}
+.db .n6:first-child{margin-top:0}
+.db .n6>b{flex:none;font-size:16px;font-weight:800;line-height:1.5}
+.db .n6>div{min-width:0}
+.db .n6 .x{font-size:15px;font-weight:600;line-height:1.5}
+.db .n6 .y{font-size:13px;line-height:1.6}
+.db .pr{padding:11px 0;border-top:1px solid #e9eef3}
+.db .pr:first-of-type{border-top:0;padding-top:0}
+.db .pr:last-of-type{padding-bottom:0}
+.db .pr b{display:block;font-size:16px;font-weight:700}
+.db .note{margin-top:12px;padding:10px 12px;border-radius:10px;background:#eaf6fe}
+.db .note>b{display:block;font-size:16px;font-weight:700}
+.db .note .nb{margin-top:4px;line-height:1.6}
+.db .gr{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.db .gr>div{flex:1 1 150px;min-width:0;padding:10px 12px;border-radius:10px;background:#f2f5f9}
+.db .gr b{display:block;font-size:16px;font-weight:700}
+.db ul.rl{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.db ul.rl li{position:relative;padding-left:14px;line-height:1.65}
+.db ul.rl li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#12a4ea}
+.db .kw{display:block;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid #e1e7ee;margin-top:8px}
+.db .kw:hover{border-color:#12a4ea}
+.db .kw code{display:block;font-family:inherit;font-size:16px;font-weight:700;line-height:1.4;user-select:all;-webkit-user-select:all}
+.db .kw small{display:block;font-size:14px;font-weight:400;line-height:1.6}
+.db .sr{margin-top:10px;padding:9px 16px;border-radius:999px;background:#fff;border:1px solid #e1e7ee;font-size:14px}
+.db .ft{text-align:center;margin-top:24px;padding:16px 0 6px;border-top:1px solid #dbe2ea;font-size:14px}
+.db .ft a{display:inline-block;margin-top:4px;text-decoration:none;font-weight:700}
+</style><div class="db"><div class="wl" aria-hidden="true">ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ</div><a class="kk" href="https://club-kink.lovable.app/" target="_blank" rel="noopener"><b class="w">KINK</b><span>공식 사이트 바로가기 ↗</span></a><div class="app"><div class="lg"><b class="t">🌙 Dal bomb</b><span class="s" style="font-size:13px;font-weight:600">달밤</span><span class="n19">19+</span></div><div class="nav"><span class="s">홈</span><span class="s">Live</span><span class="s">매칭</span><span class="s">게시판</span><span class="s">DM</span><span class="t on">검색</span></div></div><div class="sr s">🔍 키워드는 채팅창에 그대로 입력하시면 됩니다</div><div class="sec" style="margin-top:18px"><div class="sh"><b class="t">몰래 보기</b><small class="a">PEEK</small></div><span class="kw"><code class="a">!비밀</code><small class="t">우연의 주접스러운 비밀 목록</small></span><span class="kw"><code class="a">!댓글</code><small class="t">업로드한 영상에 달린 댓글</small></span><span class="kw"><code class="a">!폰</code><small class="t">우연의 폰 화면</small></span><span class="kw"><code class="a">!게시판</code><small class="t">달밤 익명 게시판 반응</small></span></div><div class="sec"><div class="sh"><b class="t">데이트</b><small class="a">DATE</small></div><span class="kw"><code class="a">!데이트</code><small class="t">우연이 알아 온 데이트 장소 목록</small></span><span class="kw"><code class="a">!휴일</code><small class="t">평범하고 안온한 집콕 데이트</small></span></div><div class="sec"><div class="sh"><b class="t">플레이</b><small class="a">PLAY</small></div><span class="kw"><code class="a">!플레이</code><small class="t">우연이 제안하는 새 플레이 장소</small></span><span class="kw"><code class="a">!합방</code><small class="t">다른 커플의 합방 제안</small></span><span class="kw"><code class="a">!QnA</code><small class="t">얼굴을 가리고 하는 라이브 QnA</small></span><span class="kw"><code class="a">!스토커</code><small class="t">영상을 보고 DM을 보내는 스토커 등장</small></span><span class="kw"><code class="a">!파티</code><small class="t">달밤 익명 가면 파티, 매니저 오재의를 만나는 자리</small></span></div><div class="sec"><div class="sh"><b class="t">촬영 도중</b><small class="a">ON AIR</small></div><span class="kw"><code class="a">!라이브</code><small class="t">일상·녹화 도중 게릴라 라이브 시작</small></span><span class="kw"><code class="a">!도네이션</code><small class="t">라이브 중 거액 도네이션과 즉석 미션</small></span></div><div class="sec"><div class="sh"><b class="t">도입부 고르기</b><small class="a">START</small></div><div class="card"><div class="cimg"><img src="https://raw.githubusercontent.com/spiokr/img/main/kink/wooyeon/wy_02_intro_restroom.webp" alt="새벽 공원 화장실에서 폰을 든 최우연" style="aspect-ratio:4/5;object-position:50% 12%"><div class="cov"><b class="w big">📷 공원화장실 Live</b><div class="cd">3년차 동거 커플</div></div></div><div class="t">새벽 동네 공원 화장실, 커플 채널 Live 방송 중</div></div><div class="card"><div class="cimg"><img src="https://raw.githubusercontent.com/spiokr/img/main/kink/wooyeon/wy_03_intro_parking.webp" alt="지하 주차장에서 녹화를 준비하는 최우연" style="aspect-ratio:4/5;object-position:50% 12%"><div class="cov"><b class="w big">📷 지하 주차장 녹방</b><div class="cd">3년차 동거 커플</div></div></div><div class="t">낡은 상가 지하 5층 주차장, 편집본으로 올릴 영상 녹화 중</div></div><div class="card"><div class="cimg"><img src="https://raw.githubusercontent.com/spiokr/img/main/kink/wooyeon/wy_04_intro_hangang.webp" alt="밤 한강 주차장에서 손을 흔드는 최우연" style="aspect-ratio:4/5;object-position:50% 12%"><div class="cov"><b class="w big">💌 달밤 DM 첫 촬영</b><div class="cd">새 촬영 파트너</div></div></div><div class="t">DM으로만 연락하던 우연과 한강 둔치 주차장에서 처음 만난 날</div></div><div class="card"><div class="cimg"><img src="https://raw.githubusercontent.com/spiokr/img/main/kink/wooyeon/wy_05_intro_gallery.webp" alt="전시장에서 액자를 들고 돌아보는 최우연" style="aspect-ratio:4/5;object-position:50% 12%"><div class="cov"><b class="w big">🎀 결 사진전 철수 날</b><div class="cd">처음 만난 포토그래퍼</div></div></div><div class="t">이호선의 사진전 마지막 날 저녁, 전시를 보러 갔다가 우연과 처음 만난 날</div></div><div class="card"><div class="cimg"><img src="https://raw.githubusercontent.com/spiokr/img/main/kink/wooyeon/wy_06_free_car.webp" alt="밤, 운전석에서 돌아보는 최우연" style="aspect-ratio:16/10;object-position:50% 30%"><div class="cov"><b class="w big">자유도입부</b></div></div><div class="t">관계·장소·상황을 첫 메시지로 직접 정하기</div></div></div><div class="ft"><div class="s">✦ 제작자의 다른 캐릭터 보러가기 ✦</div><a href="https://soram-official.lovable.app/home.html" target="_blank" rel="noopener" class="a">SORAM 공식 홈 ↗</a></div></div>
