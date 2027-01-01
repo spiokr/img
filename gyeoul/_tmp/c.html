@@ -1,0 +1,78 @@
+<style>
+@keyframes gkUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes gkSn{to{transform:translate(22px,460px);opacity:0}}
+@keyframes gkZ{to{transform:scale(1.06)}}
+@keyframes gkTp{from{background-position:0 0,0 0}to{background-position:-80px 0,-80px 0}}
+.gk{max-width:640px;margin:0 auto;padding:14px;box-sizing:border-box;background:#121a24;background-image:radial-gradient(120% 46% at 50% 0%,rgba(72,128,140,.42),transparent 64%);border-radius:18px;text-align:left;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty;font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:14px;line-height:1.7;font-weight:400;color:#eef3f4 !important;-webkit-text-fill-color:#eef3f4}
+.gk *{box-sizing:border-box}
+.gk p,.gk h1,.gk h2,.gk h3{margin:0}
+.gk .wl{height:0;overflow:hidden;visibility:hidden;font-size:14px;line-height:0}
+.gk .t,.gk h1,.gk h2,.gk h3,.gk p{color:#eef3f4 !important;-webkit-text-fill-color:#eef3f4}
+.gk .s{color:#b4c4ca !important;-webkit-text-fill-color:#b4c4ca}.gk .a{color:#8fdccb !important;-webkit-text-fill-color:#8fdccb}.gk .w{color:#f0c98a !important;-webkit-text-fill-color:#f0c98a}
+.gk h1{font-size:20px;font-weight:800;line-height:1.35}.gk h2{font-size:18px;font-weight:800;line-height:1.4}.gk h3{font-size:16px;font-weight:700;line-height:1.45}
+.gk .go{text-align:center;margin:0 0 14px}
+.gk .go a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid rgba(143,220,203,.55);border-radius:999px;background:rgba(143,220,203,.08);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;color:#8fdccb !important;-webkit-text-fill-color:#8fdccb;transition:background .3s,transform .3s}
+.gk .go a:hover{background:rgba(143,220,203,.18)}.gk .go a:active{transform:scale(.97)}
+.gk .go a i{width:7px;height:7px;border-radius:50%;background:#8fdccb;flex:none}
+.gk .hero{position:relative;border-radius:14px;overflow:hidden;background:#1a2531;animation:gkUp .8s cubic-bezier(.2,.8,.2,1) both}
+.gk .hero img{display:block;width:100%;object-fit:cover}
+.gk .hero .ov{position:relative;margin-top:-96px;padding:84px 16px 16px;background:linear-gradient(180deg,rgba(18,26,36,0) 0,rgba(18,26,36,.8) 56px,#121a24 100px)}
+.gk .fl{position:absolute;top:-8px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.8;animation:gkSn 9s linear infinite}
+.gk .q{font-size:16px;font-weight:700;line-height:1.5;color:#8fdccb !important;-webkit-text-fill-color:#8fdccb}
+.gk .tape{height:20px;margin:14px 0 0;border-radius:4px;background:repeating-linear-gradient(90deg,rgba(238,243,244,.75) 0,rgba(238,243,244,.75) 1px,transparent 1px,transparent 40px) 0 0/100% 12px repeat-x,repeating-linear-gradient(90deg,rgba(238,243,244,.35) 0,rgba(238,243,244,.35) 1px,transparent 1px,transparent 8px) 0 0/100% 6px repeat-x,#1d2a37;animation:gkTp 6s linear infinite}
+.gk .sec{margin-top:22px}
+.gk .sh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:10px}
+.gk .sh:before{content:"";flex:none;width:12px;height:18px;border-radius:3px;background:linear-gradient(135deg,#8fdccb,#d9e6ea)}
+.gk .sh span{font-size:13px;color:#b4c4ca !important;-webkit-text-fill-color:#b4c4ca}
+.gk .card{background:#1a2531;border:1px solid rgba(217,230,234,.14);border-radius:16px;padding:14px;margin-top:10px;overflow:hidden}
+.gk .cimg{position:relative;margin:-14px -14px 12px;overflow:hidden;background:#20303c}
+.gk .cimg img{display:block;width:100%;object-fit:cover}
+.gk .z img{animation:gkZ 14s ease-in-out infinite alternate}
+.gk .cov{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 10px;background:linear-gradient(180deg,rgba(26,37,49,0),rgba(26,37,49,.86) 60%,#1a2531)}
+.gk .one{font-size:14px;font-weight:700;color:#8fdccb !important;-webkit-text-fill-color:#8fdccb}
+.gk .slip{position:relative;margin-top:14px;padding:16px 14px 6px;border-radius:12px;background:#f3efe6;border:1px dashed #9fb0ad;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.gk .slip:before{content:"";position:absolute;top:8px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#121a24}
+.gk .slip .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:10px 0 8px;border-bottom:2px solid #22303a;font-size:13px;font-weight:700;color:#22303a !important;-webkit-text-fill-color:#22303a}
+.gk .slip .r{border-color:#c4cfcc}
+.gk .slip .r b{color:#1f6a72 !important;-webkit-text-fill-color:#1f6a72}
+.gk .slip .r,.gk .slip .r span,.gk .slip p{color:#22303a !important;-webkit-text-fill-color:#22303a}
+.gk .slip .c{background:#dcebea;color:#1d4a50 !important;-webkit-text-fill-color:#1d4a50}
+.gk .r{display:flex;flex-wrap:wrap;gap:0 12px;padding:9px 0;border-top:1px dashed rgba(217,230,234,.2);color:#eef3f4 !important;-webkit-text-fill-color:#eef3f4}
+.gk .r:first-child,.gk .hd+.r{border-top:0}
+.gk .r b{flex:none;width:86px;font-size:13px;font-weight:700;color:#8fdccb !important;-webkit-text-fill-color:#8fdccb}
+.gk .r>span{flex:1 1 150px;min-width:0}
+.gk .r.tm b{width:64px;font-variant-numeric:tabular-nums;color:#f0c98a !important;-webkit-text-fill-color:#f0c98a}
+.gk .cs{display:flex;flex-wrap:wrap;gap:6px}
+.gk .c{font-size:13px;line-height:1.5;padding:3px 11px;border-radius:999px;background:rgba(143,220,203,.14);color:#c9efe7 !important;-webkit-text-fill-color:#c9efe7}
+.gk .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:10px}
+.gk .kw{display:block;padding:10px 12px;border-radius:12px;background:#1a2531;border:1px solid rgba(217,230,234,.14);transition:border-color .3s}
+.gk .kw:hover{border-color:#8fdccb}
+.gk .kw code{display:block;font-family:inherit;font-size:15px;font-weight:800;line-height:1.4;user-select:all;-webkit-user-select:all;color:#8fdccb !important;-webkit-text-fill-color:#8fdccb}
+.gk .kw em{display:block;font-style:normal;font-size:13px;color:#b4c4ca !important;-webkit-text-fill-color:#b4c4ca}
+.gk .kw small{display:block;margin-top:2px;font-size:13px;line-height:1.55;color:#eef3f4 !important;-webkit-text-fill-color:#eef3f4}
+.gk .step{display:flex;gap:12px;padding:12px 0;border-top:1px dashed rgba(217,230,234,.2)}
+.gk .step:first-child{border-top:0}
+.gk .num{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;background:rgba(143,220,203,.16);color:#8fdccb !important;-webkit-text-fill-color:#8fdccb}
+.gk .step div{flex:1 1 0;min-width:0}
+.gk details{margin-top:10px;border:1px solid rgba(217,230,234,.16);border-radius:12px;background:rgba(255,255,255,.03);overflow:hidden}
+.gk summary{cursor:pointer;list-style:none;min-height:44px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;color:#eef3f4 !important;-webkit-text-fill-color:#eef3f4}
+.gk summary::-webkit-details-marker{display:none}
+.gk summary i{font-style:normal;flex:none;transition:transform .3s;color:#8fdccb !important;-webkit-text-fill-color:#8fdccb}
+.gk details[open]>summary{border-bottom:1px solid rgba(217,230,234,.14)}
+.gk details[open]>summary i{transform:rotate(180deg)}
+.gk details>div{padding:4px 14px 8px;animation:gkUp .45s ease both}
+.gk input{display:none}
+.gk .n{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:6px;border-radius:16px;background:#0d131b;border:1px solid rgba(217,230,234,.1)}
+.gk .n label{cursor:pointer;flex:1 1 auto;min-height:40px;display:flex;align-items:center;justify-content:center;padding:0 12px;border-radius:11px;font-size:14px;font-weight:600;white-space:nowrap;color:#b4c4ca !important;-webkit-text-fill-color:#b4c4ca;transition:background .3s,transform .3s}
+.gk .n label:active{transform:scale(.96)}
+.gk .h{display:none;animation:gkUp .5s cubic-bezier(.2,.8,.2,1) both}
+.gk .ft{margin-top:24px;padding-top:16px;border-top:1px solid rgba(217,230,234,.12)}.gk .ft .go{margin:0}
+@media (prefers-reduced-motion:reduce){.gk *{animation:none !important;transition:none !important}}
+</style>
+<div class="gk"><div class="wl" aria-hidden="true">ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ ㅡㅡㅡㅡ</div><div class="go"><a href="https://soram-official.lovable.app/home.html" target="_blank" rel="noopener"><i></i>SORAM 공식 홈 바로가기</a></div>
+<div class="hero"><img src="https://raw.githubusercontent.com/spiokr/img/main/gyeoul/winter_tearoom.png" alt="테일러샵 윈터의 티룸" style="aspect-ratio:16/10;object-position:62% 50%"><div class="ov"><h1>SORAM’S COMMAND</h1><p>채팅창에 그대로 입력</p></div></div><div class="tape" style="margin-bottom:14px"></div>
+<div><div class="sh"><h2>진행 커맨드</h2><span>PLAY</span></div><div class="grid" style="margin-top:0"><span class="kw"><code>!진행</code><em>!next</em><small>이야기 진전, 윈터에서 생길 만한 새 사건</small></span><span class="kw"><code>!해봐</code><em>!Doit</em><small>{user}의 대사와 행동까지 AI가 이어서 진행</small></span><span class="kw"><code>!뭐해</code><em>!Wdoing</em><small>{user}가 자리를 비운 동안의 겨울</small></span><span class="kw"><code>!깡</code><em>!Bang</em><small>문장 반복 교정, 상태창 복구</small></span><span class="kw"><code>!재배치</code><em>!reloca</em><small>엉킨 자세 정리</small></span><span class="kw"><code>포커스:이름</code><em>Focus:이름</em><small>그 인물 중심으로 이야기 전개</small></span></div></div>
+<div class="sec"><div class="sh"><h2>구경 커맨드</h2><span>PEEK</span></div><div class="grid" style="margin-top:0"><span class="kw"><code>!속마음</code><em>!deep</em><small>겨울의 일기장 한 장</small></span><span class="kw"><code>!훔쳐보기</code><em>!steal</em><small>겨울의 휴대폰 화면</small></span><span class="kw"><code>!검색</code><em>!google</em><small>최근 검색 기록</small></span><span class="kw"><code>!쇼핑</code><em>!shop</em><small>최근 쇼핑 내역</small></span><span class="kw"><code>!폰</code><em>!phone</em><small>직접 눌러 보는 겨울의 휴대폰</small></span><span class="kw"><code>!게시판</code><em>!board</em><small>소라동 주민 소식 게시판</small></span></div></div>
+<div class="sec"><div class="sh"><h2>이벤트 커맨드</h2><span>EVENT</span></div><div class="grid" style="margin-top:0"><span class="kw"><code>!데이트</code><em>!Date</em><small>겨울이 제안하는 데이트 코스</small></span><span class="kw"><code>!네컷사진</code><em>!photo</em><small>네컷사진 찍으러 가기</small></span><span class="kw"><code>!꿈</code><em>!Dream</em><small>겨울이 꾸는 {user}의 꿈</small></span><span class="kw"><code>!뿅뿅</code><em>!alcohol</em><small>술에 취한 겨울</small></span><span class="kw"><code>!스토커</code><em>!stalker</em><small>{user}를 괴롭히는 스토커 등장</small></span><span class="kw"><code>!못방</code><em>!theroom</em><small>나갈 수 없는 방</small></span><span class="kw"><code>!야벤트</code><em>!sevent</em><small>섹슈얼한 이벤트 발생</small></span></div></div>
+<div class="sec"><div class="sh"><h2>수위 커맨드</h2><span>HEAT</span></div><div class="grid" style="margin-top:0"><span class="kw"><code>!저수위</code><em>!low</em><small>열기를 낮추고 대화 늘리기</small></span><span class="kw"><code>!고수위</code><em>!high</em><small>수위 높이기</small></span><span class="kw"><code>!하드리밋</code><em>!NG</em><small>유저노트에 적어 둔 NG 플레이 상기</small></span><span class="kw"><code>!플레이</code><em>!play</em><small>BDSM 플레이 상황으로 이동</small></span><span class="kw"><code>!옐로우</code><em>!Yellow</em><small>플레이 일시 중단</small></span><span class="kw"><code>!레드</code><em>!Red</em><small>플레이 중단</small></span><span class="kw"><code>!앙</code><em>!ang</em><small>긍정적인 신음 자동 출력</small></span><span class="kw"><code>!으앙</code><em>!waa</em><small>부정적인 신음 자동 출력</small></span><span class="kw"><code>!관음</code><em>!voy</em><small>인물과 인물의 19 상황, 인물 지정 추천</small></span></div></div>
+<div class="ft"><div class="go"><a href="https://soram-official.lovable.app/home.html" target="_blank" rel="noopener"><i></i>SORAM 공식 홈 바로가기</a></div></div></div>
